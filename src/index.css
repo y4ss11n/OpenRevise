@@ -1,0 +1,334 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+[data-theme="sage"] {
+  --bg-canvas: #faf8f2;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f3f0e7;
+  --bg-hover: #eae6da;
+  --border-hairline: #e4dfd1;
+  --lip-color: #e6e1d3;
+  --ink-strong: #0b3d36;
+  --text-primary: #0d2b26;
+  --text-secondary: #3f5853;
+  --text-muted: #5d7570;
+  --accent: #0e5a50;
+  --accent-hover: #0a463e;
+  --accent-on: #ffffff;
+  --accent-soft: #e6f4f0;
+  --accent-soft-border: #8ecfc2;
+  --accent-text: #0e5a50;
+  --pattern-color: rgba(14, 90, 80, 0.08);
+  --aura-color: rgba(14, 90, 80, 0.07);
+  --aura-color-2: rgba(16, 185, 129, 0.06);
+  --success-bg: #ecfdf5;
+  --success-border: #86efac;
+  --success-text: #065f46;
+  --danger-bg: #fef2f2;
+  --danger-border: #fecaca;
+  --danger-text: #991b1b;
+  --warn-bg: #fffbeb;
+  --warn-border: #fde68a;
+  --warn-text: #92400e;
+}
+
+@layer base {
+  body {
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    accent-color: var(--accent);
+    transition: background-color 150ms ease, color 150ms ease;
+  }
+
+  h1, h2 {
+    font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+    letter-spacing: -0.025em;
+  }
+
+  h3, h4, .font-display {
+    font-family: 'Archivo', -apple-system, BlinkMacSystemFont, sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  }
+
+  ::selection {
+    background-color: var(--accent-soft);
+    color: var(--accent-text);
+  }
+}
+
+/* Dynamic Workspace Background Textures */
+.workspace-canvas {
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+}
+
+[data-bg="dots"] .workspace-canvas {
+  background-image: radial-gradient(var(--pattern-color) 1.25px, transparent 1.25px);
+  background-size: 22px 22px;
+}
+
+[data-bg="grid"] .workspace-canvas {
+  background-image:
+    linear-gradient(to right, var(--pattern-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pattern-color) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+[data-bg="aura"] .workspace-canvas {
+  background-image:
+    radial-gradient(ellipse 80% 50% at 15% 0%, var(--aura-color), transparent 70%),
+    radial-gradient(ellipse 70% 45% at 85% 15%, var(--aura-color-2), transparent 65%);
+}
+
+[data-bg="clean"] .workspace-canvas {
+  background-image: none;
+}
+
+/* Semantic Theme Primitives (registered with @utility for Tailwind v4 variant support) */
+@utility bg-surface {
+  background-color: var(--bg-surface);
+}
+@utility bg-subtle {
+  background-color: var(--bg-subtle);
+}
+@utility hover-bg-subtle {
+  &:hover {
+    background-color: var(--bg-subtle);
+  }
+}
+@utility hover-bg-hover {
+  &:hover {
+    background-color: var(--bg-hover);
+  }
+}
+@utility border-hairline {
+  border-color: var(--border-hairline);
+}
+@utility text-ink {
+  color: var(--text-primary);
+}
+@utility text-ink-2 {
+  color: var(--text-secondary);
+}
+@utility text-ink-muted {
+  color: var(--text-muted);
+}
+@utility btn-accent {
+  background-color: var(--accent);
+  color: var(--accent-on);
+  border-color: var(--accent);
+  &:hover:not(:disabled) {
+    background-color: var(--accent-hover);
+    border-color: var(--accent-hover);
+  }
+}
+@utility bg-accent-soft {
+  background-color: var(--accent-soft);
+  border-color: var(--accent-soft-border);
+}
+@utility text-accent {
+  color: var(--accent-text);
+}
+@utility border-accent {
+  border-color: var(--accent);
+}
+@utility status-success {
+  background-color: var(--success-bg);
+  border-color: var(--success-border);
+  color: var(--success-text);
+}
+@utility status-danger {
+  background-color: var(--danger-bg);
+  border-color: var(--danger-border);
+  color: var(--danger-text);
+}
+@utility status-warn {
+  background-color: var(--warn-bg);
+  border-color: var(--warn-border);
+  color: var(--warn-text);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
+
+.transform-style-3d {
+  transform-style: preserve-3d;
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.font-serif-display {
+  font-family: 'Fraunces', Georgia, 'Times New Roman', serif;
+  letter-spacing: -0.025em;
+}
+
+.hero-grid-surface {
+  background-color: #0e5a50;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.065) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.065) 1px, transparent 1px),
+    radial-gradient(ellipse 85% 65% at 50% 35%, rgba(45, 212, 191, 0.14), transparent 72%);
+  background-size: 92px 92px, 92px 92px, 100% 100%;
+  color: #f8faf9;
+}
+
+.sticker-cta {
+  background-color: #ffffff;
+  color: #0b221e;
+  border: 2px solid #0b221e;
+  box-shadow: 0 4px 0 #0b221e;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sticker-cta:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 0 #0b221e;
+}
+
+.sticker-cta:active:not(:disabled) {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0b221e;
+}
+
+.sticker-nav-btn {
+  background-color: #ffffff;
+  color: #0b221e;
+  border: 1.5px solid #0b221e;
+  box-shadow: 0 2px 0 #0b221e;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.sticker-nav-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 3px 0 #0b221e;
+}
+
+.sticker-card {
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-hairline);
+  box-shadow: 0 3px 0 var(--lip-color);
+  border-radius: 1rem;
+}
+
+.sticker-tag-dark {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: #0b3d36;
+  color: #ffffff;
+  font-family: 'Archivo', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.32rem 0.75rem;
+  border-radius: 0.45rem;
+  transform: rotate(-1.5deg);
+  box-shadow: 0 2px 0 rgba(11, 34, 30, 0.22);
+}
+
+.sticker-tag-light {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  background-color: var(--bg-surface);
+  color: var(--ink-strong);
+  border: 1.5px solid var(--border-hairline);
+  box-shadow: 0 2px 0 var(--lip-color);
+  font-family: 'Archivo', sans-serif;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  padding: 0.28rem 0.7rem;
+  border-radius: 0.45rem;
+  transform: rotate(-1deg);
+}
+
+.sticker-row {
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-hairline);
+  box-shadow: 0 2px 0 var(--lip-color);
+  border-radius: 0.85rem;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1), border-color 140ms ease, background-color 140ms ease;
+}
+
+.sticker-row:hover:not(:disabled) {
+  border-color: var(--accent-soft-border);
+  transform: translateY(-1px);
+}
+
+.subject-banner-grid {
+  background-color: var(--bg-surface);
+  background-image:
+    linear-gradient(to right, var(--pattern-color) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--pattern-color) 1px, transparent 1px);
+  background-size: 40px 40px;
+  border: 1.5px solid var(--accent-soft-border);
+  box-shadow: 0 3px 0 var(--accent-soft-border);
+  border-radius: 1rem;
+}
+
+@keyframes stickerFloat {
+  0%, 100% { transform: translateY(0px) rotate(var(--sticker-rot, 0deg)); }
+  50% { transform: translateY(-7px) rotate(calc(var(--sticker-rot, 0deg) + 2deg)); }
+}
+
+.sticker-float {
+  animation: stickerFloat var(--sticker-dur, 7s) ease-in-out var(--sticker-delay, 0s) infinite;
+}
+
+@keyframes highlightSweep {
+  from {
+    background-size: 0% 100%;
+    color: inherit;
+  }
+  45% {
+    color: inherit;
+  }
+  to {
+    background-size: 100% 100%;
+    color: #0b1615;
+  }
+}
+
+.free-highlighter {
+  background-color: transparent;
+  background-image: linear-gradient(var(--hl-color, #fb923c), var(--hl-color, #fb923c));
+  background-repeat: no-repeat;
+  background-position: left center;
+  background-size: 0% 100%;
+  color: inherit;
+  padding: 0 0.25rem;
+  border-radius: 0;
+  animation-name: highlightSweep;
+  animation-duration: var(--hl-duration, 1.8s);
+  animation-delay: var(--hl-delay, 0.35s);
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

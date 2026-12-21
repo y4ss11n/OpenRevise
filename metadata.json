@@ -1,0 +1,8 @@
+{
+  "name": "BizPrep — IGCSE & O Level Business Studies",
+  "description": "Free interactive revision notes, flashcards, topic quizzes, daily practice, past papers, and student leaderboard for Cambridge IGCSE (0450) and O Level (7115) Business Studies.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

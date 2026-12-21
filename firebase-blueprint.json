@@ -1,0 +1,480 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Private student study profile storing target exam, total XP points, daily streak, and aggregate progress.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the student."
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "description": "Student display name."
+        },
+        "targetExam": {
+          "type": "string",
+          "enum": ["CAIE", "EDX", "0450", "7115"],
+          "maxLength": 10,
+          "description": "Target exam board or syllabus code."
+        },
+        "points": {
+          "type": "integer",
+          "description": "Total earned study XP points."
+        },
+        "streak": {
+          "type": "integer",
+          "description": "Consecutive days of daily practice."
+        },
+        "lastPracticeDate": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$",
+          "description": "ISO date YYYY-MM-DD of last completed daily practice."
+        },
+        "topicsMastered": {
+          "type": "integer",
+          "description": "Count of syllabus topics marked studied."
+        },
+        "quizzesCompleted": {
+          "type": "integer",
+          "description": "Total quizzes completed."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of creation."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of last update."
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "targetExam",
+        "points",
+        "streak",
+        "lastPracticeDate",
+        "topicsMastered",
+        "quizzesCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "TopicProgress": {
+      "title": "TopicProgress",
+      "description": "Per-topic revision notes, flashcard mastery, and quiz score record for a student.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "topicId": {
+          "type": "string",
+          "maxLength": 48,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "unitId": {
+          "type": "string",
+          "maxLength": 24,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "notesRead": {
+          "type": "boolean"
+        },
+        "flashcardsMastered": {
+          "type": "integer"
+        },
+        "flashcardsTotal": {
+          "type": "integer"
+        },
+        "bestQuizScore": {
+          "type": "integer"
+        },
+        "quizAttempts": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "topicId",
+        "unitId",
+        "notesRead",
+        "flashcardsMastered",
+        "flashcardsTotal",
+        "bestQuizScore",
+        "quizAttempts",
+        "updatedAt"
+      ]
+    },
+    "MistakeEntry": {
+      "title": "MistakeEntry",
+      "description": "Logged incorrect quiz question in the student's mistake notebook for targeted review.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "questionId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "topicId": {
+          "type": "string",
+          "maxLength": 48,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "unitId": {
+          "type": "string",
+          "maxLength": 24,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "questionText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 600
+        },
+        "selectedAnswer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "correctAnswer": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 300
+        },
+        "explanation": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "resolved": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "questionId",
+        "topicId",
+        "unitId",
+        "questionText",
+        "selectedAnswer",
+        "correctAnswer",
+        "explanation",
+        "resolved",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII student leaderboard ranking entry.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "targetExam": {
+          "type": "string",
+          "enum": ["CAIE", "EDX", "0450", "7115"],
+          "maxLength": 10
+        },
+        "points": {
+          "type": "integer"
+        },
+        "streak": {
+          "type": "integer"
+        },
+        "topicsMastered": {
+          "type": "integer"
+        },
+        "quizzesCompleted": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "displayName",
+        "targetExam",
+        "points",
+        "streak",
+        "topicsMastered",
+        "quizzesCompleted",
+        "updatedAt"
+      ]
+    },
+    "CommunityResource": {
+      "title": "CommunityResource",
+      "description": "Community-shared course material, revision sheet, PDF/image upload metadata, or HTTPS study link.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "subjectKey": {
+          "type": "string",
+          "enum": [
+            "maths",
+            "add_maths",
+            "english",
+            "esl",
+            "literature",
+            "biology",
+            "chemistry",
+            "physics",
+            "combined_science",
+            "cs",
+            "ict",
+            "business",
+            "economics",
+            "accounting",
+            "geography",
+            "history",
+            "global_perspectives",
+            "environmental_mgmt",
+            "french",
+            "spanish"
+          ]
+        },
+        "board": {
+          "type": "string",
+          "enum": ["CAIE", "EDX"]
+        },
+        "resourceType": {
+          "type": "string",
+          "enum": ["sheet", "file", "link"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 140
+        },
+        "description": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "content": {
+          "type": "string",
+          "maxLength": 20000
+        },
+        "externalUrl": {
+          "type": "string",
+          "maxLength": 500,
+          "pattern": "^(https://.*)?$"
+        },
+        "fileUrl": {
+          "type": "string",
+          "maxLength": 200,
+          "pattern": "^(/api/community/files/[a-zA-Z0-9_\\-]+\\.(pdf|png|jpg|jpeg|webp|txt|md))?$"
+        },
+        "fileName": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "fileSizeBytes": {
+          "type": "integer"
+        },
+        "helpfulCount": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["pending", "approved", "rejected"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "authorId",
+        "authorName",
+        "subjectKey",
+        "board",
+        "resourceType",
+        "title",
+        "description",
+        "content",
+        "externalUrl",
+        "fileUrl",
+        "fileName",
+        "fileSizeBytes",
+        "helpfulCount",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "CommunityVote": {
+      "title": "CommunityVote",
+      "description": "One-per-user helpful upvote record on a community resource.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "resourceId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["userId", "resourceId", "createdAt"]
+    },
+    "FeedbackEntry": {
+      "title": "FeedbackEntry",
+      "description": "Private student feedback message including verified author email, visible only to the submitting author and verified site owner.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "authorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "authorEmail": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 254,
+          "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+          "description": "Verified Firebase Auth email of the submitting student; must match request.auth.token.email on create."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["improvement", "bug", "content", "subject_request", "other"]
+        },
+        "message": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 2000
+        },
+        "pageContext": {
+          "type": "string",
+          "maxLength": 100
+        },
+        "status": {
+          "type": "string",
+          "enum": ["new", "reviewed", "planned", "resolved"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "authorId",
+        "authorName",
+        "category",
+        "message",
+        "pageContext",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Owner-only student study profile."
+    },
+    "/users/{userId}/topicProgress/{topicId}": {
+      "schema": { "$ref": "#/entities/TopicProgress" },
+      "description": "Owner-only topic mastery, flashcard progress, and quiz scores."
+    },
+    "/users/{userId}/mistakes/{mistakeId}": {
+      "schema": { "$ref": "#/entities/MistakeEntry" },
+      "description": "Owner-only mistake notebook entries."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public non-PII student leaderboard entries keyed by user UID."
+    },
+    "/communityResources/{resourceId}": {
+      "schema": { "$ref": "#/entities/CommunityResource" },
+      "description": "Publicly readable community-shared revision sheets, files, and links. Verified users may create; author or verified admin may delete."
+    },
+    "/communityResources/{resourceId}/votes/{userId}": {
+      "schema": { "$ref": "#/entities/CommunityVote" },
+      "description": "Owner-only upvote marker enforcing one helpful vote per verified user per resource."
+    },
+    "/feedback/{feedbackId}": {
+      "schema": { "$ref": "#/entities/FeedbackEntry" },
+      "description": "Student feedback messages readable only by the author and verified site owner (y4ss1n.66@gmail.com)."
+    }
+  }
+}

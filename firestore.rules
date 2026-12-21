@@ -1,0 +1,408 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Reusable Primitives ---
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isVerified() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerified() && request.auth.token.email == 'y4ss1n.66@gmail.com';
+    }
+
+    function userProfileExists(userId) {
+      return exists(/databases/$(database)/documents/users/$(userId));
+    }
+
+    function isValidSubjectKey(key) {
+      return key is string && key in [
+        'maths', 'add_maths', 'english', 'esl', 'literature',
+        'biology', 'chemistry', 'physics', 'combined_science',
+        'cs', 'ict', 'business', 'economics', 'accounting',
+        'geography', 'history', 'global_perspectives',
+        'environmental_mgmt', 'french', 'spanish'
+      ];
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserProfile(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'targetExam', 'points', 'streak',
+          'lastPracticeDate', 'topicsMastered', 'quizzesCompleted', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'targetExam', 'points', 'streak',
+          'lastPracticeDate', 'topicsMastered', 'quizzesCompleted', 'createdAt', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128 && data.uid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.targetExam is string && data.targetExam in ['CAIE', 'EDX', '0450', '7115']
+        && data.points is int && data.points >= 0 && data.points <= 1000000
+        && data.streak is int && data.streak >= 0 && data.streak <= 3650
+        && data.lastPracticeDate is string && data.lastPracticeDate.size() <= 20 && data.lastPracticeDate.matches('^(\\d{4}-\\d{2}-\\d{2})?$')
+        && data.topicsMastered is int && data.topicsMastered >= 0 && data.topicsMastered <= 1000
+        && data.quizzesCompleted is int && data.quizzesCompleted >= 0 && data.quizzesCompleted <= 100000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidTopicProgress(data, userId, topicId) {
+      return data.keys().hasAll([
+          'userId', 'topicId', 'unitId', 'notesRead',
+          'flashcardsMastered', 'flashcardsTotal', 'bestQuizScore', 'quizAttempts', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'topicId', 'unitId', 'notesRead',
+          'flashcardsMastered', 'flashcardsTotal', 'bestQuizScore', 'quizAttempts', 'updatedAt'
+        ])
+        && data.userId is string && data.userId == userId && data.userId.size() <= 128 && data.userId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.topicId is string && data.topicId == topicId && data.topicId.size() <= 48 && data.topicId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.unitId is string && data.unitId.size() >= 1 && data.unitId.size() <= 24 && data.unitId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.notesRead is bool
+        && data.flashcardsMastered is int && data.flashcardsMastered >= 0 && data.flashcardsMastered <= 100
+        && data.flashcardsTotal is int && data.flashcardsTotal >= 0 && data.flashcardsTotal <= 100
+        && data.bestQuizScore is int && data.bestQuizScore >= 0 && data.bestQuizScore <= 100
+        && data.quizAttempts is int && data.quizAttempts >= 0 && data.quizAttempts <= 10000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMistakeEntry(data, userId) {
+      return data.keys().hasAll([
+          'userId', 'questionId', 'topicId', 'unitId', 'questionText',
+          'selectedAnswer', 'correctAnswer', 'explanation', 'resolved', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'questionId', 'topicId', 'unitId', 'questionText',
+          'selectedAnswer', 'correctAnswer', 'explanation', 'resolved', 'createdAt', 'updatedAt'
+        ])
+        && data.userId is string && data.userId == userId && data.userId.size() <= 128 && data.userId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.questionId is string && data.questionId.size() >= 1 && data.questionId.size() <= 64 && data.questionId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.topicId is string && data.topicId.size() >= 1 && data.topicId.size() <= 48 && data.topicId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.unitId is string && data.unitId.size() >= 1 && data.unitId.size() <= 24 && data.unitId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.questionText is string && data.questionText.size() >= 1 && data.questionText.size() <= 600
+        && data.selectedAnswer is string && data.selectedAnswer.size() >= 1 && data.selectedAnswer.size() <= 300
+        && data.correctAnswer is string && data.correctAnswer.size() >= 1 && data.correctAnswer.size() <= 300
+        && data.explanation is string && data.explanation.size() >= 1 && data.explanation.size() <= 1000
+        && data.resolved is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidLeaderboardEntry(data, userId) {
+      return data.keys().hasAll([
+          'uid', 'displayName', 'targetExam', 'points', 'streak',
+          'topicsMastered', 'quizzesCompleted', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid', 'displayName', 'targetExam', 'points', 'streak',
+          'topicsMastered', 'quizzesCompleted', 'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && data.uid.size() <= 128 && data.uid.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 80
+        && data.targetExam is string && data.targetExam in ['CAIE', 'EDX', '0450', '7115']
+        && data.points is int && data.points >= 0 && data.points <= 1000000
+        && data.streak is int && data.streak >= 0 && data.streak <= 3650
+        && data.topicsMastered is int && data.topicsMastered >= 0 && data.topicsMastered <= 1000
+        && data.quizzesCompleted is int && data.quizzesCompleted >= 0 && data.quizzesCompleted <= 100000
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidCommunityResource(data, resourceId) {
+      return data.keys().hasAll([
+          'id', 'authorId', 'authorName', 'subjectKey', 'board', 'resourceType',
+          'title', 'description', 'content', 'externalUrl', 'fileUrl', 'fileName',
+          'fileSizeBytes', 'helpfulCount', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'authorId', 'authorName', 'subjectKey', 'board', 'resourceType',
+          'title', 'description', 'content', 'externalUrl', 'fileUrl', 'fileName',
+          'fileSizeBytes', 'helpfulCount', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id == resourceId && data.id.size() >= 1 && data.id.size() <= 64 && data.id.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.authorId is string && data.authorId.size() >= 1 && data.authorId.size() <= 128 && data.authorId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+        && isValidSubjectKey(data.subjectKey)
+        && data.board is string && data.board in ['CAIE', 'EDX']
+        && data.resourceType is string && data.resourceType in ['sheet', 'file', 'link']
+        && data.title is string && data.title.size() >= 3 && data.title.size() <= 140
+        && data.description is string && data.description.size() <= 500
+        && data.content is string && data.content.size() <= 20000
+        && data.externalUrl is string && data.externalUrl.size() <= 500 && data.externalUrl.matches('^(https://.*)?$')
+        && data.fileUrl is string && data.fileUrl.size() <= 200 && data.fileUrl.matches('^(/api/community/files/[a-zA-Z0-9_\\-]+\\.(pdf|png|jpg|jpeg|webp|txt|md))?$')
+        && data.fileName is string && data.fileName.size() <= 160
+        && data.fileSizeBytes is int && data.fileSizeBytes >= 0 && data.fileSizeBytes <= 5242880
+        && data.helpfulCount is int && data.helpfulCount >= 0 && data.helpfulCount <= 1000000
+        && data.status is string && data.status in ['pending', 'approved', 'rejected']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp
+        && (
+          (data.resourceType == 'sheet' && data.content.size() >= 20 && data.externalUrl == '' && data.fileUrl == '')
+          || (data.resourceType == 'link' && data.externalUrl.size() >= 10 && data.content == '' && data.fileUrl == '')
+          || (data.resourceType == 'file' && data.fileUrl.size() > 0 && data.content == '' && data.externalUrl == '')
+        );
+    }
+
+    function isValidCommunityVote(data, resourceId, userId) {
+      return data.keys().hasAll(['userId', 'resourceId', 'createdAt'])
+        && data.keys().hasOnly(['userId', 'resourceId', 'createdAt'])
+        && data.userId is string && data.userId == userId && data.userId.size() <= 128 && data.userId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.resourceId is string && data.resourceId == resourceId && data.resourceId.size() <= 64 && data.resourceId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.createdAt is timestamp;
+    }
+
+    function isValidFeedbackEntry(data, feedbackId) {
+      return data.keys().hasAll([
+          'id', 'authorId', 'authorName', 'category', 'message',
+          'pageContext', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'id', 'authorId', 'authorName', 'authorEmail', 'category', 'message',
+          'pageContext', 'status', 'createdAt', 'updatedAt'
+        ])
+        && data.id is string && data.id == feedbackId && data.id.size() >= 1 && data.id.size() <= 64 && data.id.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.authorId is string && data.authorId.size() >= 1 && data.authorId.size() <= 128 && data.authorId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.authorName is string && data.authorName.size() >= 1 && data.authorName.size() <= 80
+        && (!('authorEmail' in data) || (data.authorEmail is string && data.authorEmail.size() >= 3 && data.authorEmail.size() <= 254 && data.authorEmail.matches('^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$')))
+        && data.category is string && data.category in ['improvement', 'bug', 'content', 'subject_request', 'other']
+        && data.message is string && data.message.size() >= 5 && data.message.size() <= 2000
+        && data.pageContext is string && data.pageContext.size() <= 100
+        && data.status is string && data.status in ['new', 'reviewed', 'planned', 'resolved']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    // --- Collection Rules ---
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidUserProfile(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'targetExam', 'points', 'streak',
+          'lastPracticeDate', 'topicsMastered', 'quizzesCompleted', 'updatedAt'
+        ]);
+      allow delete: if false;
+
+      match /topicProgress/{topicId} {
+        allow get: if isValidId(userId) && isValidId(topicId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.userId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(topicId)
+          && isOwner(userId)
+          && isValidTopicProgress(incoming(), userId, topicId)
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId);
+        allow update: if isValidId(userId)
+          && isValidId(topicId)
+          && isOwner(userId)
+          && isValidTopicProgress(incoming(), userId, topicId)
+          && incoming().userId == existing().userId
+          && incoming().topicId == existing().topicId
+          && incoming().unitId == existing().unitId
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'notesRead', 'flashcardsMastered', 'flashcardsTotal',
+            'bestQuizScore', 'quizAttempts', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(topicId) && isOwner(userId);
+      }
+
+      match /mistakes/{mistakeId} {
+        allow get: if isValidId(userId) && isValidId(mistakeId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.userId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(mistakeId)
+          && isOwner(userId)
+          && isValidMistakeEntry(incoming(), userId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId);
+        allow update: if isValidId(userId)
+          && isValidId(mistakeId)
+          && isOwner(userId)
+          && isValidMistakeEntry(incoming(), userId)
+          && incoming().userId == existing().userId
+          && incoming().questionId == existing().questionId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'selectedAnswer', 'resolved', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(mistakeId) && isOwner(userId);
+      }
+    }
+
+    match /leaderboard/{userId} {
+      allow get: if isValidId(userId) && existing().points >= 0;
+      allow list: if resource.data.points >= 0;
+      allow create: if isValidId(userId)
+        && isOwner(userId)
+        && isValidLeaderboardEntry(incoming(), userId)
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(userId)
+        && isOwner(userId)
+        && isValidLeaderboardEntry(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'displayName', 'targetExam', 'points', 'streak',
+          'topicsMastered', 'quizzesCompleted', 'updatedAt'
+        ]);
+      allow delete: if false;
+    }
+
+    match /communityResources/{resourceId} {
+      allow get: if isValidId(resourceId)
+        && (
+          existing().status == 'approved'
+          || isAdmin()
+          || (isVerified() && existing().authorId == request.auth.uid)
+        );
+      allow list: if resource.data.status == 'approved'
+        || isAdmin()
+        || (isVerified() && resource.data.authorId == request.auth.uid);
+      allow create: if isValidId(resourceId)
+        && isVerified()
+        && isValidCommunityResource(incoming(), resourceId)
+        && incoming().authorId == request.auth.uid
+        && incoming().helpfulCount == 0
+        && (incoming().status == 'pending' || (isAdmin() && incoming().status == 'approved'))
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(resourceId)
+        && isVerified()
+        && isValidCommunityResource(incoming(), resourceId)
+        && incoming().id == existing().id
+        && incoming().authorId == existing().authorId
+        && incoming().resourceType == existing().resourceType
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            isAdmin()
+            && incoming().helpfulCount == existing().helpfulCount
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt'])
+          )
+          || (
+            (existing().authorId == request.auth.uid || isAdmin())
+            && incoming().helpfulCount == existing().helpfulCount
+            && incoming().status == existing().status
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'title', 'description', 'content', 'externalUrl', 'subjectKey', 'board', 'updatedAt'
+            ])
+          )
+          || (
+            existing().status == 'approved'
+            && incoming().status == 'approved'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['helpfulCount', 'updatedAt'])
+            && incoming().helpfulCount == existing().helpfulCount + 1
+            && incoming().helpfulCount <= 1000000
+            && !exists(/databases/$(database)/documents/communityResources/$(resourceId)/votes/$(request.auth.uid))
+            && existsAfter(/databases/$(database)/documents/communityResources/$(resourceId)/votes/$(request.auth.uid))
+            && getAfter(/databases/$(database)/documents/communityResources/$(resourceId)/votes/$(request.auth.uid)).data.userId == request.auth.uid
+          )
+          || (
+            existing().status == 'approved'
+            && incoming().status == 'approved'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['helpfulCount', 'updatedAt'])
+            && incoming().helpfulCount == existing().helpfulCount - 1
+            && incoming().helpfulCount >= 0
+            && exists(/databases/$(database)/documents/communityResources/$(resourceId)/votes/$(request.auth.uid))
+            && !existsAfter(/databases/$(database)/documents/communityResources/$(resourceId)/votes/$(request.auth.uid))
+          )
+        );
+      allow delete: if isValidId(resourceId)
+        && isVerified()
+        && (existing().authorId == request.auth.uid || isAdmin());
+
+      match /votes/{userId} {
+        allow get: if isValidId(resourceId) && isValidId(userId) && isOwner(userId);
+        allow list: if isValidId(resourceId) && isVerified() && resource.data.userId == request.auth.uid;
+        allow create: if isValidId(resourceId)
+          && isValidId(userId)
+          && isOwner(userId)
+          && isValidCommunityVote(incoming(), resourceId, userId)
+          && incoming().createdAt == request.time
+          && exists(/databases/$(database)/documents/communityResources/$(resourceId))
+          && get(/databases/$(database)/documents/communityResources/$(resourceId)).data.status == 'approved'
+          && getAfter(/databases/$(database)/documents/communityResources/$(resourceId)).data.helpfulCount
+            == get(/databases/$(database)/documents/communityResources/$(resourceId)).data.helpfulCount + 1;
+        allow update: if false;
+        allow delete: if isValidId(resourceId)
+          && isValidId(userId)
+          && isOwner(userId)
+          && exists(/databases/$(database)/documents/communityResources/$(resourceId))
+          && getAfter(/databases/$(database)/documents/communityResources/$(resourceId)).data.helpfulCount
+            == get(/databases/$(database)/documents/communityResources/$(resourceId)).data.helpfulCount - 1;
+      }
+    }
+
+    match /feedback/{feedbackId} {
+      allow get: if isValidId(feedbackId)
+        && isVerified()
+        && (isAdmin() || existing().authorId == request.auth.uid);
+      allow list: if isVerified()
+        && (isAdmin() || resource.data.authorId == request.auth.uid);
+      allow create: if isValidId(feedbackId)
+        && isVerified()
+        && isValidFeedbackEntry(incoming(), feedbackId)
+        && incoming().authorId == request.auth.uid
+        && 'authorEmail' in incoming()
+        && request.auth.token.email is string
+        && incoming().authorEmail == request.auth.token.email
+        && incoming().status == 'new'
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isValidId(feedbackId)
+        && isAdmin()
+        && isValidFeedbackEntry(incoming(), feedbackId)
+        && incoming().id == existing().id
+        && incoming().authorId == existing().authorId
+        && incoming().authorName == existing().authorName
+        && ((!('authorEmail' in existing()) && !('authorEmail' in incoming())) || (incoming().authorEmail == existing().authorEmail))
+        && incoming().category == existing().category
+        && incoming().message == existing().message
+        && incoming().pageContext == existing().pageContext
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+      allow delete: if isValidId(feedbackId) && isAdmin();
+    }
+  }
+}

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <linearGradient id="bgGrad" x1="8" y1="4" x2="56" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#167A6C" />
+      <stop offset="52%" stop-color="#0E5A50" />
+      <stop offset="100%" stop-color="#083B34" />
+    </linearGradient>
+    <linearGradient id="rimGrad" x1="32" y1="2" x2="32" y2="62" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F8F5EC" stop-opacity="0.65" />
+      <stop offset="45%" stop-color="#99F6E4" stop-opacity="0.18" />
+      <stop offset="100%" stop-color="#052722" stop-opacity="0.45" />
+    </linearGradient>
+    <linearGradient id="capTopGrad" x1="14" y1="18" x2="50" y2="34" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFDF7" />
+      <stop offset="100%" stop-color="#EFE9D8" />
+    </linearGradient>
+    <linearGradient id="crownGrad" x1="20" y1="30" x2="44" y2="48" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FAF8F2" />
+      <stop offset="100%" stop-color="#C9E8E0" />
+    </linearGradient>
+    <linearGradient id="tasselGrad" x1="47" y1="28" x2="50" y2="47" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDE68A" />
+      <stop offset="100%" stop-color="#D97706" />
+    </linearGradient>
+  </defs>
+
+  <!-- Emerald Squircle Emblem -->
+  <rect x="3" y="3" width="58" height="58" rx="15" fill="url(#bgGrad)" />
+  <rect x="3.75" y="3.75" width="56.5" height="56.5" rx="14.25" stroke="url(#rimGrad)" stroke-width="1.5" />
+
+  <!-- Subtle Radial Specular Glow -->
+  <ellipse cx="26" cy="18" rx="20" ry="12" fill="#E6F4F0" fill-opacity="0.12" />
+
+  <!-- Cream Skullcap / Crown Base -->
+  <path
+    d="M20.5 31.5V40.8C20.5 42.3 21.3 43.7 22.6 44.5C25.3 46.1 28.6 47 32 47C35.4 47 38.7 46.1 41.4 44.5C42.7 43.7 43.5 42.3 43.5 40.8V31.5L32 37.2L20.5 31.5Z"
+    fill="url(#crownGrad)"
+  />
+  <path
+    d="M20.5 34.2L32 39.8L43.5 34.2V31.5L32 37.2L20.5 31.5V34.2Z"
+    fill="#0B3D36"
+    fill-opacity="0.2"
+  />
+
+  <!-- Cream Faceted Mortarboard Top Diamond -->
+  <path
+    d="M32 16.5L11.5 26.8C10.8 27.15 10.8 28.15 11.5 28.5L32 38.8L52.5 28.5C53.2 28.15 53.2 27.15 52.5 26.8L32 16.5Z"
+    fill="url(#capTopGrad)"
+  />
+  <!-- Subtle Right Bevel Facet -->
+  <path
+    d="M32 16.5V38.8L52.5 28.5C53.2 28.15 53.2 27.15 52.5 26.8L32 16.5Z"
+    fill="#99D8C8"
+    fill-opacity="0.22"
+  />
+
+  <!-- Center Cap Button & Warm Gold Tassel Cord -->
+  <path
+    d="M32 27.4L47.5 31.8V41.5"
+    stroke="url(#tasselGrad)"
+    stroke-width="2.4"
+    stroke-linecap="round"
+    stroke-linejoin="round"
+  />
+  <circle cx="32" cy="27.2" r="2.2" fill="#FCD34D" />
+  <path
+    d="M47.5 40.5C45.9 40.5 44.8 42.2 44.8 44.4C44.8 45.9 45.7 46.8 47.5 46.8C49.3 46.8 50.2 45.9 50.2 44.4C50.2 42.2 49.1 40.5 47.5 40.5Z"
+    fill="url(#tasselGrad)"
+  />
+</svg>
