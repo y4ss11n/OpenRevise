@@ -1916,18 +1916,61 @@ Marking Rules:
   app.get('/sitemap.xml', (req, res) => {
     const baseUrl = resolveBaseUrl(req);
     const today = new Date().toISOString().slice(0, 10);
-    const safeBase = escapeXml(baseUrl);
+    // Keep in sync with src/lib/routes.ts and functions/_lib/sitemapPaths.ts.
+    const subjectSlugs = [
+      'maths', 'additional-maths', 'english', 'english-second-language',
+      'literature', 'biology', 'chemistry', 'physics', 'combined-science',
+      'computer-science', 'ict', 'business-studies', 'economics', 'accounting',
+      'geography', 'history', 'global-perspectives', 'environmental-management',
+      'french', 'spanish',
+    ];
+    const entries: Array<{ path: string; priority: string; changefreq: string }> = [
+      { path: '/', priority: '1.0', changefreq: 'weekly' },
+    ];
+    for (const tool of [
+      { segment: 'notes', priority: '0.9' },
+      { segment: 'past-papers', priority: '0.9' },
+      { segment: 'flashcards', priority: '0.8' },
+      { segment: 'quizzes', priority: '0.8' },
+    ]) {
+      for (const board of ['edexcel', 'cambridge']) {
+        for (const slug of subjectSlugs) {
+          entries.push({
+            path: `/${tool.segment}/${board}-${slug}`,
+            priority: tool.priority,
+            changefreq: 'weekly',
+          });
+        }
+      }
+    }
+    for (const page of [
+      { path: '/leaderboard', priority: '0.6' },
+      { path: '/community', priority: '0.6' },
+      { path: '/daily', priority: '0.6' },
+      { path: '/feedback', priority: '0.4' },
+      { path: '/about', priority: '0.5' },
+      { path: '/privacy', priority: '0.3' },
+      { path: '/terms', priority: '0.3' },
+    ]) {
+      entries.push({ path: page.path, priority: page.priority, changefreq: 'monthly' });
+    }
+    const urls = entries
+      .map(
+        (entry) =>
+          `  <url>\n` +
+          `    <loc>${escapeXml(baseUrl + entry.path)}</loc>\n` +
+          `    <lastmod>${today}</lastmod>\n` +
+          `    <changefreq>${entry.changefreq}</changefreq>\n` +
+          `    <priority>${entry.priority}</priority>\n` +
+          `  </url>\n`
+      )
+      .join('');
     res.setHeader('Content-Type', 'application/xml; charset=utf-8');
     res.setHeader('Cache-Control', 'public, max-age=3600');
     res.send(
       `<?xml version="1.0" encoding="UTF-8"?>\n` +
         `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-        `  <url>\n` +
-        `    <loc>${safeBase}/</loc>\n` +
-        `    <lastmod>${today}</lastmod>\n` +
-        `    <changefreq>weekly</changefreq>\n` +
-        `    <priority>1.0</priority>\n` +
-        `  </url>\n` +
+        urls +
         `</urlset>\n`
     );
   });

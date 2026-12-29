@@ -1,4 +1,5 @@
 import { resolveBaseUrl, type PagesContext } from './_lib/env';
+import { sitemapEntries } from './_lib/sitemapPaths';
 
 function escapeXml(value: string): string {
   return value
@@ -12,16 +13,21 @@ function escapeXml(value: string): string {
 export async function onRequestGet(context: PagesContext): Promise<Response> {
   const baseUrl = resolveBaseUrl(context.request, context.env);
   const today = new Date().toISOString().slice(0, 10);
-  const safeBase = escapeXml(baseUrl);
+  const urls = sitemapEntries()
+    .map(
+      (entry) =>
+        `  <url>\n` +
+        `    <loc>${escapeXml(baseUrl + entry.path)}</loc>\n` +
+        `    <lastmod>${today}</lastmod>\n` +
+        `    <changefreq>${entry.changefreq}</changefreq>\n` +
+        `    <priority>${entry.priority}</priority>\n` +
+        `  </url>\n`
+    )
+    .join('');
   const xml =
     `<?xml version="1.0" encoding="UTF-8"?>\n` +
     `<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n` +
-    `  <url>\n` +
-    `    <loc>${safeBase}/</loc>\n` +
-    `    <lastmod>${today}</lastmod>\n` +
-    `    <changefreq>weekly</changefreq>\n` +
-    `    <priority>1.0</priority>\n` +
-    `  </url>\n` +
+    urls +
     `</urlset>\n`;
 
   return new Response(xml, {

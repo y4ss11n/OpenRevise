@@ -1,5 +1,6 @@
 import { getSubjectCode, getSubjectMeta } from '../data/subjectsCatalog';
 import type { ExamBoard, SubjectKey, WorkspaceTab } from '../types/study';
+import { buildPath } from './routes';
 
 interface SeoMeta {
   title: string;
@@ -138,9 +139,23 @@ export function updateDocumentSeo(params: {
   tab: WorkspaceTab;
   subjectKey: SubjectKey;
   board: ExamBoard;
+  topic?: { id: string; title: string; subtitle?: string } | null;
 }) {
   if (typeof document === 'undefined') return;
-  const meta = getSeoForState(params.tab, params.subjectKey, params.board);
+  let meta = getSeoForState(params.tab, params.subjectKey, params.board);
+  // Topic-level notes pages get topic-specific titles/descriptions, which is
+  // what students actually search for (e.g. "HCF LCM notes Edexcel").
+  if (params.tab === 'revision' && params.topic) {
+    const subject = getSubjectMeta(params.subjectKey);
+    const code = getSubjectCode(params.subjectKey, params.board);
+    const boardLabel = params.board === 'EDX' ? 'Edexcel' : 'Cambridge IGCSE';
+    meta = {
+      title: `${params.topic.title} Notes – ${boardLabel} ${subject.name} (${code}) | OpenRevise`,
+      description:
+        params.topic.subtitle ||
+        `Free ${boardLabel} ${subject.name} (${code}) revision notes on ${params.topic.title}, with flashcards, quizzes and past papers on OpenRevise.`,
+    };
+  }
   document.title = meta.title;
   upsertMeta('name', 'description', meta.description);
   upsertMeta('property', 'og:title', meta.title);
@@ -148,18 +163,7 @@ export function updateDocumentSeo(params: {
   upsertMeta('name', 'twitter:title', meta.title);
   upsertMeta('name', 'twitter:description', meta.description);
 
-  const pathHash =
-    params.tab === 'overview'
-      ? ''
-      : params.tab === 'revision' ||
-        params.tab === 'flashcards' ||
-        params.tab === 'quizzes' ||
-        params.tab === 'pastpapers'
-      ? `?subject=${encodeURIComponent(params.subjectKey)}&board=${encodeURIComponent(
-          params.board
-        )}&view=${encodeURIComponent(params.tab)}`
-      : `?view=${encodeURIComponent(params.tab)}`;
-  const canonicalUrl = `${window.location.origin}${window.location.pathname}${pathHash}`;
+  const canonicalUrl = `${window.location.origin}${buildPath(params)}`;
   let canonical = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
   if (!canonical) {
     canonical = document.createElement('link');
