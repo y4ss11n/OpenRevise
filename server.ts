@@ -1879,20 +1879,17 @@ Marking Rules:
   });
 
   // --- SEO: Dynamic robots.txt & sitemap.xml ---
-  function resolveBaseUrl(req: express.Request): string {
-    const envUrl = (process.env.APP_URL || '').trim().replace(/\/+$/, '');
+  // Canonical public origin for SEO (sitemap/robots). Deliberately NOT
+  // derived from APP_URL or the request host: AI Studio injects APP_URL as
+  // the Cloud Run (run.app) URL, and previews serve from vercel.app, but
+  // Google should only index the clean ai.studio address. Override with
+  // SITE_URL if OpenRevise ever moves to its own domain.
+  function resolveBaseUrl(_req: express.Request): string {
+    const envUrl = (process.env.SITE_URL || '').trim().replace(/\/+$/, '');
     if (envUrl.startsWith('https://') || envUrl.startsWith('http://')) {
       return envUrl;
     }
-    const rawProto = String(req.headers['x-forwarded-proto'] || req.protocol || 'https')
-      .split(',')[0]
-      .trim();
-    const proto = rawProto === 'http' ? 'http' : 'https';
-    const rawHost = String(req.headers['x-forwarded-host'] || req.get('host') || 'localhost:3000')
-      .split(',')[0]
-      .trim();
-    const safeHost = rawHost.replace(/[^a-zA-Z0-9.:-]/g, '') || 'localhost:3000';
-    return `${proto}://${safeHost}`;
+    return 'https://openrevise.ai.studio';
   }
 
   function escapeXml(value: string): string {
