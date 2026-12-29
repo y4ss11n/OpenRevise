@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 410" width="860" height="410">
+  <rect width="860" height="410" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="398" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="24" y="18" width="330" height="32" rx="10" fill="#0d9488" stroke="#115e59" stroke-width="2"/>
+  <text x="189" y="39" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">CALCULUS: DIFFERENTIATION &amp; INTEGRATION</text>
+
+  <!-- Axes -->
+  <g stroke="#1e293b" stroke-width="2.5">
+    <line x1="80" y1="330" x2="540" y2="330"/>
+    <polygon points="548,330 536,324 536,336" fill="#1e293b"/>
+    <line x1="104" y1="348" x2="104" y2="76"/>
+    <polygon points="104,68 98,80 110,80" fill="#1e293b"/>
+  </g>
+  <text x="556" y="335" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f172a">x</text>
+  <text x="104" y="62" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">y</text>
+
+  <!-- Subtle grid -->
+  <g stroke="#e2e8f0" stroke-width="1">
+    <line x1="104" y1="270" x2="520" y2="270"/><line x1="104" y1="210" x2="520" y2="210"/>
+    <line x1="104" y1="150" x2="520" y2="150"/><line x1="200" y1="80" x2="200" y2="330"/>
+    <line x1="300" y1="80" x2="300" y2="330"/><line x1="400" y1="80" x2="400" y2="330"/>
+  </g>
+
+  <!-- Shaded area under curve from x=300 to x=440 -->
+  <path d="M300,130 Q370,130 440,224 L440,330 L300,330 Z" fill="#a7f3d0" opacity="0.72" stroke="#059669" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="372" y="268" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#065f46" text-anchor="middle">Area = ∫ y dx</text>
+  <text x="300" y="348" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#065f46" text-anchor="middle">a</text>
+  <text x="440" y="348" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#065f46" text-anchor="middle">b</text>
+
+  <!-- Curve y = -k(x-300)^2 + 130 -->
+  <path d="M136,330 Q218,130 300,130 Q382,130 490,330" fill="none" stroke="#2563eb" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Tangent line at x=190 (approx y=218) -->
+  <line x1="128" y1="306" x2="262" y2="118" stroke="#f43f5e" stroke-width="3.2" stroke-linecap="round"/>
+  <circle cx="195" cy="212" r="6" fill="#f43f5e" stroke="#881337" stroke-width="2"/>
+
+  <!-- Horizontal tangent at turning point (300,130) -->
+  <line x1="230" y1="130" x2="370" y2="130" stroke="#f59e0b" stroke-width="3" stroke-dasharray="6 4"/>
+  <circle cx="300" cy="130" r="7" fill="#fde047" stroke="#b45309" stroke-width="2.2"/>
+
+  <!-- Callout badges -->
+  <g font-family="system-ui, sans-serif" font-size="11" font-weight="800">
+    <!-- Turning point badge -->
+    <rect x="208" y="76" width="184" height="32" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+    <text x="300" y="96" fill="#92400e" text-anchor="middle">TURNING POINT: dy/dx = 0</text>
+    <line x1="300" y1="108" x2="300" y2="122" stroke="#d97706" stroke-width="1.8"/>
+
+    <!-- Tangent gradient badge -->
+    <rect x="116" y="138" width="110" height="38" rx="8" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+    <text x="171" y="154" fill="#9f1239" text-anchor="middle">TANGENT</text>
+    <text x="171" y="168" fill="#9f1239" font-size="9.5" text-anchor="middle">slope = dy/dx</text>
+  </g>
+
+  <!-- Right-hand cheat card -->
+  <g transform="translate(578, 74)">
+    <rect width="256" height="292" rx="14" fill="#f8fafc" stroke="#1e293b" stroke-width="2.2"/>
+    <rect x="16" y="14" width="224" height="28" rx="8" fill="#fde047" stroke="#ca8a04" stroke-width="1.6"/>
+    <text x="128" y="33" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#0f172a" text-anchor="middle">TWO OPPOSITE SUPERPOWERS</text>
+
+    <!-- Differentiation box -->
+    <rect x="16" y="56" width="224" height="72" rx="10" fill="#ffe4e6" stroke="#e11d48" stroke-width="1.8"/>
+    <text x="128" y="76" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#9f1239" text-anchor="middle">DIFFERENTIATE (↓ power)</text>
+    <text x="128" y="99" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#0f172a" text-anchor="middle">y = axⁿ  →  dy/dx = anxⁿ⁻¹</text>
+    <text x="128" y="116" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#881337" text-anchor="middle">Finds gradient, max/min &amp; velocity</text>
+
+    <!-- Double reverse arrow -->
+    <text x="128" y="149" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#64748b" text-anchor="middle">⇅</text>
+
+    <!-- Integration box -->
+    <rect x="16" y="160" width="224" height="72" rx="10" fill="#d1fae5" stroke="#059669" stroke-width="1.8"/>
+    <text x="128" y="180" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#065f46" text-anchor="middle">INTEGRATE (↑ power)</text>
+    <text x="128" y="203" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a" text-anchor="middle">∫ axⁿ dx = axⁿ⁺¹/(n+1) + C</text>
+    <text x="128" y="220" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#065f46" text-anchor="middle">Finds area under curve &amp; displacement</text>
+
+    <!-- Second derivative note -->
+    <rect x="16" y="244" width="224" height="34" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="128" y="259" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#1e3a8a" text-anchor="middle">d²y/dx² &lt; 0 → MAX  ·  d²y/dx² &gt; 0 → MIN</text>
+    <text x="128" y="272" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#1e40af" text-anchor="middle">Always remember + C (indefinite integrals)!</text>
+  </g>
+</svg>

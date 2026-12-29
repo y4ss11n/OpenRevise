@@ -1,0 +1,108 @@
+<svg width="960" height="440" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif">
+  <rect width="960" height="440" fill="#ffffff"/>
+  <text x="48" y="42" font-size="20" font-weight="800" fill="#0b221e">Transverse vs Longitudinal Waves</text>
+  <text x="48" y="64" font-size="12" fill="#475569">IGCSE Physics · Amplitude, Wavelength (λ), Compression &amp; Rarefaction</text>
+
+  <defs>
+    <marker id="aEnd" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#334155"/>
+    </marker>
+    <marker id="aStart" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M10,1 L1,5 L10,9 z" fill="#334155"/>
+    </marker>
+    <marker id="aEm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0e5a50"/>
+    </marker>
+    <marker id="aEmS" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M10,1 L1,5 L10,9 z" fill="#0e5a50"/>
+    </marker>
+  </defs>
+
+  <!-- TRANSVERSE WAVE -->
+  <text x="48" y="106" font-size="15" font-weight="800" fill="#0e5a50">1. Transverse Wave</text>
+  <text x="206" y="106" font-size="11.5" fill="#475569">(e.g. Light, EM waves, water ripples — oscillations perpendicular to energy transfer)</text>
+
+  <!-- Rest equilibrium axis -->
+  <line x1="60" y1="184" x2="780" y2="184" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <!-- Sine wave: period = 240px, crest at 180, 420, 660; trough at 300, 540 -->
+  <path d="M60,184 Q90,124 120,124 Q150,124 180,184 Q210,244 240,244 Q270,244 300,184 Q330,124 360,124 Q390,124 420,184 Q450,244 480,244 Q510,244 540,184 Q570,124 600,124 Q630,124 660,184 Q690,244 720,244 Q750,244 780,184" fill="none" stroke="#0e5a50" stroke-width="4" stroke-linecap="round"/>
+
+  <!-- Wavelength λ arrow (crest 120 to crest 360 = exact 1 λ!) -->
+  <line x1="124" y1="108" x2="356" y2="108" stroke="#334155" stroke-width="1.8" marker-start="url(#aStart)" marker-end="url(#aEnd)"/>
+  <line x1="120" y1="102" x2="120" y2="122" stroke="#cbd5e1" stroke-width="1.2"/>
+  <line x1="360" y1="102" x2="360" y2="122" stroke="#cbd5e1" stroke-width="1.2"/>
+  <text x="240" y="102" text-anchor="middle" font-size="12" font-weight="800" fill="#0b221e">Wavelength (λ)</text>
+
+  <!-- Amplitude arrow (equilibrium to crest at x=600) -->
+  <line x1="600" y1="180" x2="600" y2="128" stroke="#0e5a50" stroke-width="1.9" marker-start="url(#aEmS)" marker-end="url(#aEm)"/>
+  <text x="610" y="159" font-size="11.5" font-weight="700" fill="#0e5a50">Amplitude (A)</text>
+
+  <!-- Crest & Trough labels -->
+  <text x="360" y="142" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Crest</text>
+  <text x="480" y="263" text-anchor="middle" font-size="10.5" font-weight="700" fill="#334155">Trough</text>
+
+  <!-- Perpendicular oscillation indicator -->
+  <line x1="848" y1="144" x2="848" y2="224" stroke="#0e5a50" stroke-width="2.2" marker-start="url(#aEmS)" marker-end="url(#aEm)"/>
+  <text x="848" y="242" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0e5a50">Vibration ↕</text>
+  <text x="848" y="255" text-anchor="middle" font-size="10" fill="#475569">90° to direction</text>
+
+  <!-- Divider -->
+  <line x1="48" y1="278" x2="912" y2="278" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- LONGITUDINAL WAVE -->
+  <text x="48" y="308" font-size="15" font-weight="800" fill="#0f766e">2. Longitudinal Wave</text>
+  <text x="220" y="308" font-size="11.5" fill="#475569">(e.g. Sound waves, ultrasound — oscillations parallel to energy transfer)</text>
+
+  <!-- Vertical wave-front lines: exact C at 120, 390, 660; R at 255, 525 -->
+  <g stroke="#0d9488" stroke-width="2.4" stroke-linecap="round">
+    <!-- Compression 1 (center 120) -->
+    <line x1="94" y1="336" x2="94" y2="386"/>
+    <line x1="106" y1="336" x2="106" y2="386"/>
+    <line x1="114" y1="336" x2="114" y2="386"/>
+    <line x1="120" y1="336" x2="120" y2="386"/>
+    <line x1="126" y1="336" x2="126" y2="386"/>
+    <line x1="134" y1="336" x2="134" y2="386"/>
+    <line x1="146" y1="336" x2="146" y2="386"/>
+    <!-- Rarefaction 1 -->
+    <line x1="184" y1="336" x2="184" y2="386"/>
+    <line x1="226" y1="336" x2="226" y2="386"/>
+    <line x1="268" y1="336" x2="268" y2="386"/>
+    <line x1="312" y1="336" x2="312" y2="386"/>
+    <!-- Compression 2 (center 390) -->
+    <line x1="364" y1="336" x2="364" y2="386"/>
+    <line x1="376" y1="336" x2="376" y2="386"/>
+    <line x1="384" y1="336" x2="384" y2="386"/>
+    <line x1="390" y1="336" x2="390" y2="386"/>
+    <line x1="396" y1="336" x2="396" y2="386"/>
+    <line x1="404" y1="336" x2="404" y2="386"/>
+    <line x1="416" y1="336" x2="416" y2="386"/>
+    <!-- Rarefaction 2 -->
+    <line x1="454" y1="336" x2="454" y2="386"/>
+    <line x1="496" y1="336" x2="496" y2="386"/>
+    <line x1="538" y1="336" x2="538" y2="386"/>
+    <line x1="582" y1="336" x2="582" y2="386"/>
+    <!-- Compression 3 (center 660) -->
+    <line x1="634" y1="336" x2="634" y2="386"/>
+    <line x1="646" y1="336" x2="646" y2="386"/>
+    <line x1="654" y1="336" x2="654" y2="386"/>
+    <line x1="660" y1="336" x2="660" y2="386"/>
+    <line x1="666" y1="336" x2="666" y2="386"/>
+    <line x1="674" y1="336" x2="674" y2="386"/>
+    <line x1="686" y1="336" x2="686" y2="386"/>
+  </g>
+
+  <text x="120" y="328" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0e5a50">Compression</text>
+  <text x="255" y="328" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">Rarefaction</text>
+  <text x="390" y="328" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0e5a50">Compression</text>
+  <text x="525" y="328" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">Rarefaction</text>
+  <text x="660" y="328" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0e5a50">Compression</text>
+
+  <!-- Exact 1 λ from Compression 1 center (120) to Compression 2 center (390) -->
+  <line x1="124" y1="406" x2="386" y2="406" stroke="#334155" stroke-width="1.8" marker-start="url(#aStart)" marker-end="url(#aEnd)"/>
+  <text x="255" y="424" text-anchor="middle" font-size="12" font-weight="800" fill="#0b221e">Wavelength (λ) — compression to next compression</text>
+
+  <!-- Parallel vibration indicator -->
+  <line x1="786" y1="361" x2="906" y2="361" stroke="#0e5a50" stroke-width="2.2" marker-start="url(#aEmS)" marker-end="url(#aEm)"/>
+  <text x="846" y="384" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0e5a50">Vibration ↔</text>
+  <text x="846" y="397" text-anchor="middle" font-size="10" fill="#475569">Parallel to wave</text>
+</svg>

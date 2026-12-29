@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="860" height="390">
+  <rect width="860" height="390" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="378" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="24" y="18" width="330" height="32" rx="10" fill="#9333ea" stroke="#581c87" stroke-width="2"/>
+  <text x="189" y="39" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">NARRATIVE ARC (FREYTAG'S PYRAMID)</text>
+
+  <!-- Mountain area under arc -->
+  <path d="M52,294 L196,294 Q280,294 340,204 Q395,120 430,104 Q465,120 520,204 Q580,294 664,294 L808,294 L808,334 L52,334 Z" fill="#f3e8ff" opacity="0.72"/>
+  <!-- Bold arc curve -->
+  <path d="M52,294 L196,294 Q280,294 340,204 Q395,120 430,104 Q465,120 520,204 Q580,294 664,294 L808,294" fill="none" stroke="#7e22ce" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- Starburst at climax -->
+  <circle cx="430" cy="104" r="18" fill="#fde047" stroke="#b45309" stroke-width="2.5"/>
+  <text x="430" y="110" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#92400e" text-anchor="middle">★</text>
+
+  <!-- Stage dots -->
+  <circle cx="122" cy="294" r="7" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/>
+  <circle cx="292" cy="256" r="7" fill="#34d399" stroke="#1e293b" stroke-width="2"/>
+  <circle cx="568" cy="256" r="7" fill="#fb923c" stroke="#1e293b" stroke-width="2"/>
+  <circle cx="738" cy="294" r="7" fill="#fb7185" stroke="#1e293b" stroke-width="2"/>
+
+  <!-- Labels -->
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <!-- 1 Exposition -->
+    <rect x="44" y="218" width="156" height="54" rx="10" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+    <text x="122" y="238" font-size="11.5" font-weight="800" fill="#1e3a8a">1. EXPOSITION</text>
+    <text x="122" y="255" font-size="10" font-weight="600" fill="#1e40af">Setting, mood &amp; characters</text>
+
+    <!-- 2 Rising Action -->
+    <rect x="176" y="146" width="156" height="54" rx="10" fill="#dcfce7" stroke="#1e293b" stroke-width="2"/>
+    <text x="254" y="166" font-size="11.5" font-weight="800" fill="#166534">2. RISING ACTION</text>
+    <text x="254" y="183" font-size="10" font-weight="600" fill="#14532d">Conflict &amp; tension build</text>
+
+    <!-- 3 Climax -->
+    <rect x="344" y="42" width="172" height="44" rx="10" fill="#fde047" stroke="#1e293b" stroke-width="2.2"/>
+    <text x="430" y="61" font-size="12" font-weight="800" fill="#0f172a">3. CLIMAX (PEAK!)</text>
+    <text x="430" y="76" font-size="10" font-weight="700" fill="#78350f">Turning point of highest tension</text>
+
+    <!-- 4 Falling Action -->
+    <rect x="528" y="146" width="156" height="54" rx="10" fill="#ffedd5" stroke="#1e293b" stroke-width="2"/>
+    <text x="606" y="166" font-size="11.5" font-weight="800" fill="#9a3412">4. FALLING ACTION</text>
+    <text x="606" y="183" font-size="10" font-weight="600" fill="#7c2d12">Consequences unfold</text>
+
+    <!-- 5 Resolution -->
+    <rect x="660" y="218" width="156" height="54" rx="10" fill="#ffe4e6" stroke="#1e293b" stroke-width="2"/>
+    <text x="738" y="238" font-size="11.5" font-weight="800" fill="#881337">5. RESOLUTION</text>
+    <text x="738" y="255" font-size="10" font-weight="600" fill="#9f1239">New normal or twist ending</text>
+  </g>
+
+  <rect x="28" y="340" width="804" height="32" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="360" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#334155" text-anchor="middle">Also check for structural devices: foreshadowing · dramatic irony · pathetic fallacy · cyclical endings!</text>
+</svg>

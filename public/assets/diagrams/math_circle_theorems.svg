@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 490" width="860" height="490">
+  <rect width="860" height="490" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="478" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="24" y="18" width="320" height="32" rx="10" fill="#3b82f6" stroke="#1e40af" stroke-width="2"/>
+  <text x="184" y="39" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">CIRCLE THEOREMS — 4 MUST-KNOW RULES</text>
+
+  <!-- Card 1: Angle at Centre -->
+  <g transform="translate(28, 66)">
+    <rect width="390" height="196" rx="14" fill="#f0f9ff" stroke="#1e293b" stroke-width="2.2"/>
+    <rect x="14" y="12" width="24" height="24" rx="6" fill="#fde047" stroke="#ca8a04" stroke-width="1.6"/>
+    <text x="26" y="29" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">1</text>
+    <text x="48" y="29" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0c4a6e">Angle at Centre = 2 × Circumference</text>
+    <circle cx="110" cy="116" r="64" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+    <!-- Points A=(65,161), B=(155,161), O=(110,116), C=(110,52) -->
+    <polygon points="65,161 110,52 155,161 110,116" fill="#bae6fd" opacity="0.65" stroke="#0284c7" stroke-width="2.4" stroke-linejoin="round"/>
+    <circle cx="110" cy="116" r="4" fill="#0f172a"/>
+    <text x="110" y="142" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#be123c" text-anchor="middle">2x</text>
+    <text x="110" y="84" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0369a1" text-anchor="middle">x</text>
+    <text x="275" y="102" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">If angle at top is 55°</text>
+    <rect x="208" y="114" width="134" height="32" rx="8" fill="#fecdd3" stroke="#be123c" stroke-width="1.8"/>
+    <text x="275" y="135" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#881337" text-anchor="middle">centre = 110°</text>
+    <text x="275" y="168" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#64748b" text-anchor="middle">"Arrowhead shape"</text>
+  </g>
+
+  <!-- Card 2: Semicircle = 90° -->
+  <g transform="translate(442, 66)">
+    <rect width="390" height="196" rx="14" fill="#ecfdf5" stroke="#1e293b" stroke-width="2.2"/>
+    <rect x="14" y="12" width="24" height="24" rx="6" fill="#fde047" stroke="#ca8a04" stroke-width="1.6"/>
+    <text x="26" y="29" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">2</text>
+    <text x="48" y="29" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#064e3b">Angle in a Semicircle = 90°</text>
+    <circle cx="110" cy="116" r="64" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+    <!-- Diameter horizontal y=116 from 46 to 174; point on top (110,52) -->
+    <polygon points="46,116 110,52 174,116" fill="#a7f3d0" opacity="0.7" stroke="#059669" stroke-width="2.4" stroke-linejoin="round"/>
+    <!-- Right angle square at (110,52) rotated 45deg -->
+    <rect x="103" y="59" width="14" height="14" transform="rotate(45 110 66)" fill="#fbbf24" stroke="#b45309" stroke-width="1.8"/>
+    <circle cx="110" cy="116" r="4" fill="#0f172a"/>
+    <text x="110" y="136" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#065f46" text-anchor="middle">DIAMETER</text>
+    <text x="275" y="102" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">Always look for a line</text>
+    <text x="275" y="118" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">through the centre!</text>
+    <rect x="215" y="130" width="120" height="30" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+    <text x="275" y="150" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#92400e" text-anchor="middle">Top angle = 90°</text>
+  </g>
+
+  <!-- Card 3: Same Segment -->
+  <g transform="translate(28, 276)">
+    <rect width="390" height="196" rx="14" fill="#fdf4ff" stroke="#1e293b" stroke-width="2.2"/>
+    <rect x="14" y="12" width="24" height="24" rx="6" fill="#fde047" stroke="#ca8a04" stroke-width="1.6"/>
+    <text x="26" y="29" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">3</text>
+    <text x="48" y="29" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#6b21a8">Angles in Same Segment Are Equal</text>
+    <circle cx="110" cy="116" r="64" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+    <!-- Chord bottom: (68,164) to (152,164). Top points: (76,62) and (144,62) -->
+    <polygon points="68,164 76,62 152,164" fill="#f5d0fe" opacity="0.6" stroke="#a21caf" stroke-width="2.2"/>
+    <polygon points="68,164 144,62 152,164" fill="#e9d5ff" opacity="0.55" stroke="#7e22ce" stroke-width="2.2"/>
+    <text x="82" y="84" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#7e22ce">x</text>
+    <text x="133" y="84" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#7e22ce">x</text>
+    <text x="275" y="102" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">Both angles stand on</text>
+    <text x="275" y="118" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">the same chord arc.</text>
+    <rect x="215" y="130" width="120" height="30" rx="8" fill="#e9d5ff" stroke="#7e22ce" stroke-width="1.8"/>
+    <text x="275" y="150" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#581c87" text-anchor="middle">x = x ("Bowtie")</text>
+  </g>
+
+  <!-- Card 4: Cyclic Quadrilateral -->
+  <g transform="translate(442, 276)">
+    <rect width="390" height="196" rx="14" fill="#fff7ed" stroke="#1e293b" stroke-width="2.2"/>
+    <rect x="14" y="12" width="24" height="24" rx="6" fill="#fde047" stroke="#ca8a04" stroke-width="1.6"/>
+    <text x="26" y="29" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">4</text>
+    <text x="48" y="29" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#9a3412">Cyclic Quadrilateral Opposite = 180°</text>
+    <circle cx="110" cy="116" r="64" fill="#ffffff" stroke="#1e293b" stroke-width="2.5"/>
+    <!-- 4 corners ON circle -->
+    <polygon points="82,58 168,90 138,174 52,140" fill="#fed7aa" opacity="0.65" stroke="#ea580c" stroke-width="2.4" stroke-linejoin="round"/>
+    <text x="86" y="79" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f172a">a</text>
+    <text x="128" y="160" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f172a">b</text>
+    <text x="148" y="102" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#c2410c">c</text>
+    <text x="64" y="136" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#c2410c">d</text>
+    <text x="275" y="96" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">All 4 corners MUST</text>
+    <text x="275" y="112" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#334155" text-anchor="middle">touch the circumference!</text>
+    <rect x="208" y="124" width="134" height="44" rx="8" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
+    <text x="275" y="143" font-family="system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#9a3412" text-anchor="middle">a + b = 180°</text>
+    <text x="275" y="160" font-family="system-ui, sans-serif" font-size="12.5" font-weight="800" fill="#9a3412" text-anchor="middle">c + d = 180°</text>
+  </g>
+</svg>

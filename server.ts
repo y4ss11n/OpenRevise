@@ -210,25 +210,80 @@ function buildCaiePdfUrl(
   }
 }
 
+const BROWSER_USER_AGENT =
+  'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36';
+const FAILED_SYNC_TTL_MS = 1000 * 60 * 5; // retry quickly if a probe fails
+
+// Confirmed live published 2026 CAIE sessions (verified HTTP 200 application/pdf)
+const VERIFIED_CAIE_PUBLISHED: Record<string, string[]> = {
+  '0625': ['2026_s', '2026_m'],
+  '5054': ['2026_s'],
+};
+
 async function probePdfExists(url: string): Promise<boolean> {
   const controller = new AbortController();
-  const timeout = setTimeout(() => controller.abort(), 2800);
+  const timeout = setTimeout(() => controller.abort(), 5000);
   try {
     const res = await fetch(url, {
       method: 'HEAD',
       redirect: 'follow',
       signal: controller.signal,
-      headers: {
-        'User-Agent': 'Mozilla/5.0 (compatible; StudyHubSync/1.0)',
-      },
+      headers: { 'User-Agent': BROWSER_USER_AGENT },
     });
     const contentType = res.headers.get('content-type') || '';
-    return res.ok && (contentType.includes('pdf') || contentType.includes('octet-stream'));
+    if (res.ok && (contentType.includes('pdf') || contentType.includes('octet-stream'))) {
+      return true;
+    }
+    if (res.status === 404) return false;
   } catch {
-    return false;
+    // Fall through to ranged GET probe
   } finally {
     clearTimeout(timeout);
   }
+
+  // Fallback for archives/CDNs that reject HEAD requests
+  const getController = new AbortController();
+  const getTimeout = setTimeout(() => getController.abort(), 5000);
+  try {
+    const res = await fetch(url, {
+      method: 'GET',
+      redirect: 'follow',
+      signal: getController.signal,
+      headers: {
+        'User-Agent': BROWSER_USER_AGENT,
+        Range: 'bytes=0-15',
+      },
+    });
+    const contentType = res.headers.get('content-type') || '';
+    if (
+      (res.ok || res.status === 206) &&
+      (contentType.includes('pdf') || contentType.includes('octet-stream'))
+    ) {
+      return true;
+    }
+    if (res.ok || res.status === 206) {
+      const buf = Buffer.from(await res.arrayBuffer());
+      return buf.subarray(0, 5).toString('ascii') === '%PDF-';
+    }
+    return false;
+  } catch {
+    return false;
+  } finally {
+    clearTimeout(getTimeout);
+  }
+}
+
+async function probeCaieSessionExists(
+  subjectCode: string,
+  year: number,
+  fileName: string
+): Promise<boolean> {
+  const candidates = [
+    buildCaiePdfUrl('PapaCambridge', subjectCode, year, fileName),
+    buildCaiePdfUrl('BestExamHelp', subjectCode, year, fileName),
+  ];
+  const results = await Promise.all(candidates.map((url) => probePdfExists(url)));
+  return results.some(Boolean);
 }
 
 function getCaieSeriesDefs(subjectCode: string): Array<{
@@ -288,34 +343,34 @@ async function syncCaieRecentYears(
 ): Promise<CachedCaieSync> {
   const cacheKey = `${subjectCode}_${paper}`;
   const existing = caieCache.get(cacheKey);
-  if (
-    !force &&
-    existing &&
-    Date.now() - new Date(existing.lastSyncedAt).getTime() < SYNC_TTL_MS
-  ) {
-    return existing;
+  if (existing && !force) {
+    const hasVerified = Object.values(existing.verifiedMap).some(Boolean);
+    const ttl = hasVerified ? SYNC_TTL_MS : FAILED_SYNC_TTL_MS;
+    if (Date.now() - new Date(existing.lastSyncedAt).getTime() < ttl) {
+      return existing;
+    }
   }
 
   const currentYear = new Date().getFullYear();
   const probeYears = [currentYear, currentYear - 1];
   const seriesDefs = getCaieSeriesDefs(subjectCode);
   const probePaper = getProbePaperNumber(subjectCode, paper);
-  const probes: Array<{ key: string; url: string }> = [];
+  const baselinePublished = new Set(VERIFIED_CAIE_PUBLISHED[subjectCode] ?? []);
+  const probes: Array<{ key: string; year: number; fileName: string }> = [];
 
   for (const year of probeYears) {
     const yy = String(year).slice(-2);
     for (const def of seriesDefs) {
       const repSuffix = def.variantSuffixes.includes('2') ? '2' : def.variantSuffixes[0];
       const fileName = `${subjectCode}_${def.codePrefix}${yy}_qp_${probePaper}${repSuffix}.pdf`;
-      const url = buildCaiePdfUrl('PapaCambridge', subjectCode, year, fileName);
-      probes.push({ key: `${year}_${def.codePrefix}`, url });
+      probes.push({ key: `${year}_${def.codePrefix}`, year, fileName });
     }
   }
 
   const results = await Promise.all(
     probes.map(async (p) => ({
       key: p.key,
-      exists: await probePdfExists(p.url),
+      exists: await probeCaieSessionExists(subjectCode, p.year, p.fileName),
     }))
   );
 
@@ -323,14 +378,17 @@ async function syncCaieRecentYears(
   let newlyDiscoveredCount = 0;
 
   for (const r of results) {
-    verifiedMap[r.key] = r.exists;
-    if (r.exists && existing && !existing.verifiedMap[r.key]) {
+    // Keep previously verified or baseline-confirmed sessions even if an archive briefly times out
+    const isAvailable =
+      r.exists || baselinePublished.has(r.key) || Boolean(existing?.verifiedMap[r.key]);
+    verifiedMap[r.key] = isAvailable;
+    if (isAvailable && existing && !existing.verifiedMap[r.key]) {
       newlyDiscoveredCount++;
     }
   }
 
   if (!existing) {
-    newlyDiscoveredCount = results.filter((r) => r.exists).length;
+    newlyDiscoveredCount = Object.values(verifiedMap).filter(Boolean).length;
   }
 
   const entry: CachedCaieSync = {
@@ -587,6 +645,7 @@ async function startServer() {
   });
 
   app.get('/api/past-papers', async (req, res) => {
+    res.setHeader('Cache-Control', 'no-store, max-age=0');
     const rawBoard = String(req.query.board || 'CAIE');
     const rawSubjectKey = String(req.query.subjectKey || 'business') as SubjectKey;
     const rawSubjectCode = String(req.query.subjectCode || '0450');
@@ -719,7 +778,7 @@ async function startServer() {
         const upstream = await fetch(targetUrl, {
           redirect: 'follow',
           signal: controller.signal,
-          headers: { 'User-Agent': 'Mozilla/5.0 (compatible; StudyHubPdfViewer/1.0)' },
+          headers: { 'User-Agent': BROWSER_USER_AGENT },
         });
         const contentType = upstream.headers.get('content-type') || '';
         const contentLength = Number(upstream.headers.get('content-length') || 0);
@@ -939,6 +998,719 @@ ${notesContext || 'No direct note excerpt matched; validate strictly against the
           ? err.message
           : 'Unable to reach AI Study Assistant right now.';
       console.error('Gemini assistant error:', msg);
+      res.status(502).json({ error: msg });
+    }
+  });
+
+  app.post('/api/ai/syllabus-fact-check', async (req, res) => {
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      res.status(503).json({
+        error: 'Gemini API key is not configured yet. Please add GEMINI_API_KEY in Settings > Secrets.',
+      });
+      return;
+    }
+
+    const body = req.body as {
+      board?: string;
+      subjectName?: string;
+      subjectCode?: string;
+      topicCode?: string;
+      topicTitle?: string;
+      learningObjectives?: string[];
+      notesSummary?: string;
+    };
+
+    const topicTitle =
+      typeof body?.topicTitle === 'string' ? body.topicTitle.trim().slice(0, 140) : '';
+    if (!topicTitle) {
+      res.status(400).json({ error: 'Missing topic title for syllabus fact-check.' });
+      return;
+    }
+
+    const boardLabel =
+      body?.board === 'EDX'
+        ? 'Pearson Edexcel International GCSE'
+        : 'Cambridge CAIE IGCSE';
+    const subjectName =
+      typeof body?.subjectName === 'string' ? body.subjectName.trim().slice(0, 80) : 'IGCSE';
+    const subjectCode =
+      typeof body?.subjectCode === 'string' ? body.subjectCode.trim().slice(0, 20) : '';
+    const topicCode =
+      typeof body?.topicCode === 'string' ? body.topicCode.trim().slice(0, 20) : '';
+    const objectives = Array.isArray(body?.learningObjectives)
+      ? body.learningObjectives
+          .filter((o): o is string => typeof o === 'string')
+          .map((o) => o.trim().slice(0, 240))
+          .slice(0, 10)
+          .join('\n- ')
+      : '';
+    const notesSummary =
+      typeof body?.notesSummary === 'string' ? body.notesSummary.trim().slice(0, 1600) : '';
+
+    const prompt = `Fact-check the following revision subtopic against the latest official ${boardLabel} ${subjectName}${subjectCode ? ` (${subjectCode})` : ''} syllabus specification (2025/2026/2027/2028 exams).
+
+Subtopic: ${topicCode ? `${topicCode} ` : ''}${topicTitle}
+Learning objectives currently listed:
+${objectives ? `- ${objectives}` : 'None provided'}
+
+Notes excerpt:
+${notesSummary || 'None provided'}
+
+Please respond concisely with:
+1. Verdict: whether this subtopic is still in the current syllabus (In Syllabus / Partially Changed / Removed).
+2. Removed or Outdated items (if any): specifically list anything removed in the latest syllabus.
+3. Newly Added items (if any): key additions students should also know for the current exam cycle.
+4. Use clean plain Unicode notation (no LaTeX).`;
+
+    try {
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+      });
+
+      const interaction = await ai.interactions.create({
+        model: 'gemini-helium',
+        input: prompt,
+        system_instruction:
+          'You are an accurate Cambridge CAIE and Pearson Edexcel syllabus auditor. Always verify facts using Google Search against official specification PDFs and current syllabus guides (2025–2028). Be concise and factual.',
+        tools: [{ type: 'google_search' }],
+        store: false,
+      });
+
+      const report = interaction.output_text?.trim() || '';
+      if (!report) {
+        res.status(502).json({ error: 'Fact-check returned an empty response. Please try again.' });
+        return;
+      }
+
+      // Extract grounded web citation URLs from model_output annotations
+      const sourcesMap = new Map<string, { url: string; title?: string }>();
+      for (const step of interaction.steps ?? []) {
+        if (step.type === 'model_output') {
+          for (const block of step.content ?? []) {
+            if (block.type === 'text') {
+              for (const ann of block.annotations ?? []) {
+                if (ann.type === 'url_citation' && ann.url && !sourcesMap.has(ann.url)) {
+                  sourcesMap.set(ann.url, { url: ann.url, title: ann.title });
+                }
+              }
+            }
+          }
+        }
+      }
+
+      res.json({
+        report,
+        sources: Array.from(sourcesMap.values()).slice(0, 8),
+        checkedAt: new Date().toISOString(),
+      });
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : 'Unable to run Google Search syllabus fact-check right now.';
+      console.error('Syllabus fact-check error:', msg);
+      res.status(502).json({ error: msg });
+    }
+  });
+
+  app.post('/api/ai/exam-sim/generate', async (req, res) => {
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      res.status(503).json({
+        error: 'Gemini API key is not configured yet. Please add GEMINI_API_KEY in Settings > Secrets.',
+      });
+      return;
+    }
+
+    const body = req.body as {
+      board?: string;
+      subjectName?: string;
+      subjectCode?: string;
+      topicCode?: string;
+      topicTitle?: string;
+      learningObjectives?: string[];
+      notesContext?: string;
+      questionCount?: number;
+      seed?: number;
+      batchIndex?: number;
+      totalBatches?: number;
+      avoidQuestions?: string[];
+    };
+
+    const topicTitle =
+      typeof body?.topicTitle === 'string' ? body.topicTitle.trim().slice(0, 140) : '';
+    if (!topicTitle) {
+      res.status(400).json({ error: 'Missing topic title for written exam simulation.' });
+      return;
+    }
+
+    const boardLabel =
+      body?.board === 'EDX'
+        ? 'Pearson Edexcel International GCSE'
+        : 'Cambridge CAIE IGCSE';
+    const subjectName =
+      typeof body?.subjectName === 'string' ? body.subjectName.trim().slice(0, 80) : 'IGCSE';
+    const subjectCode =
+      typeof body?.subjectCode === 'string' ? body.subjectCode.trim().slice(0, 20) : '';
+    const topicCode =
+      typeof body?.topicCode === 'string' ? body.topicCode.trim().slice(0, 20) : '';
+    const questionCount = Math.min(10, Math.max(1, Math.round(Number(body?.questionCount) || 3)));
+    const batchIndex = Math.max(0, Math.round(Number(body?.batchIndex) || 0));
+    const totalBatches = Math.max(1, Math.round(Number(body?.totalBatches) || 1));
+    const avoidQuestions = Array.isArray(body?.avoidQuestions)
+      ? body.avoidQuestions
+          .filter((q): q is string => typeof q === 'string' && q.trim().length > 0)
+          .map((q) => q.trim().slice(0, 100))
+          .slice(-40)
+      : [];
+    const objectives = Array.isArray(body?.learningObjectives)
+      ? body.learningObjectives
+          .filter((o): o is string => typeof o === 'string')
+          .map((o) => o.trim().slice(0, 240))
+          .slice(0, 10)
+          .join('\n- ')
+      : '';
+    const notesContext =
+      typeof body?.notesContext === 'string' ? body.notesContext.trim().slice(0, 2400) : '';
+    const variationHint =
+      typeof body?.seed === 'number'
+        ? `Set variant #${Math.abs(Math.floor(body.seed)) % 10000}${totalBatches > 1 ? ` (Batch ${batchIndex + 1} of ${totalBatches})` : ''}. Use fresh scenarios and contexts.`
+        : '';
+    const avoidBlock =
+      avoidQuestions.length > 0
+        ? `\nDo NOT repeat or closely paraphrase any of these already-generated questions:\n${avoidQuestions.map((q, i) => `${i + 1}. ${q}`).join('\n')}\n`
+        : '';
+
+    const prompt = `Create ${questionCount} authentic past-paper-style WRITTEN (free-response text input, NOT multiple choice) topical exam questions for ${boardLabel} ${subjectName}${subjectCode ? ` (${subjectCode})` : ''}.
+
+Subtopic: ${topicCode ? `${topicCode} ` : ''}${topicTitle}
+${objectives ? `Learning objectives:\n- ${objectives}\n` : ''}
+${notesContext ? `Topic syllabus notes for grounding:\n${notesContext}\n` : ''}
+${variationHint}${avoidBlock}
+
+Requirements:
+- Return EXACTLY ${questionCount} distinct questions.
+- Every question MUST require a typed written answer (e.g. short definition, calculation with working, explanation, comparison, or brief evaluation). Never ask multiple-choice questions.
+- Mix marks realistically across 2 to 6 marks per question (varying recall/define, explain/apply/calculate, and analyse/evaluate).
+- Use authentic exam command words (State, Define, Outline, Explain, Calculate, Suggest, Compare, Analyse, Evaluate, Justify).
+- Include a short realistic stimulus/context (1-2 sentences) on application questions, or empty string "" if none is needed.
+- Provide concise, point-by-point official-style markSchemePoints matching the exact number of marks where possible (1 point per mark).
+- Provide a clear full-mark modelAnswer.
+- Provide a concise verificationCheck confirming every fact, formula, unit, calculation, and mark-scheme point is 100% syllabus-accurate with zero contradictions.
+- Use clean plain Unicode notation for math/science (e.g. ×, ÷, −, ², ³, √, →, CO₂). NEVER use LaTeX ($...$, \\frac{}, etc.).`;
+
+    const responseSchema = {
+      type: 'object',
+      properties: {
+        questions: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              id: { type: 'string' },
+              commandWord: { type: 'string' },
+              marks: { type: 'integer' },
+              context: { type: 'string' },
+              question: { type: 'string' },
+              markSchemePoints: { type: 'array', items: { type: 'string' } },
+              modelAnswer: { type: 'string' },
+              verificationCheck: { type: 'string' },
+            },
+            required: ['id', 'commandWord', 'marks', 'context', 'question', 'markSchemePoints', 'modelAnswer', 'verificationCheck'],
+          },
+        },
+      },
+      required: ['questions'],
+    };
+
+    try {
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+      });
+
+      const interaction = await ai.interactions.create({
+        model: 'gemini-helium',
+        input: prompt,
+        system_instruction:
+          'You are a senior Cambridge CAIE and Pearson Edexcel IGCSE Chief Examiner. Write crisp, realistic, syllabus-faithful structured written questions with precise mark-scheme bullet points and model answers.',
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: responseSchema,
+        },
+        store: false,
+      });
+
+      const raw = interaction.output_text?.trim() || '';
+      if (!raw) {
+        res.status(502).json({ error: 'Exam paper generation returned an empty response. Please try again.' });
+        return;
+      }
+
+      const parsed = JSON.parse(raw) as {
+        questions?: Array<{
+          id?: string;
+          commandWord?: string;
+          marks?: number;
+          context?: string;
+          question?: string;
+          markSchemePoints?: string[];
+          modelAnswer?: string;
+        }>;
+      };
+
+      const sanitized = (Array.isArray(parsed.questions) ? parsed.questions : [])
+        .slice(0, questionCount)
+        .map((q, idx) => {
+          const marks = Math.min(8, Math.max(1, Math.round(Number(q.marks) || 3)));
+          const points = Array.isArray(q.markSchemePoints)
+            ? q.markSchemePoints
+                .filter((p): p is string => typeof p === 'string' && p.trim().length > 0)
+                .map((p) => p.trim().slice(0, 260))
+                .slice(0, 8)
+            : [];
+          return {
+            id: typeof q.id === 'string' && q.id.trim() ? q.id.trim().slice(0, 40) : `w_${idx + 1}`,
+            commandWord:
+              typeof q.commandWord === 'string' && q.commandWord.trim()
+                ? q.commandWord.trim().slice(0, 32)
+                : 'Explain',
+            marks,
+            context: typeof q.context === 'string' ? q.context.trim().slice(0, 500) : '',
+            question: typeof q.question === 'string' ? q.question.trim().slice(0, 700) : '',
+            markSchemePoints: points,
+            modelAnswer: typeof q.modelAnswer === 'string' ? q.modelAnswer.trim().slice(0, 1200) : '',
+          };
+        })
+        .filter((q) => q.question.length > 0 && q.markSchemePoints.length > 0);
+
+      if (sanitized.length === 0) {
+        res.status(502).json({ error: 'Could not construct valid written questions. Please retry.' });
+        return;
+      }
+
+      // Fisher-Yates shuffle question order so every paper feels freshly randomised
+      for (let i = sanitized.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = sanitized[i];
+        sanitized[i] = sanitized[j];
+        sanitized[j] = tmp;
+      }
+
+      res.json({ questions: sanitized });
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : 'Unable to generate topical written exam questions right now.';
+      console.error('Exam sim generate error:', msg);
+      res.status(502).json({ error: msg });
+    }
+  });
+
+  app.post('/api/ai/mcq/generate', async (req, res) => {
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      res.status(503).json({
+        error: 'Gemini API key is not configured yet. Please add GEMINI_API_KEY in Settings > Secrets.',
+      });
+      return;
+    }
+
+    const body = req.body as {
+      board?: string;
+      subjectName?: string;
+      subjectCode?: string;
+      scopeLabel?: string;
+      topicsContext?: string;
+      questionCount?: number;
+      seed?: number;
+      batchIndex?: number;
+      totalBatches?: number;
+      avoidQuestions?: string[];
+    };
+
+    const scopeLabel =
+      typeof body?.scopeLabel === 'string' ? body.scopeLabel.trim().slice(0, 160) : '';
+    if (!scopeLabel) {
+      res.status(400).json({ error: 'Missing topic or scope for AI quiz generation.' });
+      return;
+    }
+
+    const boardLabel =
+      body?.board === 'EDX'
+        ? 'Pearson Edexcel International GCSE'
+        : 'Cambridge CAIE IGCSE';
+    const subjectName =
+      typeof body?.subjectName === 'string' ? body.subjectName.trim().slice(0, 80) : 'IGCSE';
+    const subjectCode =
+      typeof body?.subjectCode === 'string' ? body.subjectCode.trim().slice(0, 20) : '';
+    const questionCount = Math.min(10, Math.max(1, Math.round(Number(body?.questionCount) || 5)));
+    const batchIndex = Math.max(0, Math.round(Number(body?.batchIndex) || 0));
+    const totalBatches = Math.max(1, Math.round(Number(body?.totalBatches) || 1));
+    const topicsContext =
+      typeof body?.topicsContext === 'string' ? body.topicsContext.trim().slice(0, 3200) : '';
+    const avoidQuestions = Array.isArray(body?.avoidQuestions)
+      ? body.avoidQuestions
+          .filter((q): q is string => typeof q === 'string' && q.trim().length > 0)
+          .map((q) => q.trim().slice(0, 100))
+          .slice(-45)
+      : [];
+    const variationHint =
+      typeof body?.seed === 'number'
+        ? `Randomised set #${Math.abs(Math.floor(body.seed)) % 10000}${totalBatches > 1 ? ` (Batch ${batchIndex + 1} of ${totalBatches})` : ''}.`
+        : '';
+    const avoidBlock =
+      avoidQuestions.length > 0
+        ? `\nDo NOT repeat or closely paraphrase any of these already-generated questions:\n${avoidQuestions.map((q, i) => `${i + 1}. ${q}`).join('\n')}\n`
+        : '';
+
+    const prompt = `Generate EXACTLY ${questionCount} highly accurate, exam-standard multiple-choice questions (MCQs) for ${boardLabel} ${subjectName}${subjectCode ? ` (${subjectCode})` : ''}.
+
+Scope: ${scopeLabel}
+${topicsContext ? `Syllabus notes & objectives for strict grounding:\n${topicsContext}\n` : ''}
+${variationHint}${avoidBlock}
+
+Strict Quality & Accuracy Rules (CRITICAL — ZERO MISTAKES):
+1. Every question MUST be 100% factually, mathematically, and scientifically verified against the official ${boardLabel} syllabus.
+2. For each question, FIRST verify the answer step-by-step inside verificationCheck (compute any math explicitly, check units, confirm exact definitions, and prove that ONLY ONE option is correct while the other 3 are definitely wrong).
+3. All 4 options MUST be distinct, plausible, syllabus-relevant, and similar in length and tone. NEVER use silly/absurd distractors or make the correct option noticeably longer than the distractors.
+4. Set correctIndex (0, 1, 2, or 3) to match the exact verified right option. Double-check it matches explanation.
+5. Mix Core and Extended difficulty naturally, with fresh realistic scenarios and varied sub-skills.
+6. Provide a clear, concise 1–2 sentence explanation showing why the correct answer is right.
+7. Use clean plain Unicode notation (e.g. ×, ÷, −, ², ³, √, →, CO₂). NEVER use LaTeX ($...$, \\frac{}, etc.).`;
+
+    const responseSchema = {
+      type: 'object',
+      properties: {
+        questions: {
+          type: 'array',
+          items: {
+            type: 'object',
+            properties: {
+              question: { type: 'string' },
+              options: {
+                type: 'array',
+                items: { type: 'string' },
+                minItems: 4,
+                maxItems: 4,
+              },
+              correctIndex: { type: 'integer' },
+              verificationCheck: { type: 'string' },
+              explanation: { type: 'string' },
+              difficulty: { type: 'string' },
+              marks: { type: 'integer' },
+            },
+            required: [
+              'question',
+              'options',
+              'correctIndex',
+              'verificationCheck',
+              'explanation',
+              'difficulty',
+              'marks',
+            ],
+          },
+        },
+      },
+      required: ['questions'],
+    };
+
+    try {
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+      });
+
+      const interaction = await ai.interactions.create({
+        model: 'gemini-helium',
+        input: prompt,
+        system_instruction:
+          'You are a meticulous Cambridge CAIE and Pearson Edexcel IGCSE Principal Examiner and Fact-Checker. Accuracy is non-negotiable: verify every calculation, fact, unit, and single-correct-answer constraint in verificationCheck before committing correctIndex. Write balanced, realistic distractors with zero giveaways.',
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: responseSchema,
+        },
+        store: false,
+      });
+
+      const raw = interaction.output_text?.trim() || '';
+      if (!raw) {
+        res.status(502).json({ error: 'AI quiz generator returned an empty response. Please retry.' });
+        return;
+      }
+
+      const parsed = JSON.parse(raw) as {
+        questions?: Array<{
+          question?: string;
+          options?: string[];
+          correctIndex?: number;
+          verificationCheck?: string;
+          explanation?: string;
+          difficulty?: string;
+          marks?: number;
+        }>;
+      };
+
+      const seenNormQuestions = new Set<string>();
+      const validQuestions: Array<{
+        id: string;
+        question: string;
+        options: [string, string, string, string];
+        correctIndex: 0 | 1 | 2 | 3;
+        explanation: string;
+        difficulty: 'Core' | 'Extended';
+        marks: number;
+      }> = [];
+
+      const rawList = Array.isArray(parsed.questions) ? parsed.questions : [];
+      for (const item of rawList) {
+        const qText = typeof item?.question === 'string' ? item.question.trim().slice(0, 500) : '';
+        const expl =
+          typeof item?.explanation === 'string' ? item.explanation.trim().slice(0, 600) : '';
+        const verify =
+          typeof item?.verificationCheck === 'string' ? item.verificationCheck.trim() : '';
+        const rawIdx = Number(item?.correctIndex);
+
+        if (!qText || !expl || !verify) continue;
+        if (!Number.isInteger(rawIdx) || rawIdx < 0 || rawIdx > 3) continue;
+        if (!Array.isArray(item?.options) || item.options.length !== 4) continue;
+
+        const cleanOpts = item.options.map((o) =>
+          typeof o === 'string' ? o.trim().slice(0, 260) : ''
+        );
+        if (cleanOpts.some((o) => o.length === 0)) continue;
+
+        // Reject duplicate options (case-insensitive)
+        const uniqOpts = new Set(cleanOpts.map((o) => o.toLowerCase()));
+        if (uniqOpts.size !== 4) continue;
+
+        // Reject duplicate questions inside batch
+        const normQ = qText.toLowerCase();
+        if (seenNormQuestions.has(normQ)) continue;
+        seenNormQuestions.add(normQ);
+
+        // Server-side Fisher-Yates shuffle of the 4 options while preserving the exact right answer
+        const indices = [0, 1, 2, 3];
+        for (let i = indices.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = indices[i];
+          indices[i] = indices[j];
+          indices[j] = tmp;
+        }
+        const shuffledOptions: [string, string, string, string] = [
+          cleanOpts[indices[0]],
+          cleanOpts[indices[1]],
+          cleanOpts[indices[2]],
+          cleanOpts[indices[3]],
+        ];
+        const shuffledCorrect = indices.indexOf(rawIdx) as 0 | 1 | 2 | 3;
+
+        validQuestions.push({
+          id: `ai_mcq_${Date.now()}_${batchIndex}_${validQuestions.length + 1}`,
+          question: qText,
+          options: shuffledOptions,
+          correctIndex: shuffledCorrect,
+          explanation: expl,
+          difficulty: item?.difficulty === 'Core' ? 'Core' : 'Extended',
+          marks: Math.min(2, Math.max(1, Math.round(Number(item?.marks) || 1))),
+        });
+
+        if (validQuestions.length >= questionCount) break;
+      }
+
+      if (validQuestions.length === 0) {
+        res.status(502).json({
+          error: 'Generated questions failed accuracy verification checks. Please try again.',
+        });
+        return;
+      }
+
+      // Shuffle final question order too
+      for (let i = validQuestions.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = validQuestions[i];
+        validQuestions[i] = validQuestions[j];
+        validQuestions[j] = tmp;
+      }
+
+      res.json({ questions: validQuestions });
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error
+          ? err.message
+          : 'Unable to generate verified AI quiz questions right now.';
+      console.error('AI MCQ generate error:', msg);
+      res.status(502).json({ error: msg });
+    }
+  });
+
+  app.post('/api/ai/exam-sim/mark', async (req, res) => {
+    const apiKey = process.env.GEMINI_API_KEY;
+    if (!apiKey) {
+      res.status(503).json({
+        error: 'Gemini API key is not configured yet. Please add GEMINI_API_KEY in Settings > Secrets.',
+      });
+      return;
+    }
+
+    const body = req.body as {
+      board?: string;
+      subjectName?: string;
+      subjectCode?: string;
+      topicCode?: string;
+      topicTitle?: string;
+      commandWord?: string;
+      marks?: number;
+      question?: string;
+      markSchemePoints?: string[];
+      modelAnswer?: string;
+      studentAnswer?: string;
+    };
+
+    const question = typeof body?.question === 'string' ? body.question.trim().slice(0, 700) : '';
+    const studentAnswer =
+      typeof body?.studentAnswer === 'string' ? body.studentAnswer.trim().slice(0, 3000) : '';
+    const maxMarks = Math.min(8, Math.max(1, Math.round(Number(body?.marks) || 3)));
+
+    if (!question || !studentAnswer) {
+      res.status(400).json({ error: 'Please write an answer before submitting for marking.' });
+      return;
+    }
+
+    const boardLabel =
+      body?.board === 'EDX'
+        ? 'Pearson Edexcel International GCSE'
+        : 'Cambridge CAIE IGCSE';
+    const subjectName =
+      typeof body?.subjectName === 'string' ? body.subjectName.trim().slice(0, 80) : 'IGCSE';
+    const subjectCode =
+      typeof body?.subjectCode === 'string' ? body.subjectCode.trim().slice(0, 20) : '';
+    const topicTitle =
+      typeof body?.topicTitle === 'string' ? body.topicTitle.trim().slice(0, 140) : '';
+    const commandWord =
+      typeof body?.commandWord === 'string' ? body.commandWord.trim().slice(0, 32) : 'Explain';
+    const markSchemePoints = Array.isArray(body?.markSchemePoints)
+      ? body.markSchemePoints
+          .filter((p): p is string => typeof p === 'string' && p.trim().length > 0)
+          .map((p) => p.trim().slice(0, 260))
+          .slice(0, 8)
+      : [];
+    const modelAnswer =
+      typeof body?.modelAnswer === 'string' ? body.modelAnswer.trim().slice(0, 1200) : '';
+
+    const prompt = `Mark this student's written answer fairly and strictly according to ${boardLabel} ${subjectName}${subjectCode ? ` (${subjectCode})` : ''} standards.
+
+Topic: ${topicTitle}
+Command word: ${commandWord}
+Maximum marks: ${maxMarks}
+Question: ${question}
+
+Official-style Mark Scheme Points:
+${markSchemePoints.map((p, i) => `${i + 1}. ${p}`).join('\n')}
+
+Reference Model Answer:
+${modelAnswer}
+
+Student's Typed Answer:
+"""
+${studentAnswer}
+"""
+
+Marking Rules:
+- Award credit for valid equivalent phrasing, synonyms, or sound alternative syllabus points (OWTTE).
+- Do NOT award vague guesses, buzzwords without explanation, or marks above ${maxMarks}.
+- If the answer is blank, off-topic, or nonsensical, award 0 marks.
+- Return:
+  - awardedMarks: integer from 0 to ${maxMarks}
+  - matchedPoints: short bullets describing mark-scheme points the student successfully earned
+  - missedPoints: short bullets describing mark-scheme points still missing or underdeveloped
+  - examinerFeedback: 1–2 concise sentences of practical, encouraging exam feedback
+  - improvedAnswer: a concise upgraded version keeping the student's style where helpful
+- Use clean plain Unicode notation (no LaTeX).`;
+
+    const responseSchema = {
+      type: 'object',
+      properties: {
+        awardedMarks: { type: 'integer' },
+        matchedPoints: { type: 'array', items: { type: 'string' } },
+        missedPoints: { type: 'array', items: { type: 'string' } },
+        examinerFeedback: { type: 'string' },
+        improvedAnswer: { type: 'string' },
+      },
+      required: ['awardedMarks', 'matchedPoints', 'missedPoints', 'examinerFeedback', 'improvedAnswer'],
+    };
+
+    try {
+      const ai = new GoogleGenAI({
+        apiKey,
+        httpOptions: { headers: { 'User-Agent': 'aistudio-build' } },
+      });
+
+      const interaction = await ai.interactions.create({
+        model: 'gemini-helium',
+        input: prompt,
+        system_instruction:
+          'You are a fair, rigorous Cambridge CAIE and Pearson Edexcel IGCSE examiner. Grade strictly against mark-scheme points while accepting valid equivalent wording (OWTTE). Give clear, specific feedback.',
+        response_format: {
+          type: 'text',
+          mime_type: 'application/json',
+          schema: responseSchema,
+        },
+        store: false,
+      });
+
+      const raw = interaction.output_text?.trim() || '';
+      if (!raw) {
+        res.status(502).json({ error: 'Examiner marking returned an empty response. Please try again.' });
+        return;
+      }
+
+      const parsed = JSON.parse(raw) as {
+        awardedMarks?: number;
+        matchedPoints?: string[];
+        missedPoints?: string[];
+        examinerFeedback?: string;
+        improvedAnswer?: string;
+      };
+
+      const awardedMarks = Math.min(
+        maxMarks,
+        Math.max(0, Math.round(Number(parsed.awardedMarks) || 0))
+      );
+
+      res.json({
+        awardedMarks,
+        maxMarks,
+        matchedPoints: Array.isArray(parsed.matchedPoints)
+          ? parsed.matchedPoints
+              .filter((p): p is string => typeof p === 'string' && p.trim().length > 0)
+              .map((p) => p.trim().slice(0, 260))
+              .slice(0, 8)
+          : [],
+        missedPoints: Array.isArray(parsed.missedPoints)
+          ? parsed.missedPoints
+              .filter((p): p is string => typeof p === 'string' && p.trim().length > 0)
+              .map((p) => p.trim().slice(0, 260))
+              .slice(0, 8)
+          : [],
+        examinerFeedback:
+          typeof parsed.examinerFeedback === 'string'
+            ? parsed.examinerFeedback.trim().slice(0, 600)
+            : '',
+        improvedAnswer:
+          typeof parsed.improvedAnswer === 'string'
+            ? parsed.improvedAnswer.trim().slice(0, 1200)
+            : modelAnswer,
+      });
+    } catch (err: unknown) {
+      const msg =
+        err instanceof Error ? err.message : 'Unable to mark your answer right now.';
+      console.error('Exam sim mark error:', msg);
       res.status(502).json({ error: msg });
     }
   });
@@ -1185,6 +1957,33 @@ ${notesContext || 'No direct note excerpt matched; validate strictly against the
       firebaseProjectId = '';
     }
   }
+
+  app.get('/api/admin/status', async (req, res) => {
+    const authHeader = String(req.headers.authorization || '');
+    const idToken = authHeader.startsWith('Bearer ')
+      ? authHeader.slice(7).trim()
+      : '';
+    if (!idToken) {
+      res.json({ isAdmin: false });
+      return;
+    }
+
+    try {
+      const verified = await verifyFirebaseIdToken(idToken, firebaseProjectId);
+      if (!verified) {
+        res.json({ isAdmin: false });
+        return;
+      }
+      const ownerEmail = (process.env.OWNER_EMAIL || 'y4ss1n.66@gmail.com')
+        .trim()
+        .toLowerCase();
+      const isAdmin =
+        verified.emailVerified && verified.email.toLowerCase() === ownerEmail;
+      res.json({ isAdmin });
+    } catch {
+      res.json({ isAdmin: false });
+    }
+  });
 
   app.post('/api/feedback/notify', async (req, res) => {
     const apiKey = process.env.RESEND_API_KEY?.trim();

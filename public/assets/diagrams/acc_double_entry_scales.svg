@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 410" width="860" height="410">
+  <rect width="860" height="410" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="398" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="24" y="18" width="350" height="32" rx="10" fill="#0d9488" stroke="#115e59" stroke-width="2"/>
+  <text x="199" y="39" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">ACCOUNTING EQUATION &amp; DEAD CLIC</text>
+
+  <!-- Balanced Seesaw Scale -->
+  <g transform="translate(36, 74)">
+    <text x="200" y="20" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a" text-anchor="middle">The Equation MUST ALWAYS Balance!</text>
+    <!-- Fulcrum triangle -->
+    <polygon points="200,148 166,204 234,204" fill="#fbbf24" stroke="#1e293b" stroke-width="2.5" stroke-linejoin="round"/>
+    <rect x="130" y="204" width="140" height="14" rx="5" fill="#94a3b8" stroke="#1e293b" stroke-width="2"/>
+    <!-- Seesaw beam -->
+    <rect x="20" y="138" width="360" height="14" rx="6" fill="#334155" stroke="#0f172a" stroke-width="2"/>
+
+    <!-- Left pan: ASSETS -->
+    <rect x="28" y="64" width="152" height="72" rx="14" fill="#bae6fd" stroke="#1e293b" stroke-width="2.5"/>
+    <text x="104" y="92" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#0c4a6e" text-anchor="middle">ASSETS</text>
+    <text x="104" y="110" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#0369a1" text-anchor="middle">What the business OWNS</text>
+    <text x="104" y="124" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#0c4a6e" text-anchor="middle">(Cash, Bank, Inventory, Vans)</text>
+
+    <!-- Equal badge -->
+    <circle cx="200" cy="145" r="14" fill="#fde047" stroke="#1e293b" stroke-width="2.2"/>
+    <text x="200" y="150" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#0f172a" text-anchor="middle">=</text>
+
+    <!-- Right pan: CAPITAL + LIABILITIES -->
+    <rect x="220" y="64" width="152" height="72" rx="14" fill="#fecdd3" stroke="#1e293b" stroke-width="2.5"/>
+    <text x="296" y="88" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#881337" text-anchor="middle">CAPITAL +</text>
+    <text x="296" y="106" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#881337" text-anchor="middle">LIABILITIES</text>
+    <text x="296" y="124" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#9f1239" text-anchor="middle">(Owner funds + Loans/Owed)</text>
+
+    <!-- T-Account miniature -->
+    <rect x="44" y="232" width="312" height="80" rx="12" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+    <line x1="64" y1="258" x2="336" y2="258" stroke="#1e293b" stroke-width="2.5"/>
+    <line x1="200" y1="258" x2="200" y2="302" stroke="#1e293b" stroke-width="2.5"/>
+    <text x="200" y="250" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a" text-anchor="middle">CASHBOOK / LEDGER T-ACCOUNT</text>
+    <text x="132" y="276" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#0284c7" text-anchor="middle">Dr (DEBIT — LEFT)</text>
+    <text x="132" y="294" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#334155" text-anchor="middle">Value coming IN</text>
+    <text x="268" y="276" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#be123c" text-anchor="middle">Cr (CREDIT — RIGHT)</text>
+    <text x="268" y="294" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#334155" text-anchor="middle">Value going OUT</text>
+  </g>
+
+  <!-- Right side: DEAD CLIC -->
+  <g transform="translate(466, 74)">
+    <rect width="366" height="310" rx="16" fill="#f8fafc" stroke="#1e293b" stroke-width="2.5"/>
+    <text x="183" y="30" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#0f172a" text-anchor="middle">DEAD CLIC — GOLDEN RULE</text>
+
+    <!-- DEAD box -->
+    <rect x="20" y="46" width="154" height="214" rx="12" fill="#dbeafe" stroke="#1e293b" stroke-width="2.2"/>
+    <rect x="34" y="58" width="126" height="28" rx="7" fill="#2563eb"/>
+    <text x="97" y="77" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">D · E · A · D</text>
+    <text x="97" y="106" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">INCREASE = DEBIT</text>
+    <g font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a">
+      <text x="34" y="136">D — Debit:</text>
+      <text x="34" y="166">E — Expenses</text>
+      <text x="34" y="196">A — Assets</text>
+      <text x="34" y="226">D — Drawings</text>
+    </g>
+    <text x="97" y="250" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#1e40af" text-anchor="middle">(Decrease = Credit)</text>
+
+    <!-- CLIC box -->
+    <rect x="192" y="46" width="154" height="214" rx="12" fill="#ffe4e6" stroke="#1e293b" stroke-width="2.2"/>
+    <rect x="206" y="58" width="126" height="28" rx="7" fill="#e11d48"/>
+    <text x="269" y="77" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">C · L · I · C</text>
+    <text x="269" y="106" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#881337" text-anchor="middle">INCREASE = CREDIT</text>
+    <g font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#0f172a">
+      <text x="206" y="136">C — Credit:</text>
+      <text x="206" y="166">L — Liabilities</text>
+      <text x="206" y="196">I — Income / Sales</text>
+      <text x="206" y="226">C — Capital</text>
+    </g>
+    <text x="269" y="250" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#9f1239" text-anchor="middle">(Decrease = Debit)</text>
+
+    <rect x="20" y="270" width="326" height="26" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="183" y="287" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#92400e" text-anchor="middle">Every transaction = 1 Debit + 1 Equal Credit!</text>
+  </g>
+</svg>

@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470">
+  <rect width="860" height="470" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="458" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="24" y="18" width="386" height="32" rx="10" fill="#0284c7" stroke="#075985" stroke-width="2"/>
+  <text x="217" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.4">SHC &amp; LATENT HEAT CURVE</text>
+  <text x="832" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">IGCSE PHYSICS</text>
+
+  <!-- Left: Heating Curve -->
+  <g transform="translate(26, 68)">
+    <rect x="0" y="0" width="516" height="338" rx="16" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+    <text x="258" y="24" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#991b1b" text-anchor="middle">HEATING CURVE OF WATER (ICE → LIQUID → STEAM)</text>
+
+    <!-- Axes -->
+    <line x1="60" y1="286" x2="486" y2="286" stroke="#334155" stroke-width="2.5"/>
+    <line x1="60" y1="46" x2="60" y2="286" stroke="#334155" stroke-width="2.5"/>
+    <text x="273" y="310" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#475569" text-anchor="middle">Time / Thermal Energy Supplied (J)</text>
+    <text x="24" y="166" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#475569" text-anchor="middle" transform="rotate(-90 24 166)">Temperature (°C)</text>
+
+    <!-- Temp tick labels -->
+    <text x="52" y="232" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#1e40af" text-anchor="end">0°C</text>
+    <text x="52" y="106" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#dc2626" text-anchor="end">100°C</text>
+    <line x1="60" y1="228" x2="480" y2="228" stroke="#93c5fd" stroke-width="1.2" stroke-dasharray="4 4"/>
+    <line x1="60" y1="102" x2="480" y2="102" stroke="#fca5a5" stroke-width="1.2" stroke-dasharray="4 4"/>
+
+    <!-- Curve segments -->
+    <path d="M68,274 L126,228 L206,228 L314,102 L422,102 L476,56" fill="none" stroke="#dc2626" stroke-width="4.5" stroke-linejoin="round" stroke-linecap="round"/>
+
+    <!-- Highlight flat plateaus -->
+    <rect x="128" y="200" width="76" height="22" rx="5" fill="#dbeafe" stroke="#2563eb" stroke-width="1.4"/>
+    <text x="166" y="214.5" font-family="system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#1e3a8a" text-anchor="middle">MELTING (flat!)</text>
+
+    <rect x="318" y="74" width="100" height="22" rx="5" fill="#fef3c7" stroke="#d97706" stroke-width="1.4"/>
+    <text x="368" y="88.5" font-family="system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#92400e" text-anchor="middle">BOILING (flat!)</text>
+
+    <!-- Slope labels -->
+    <text x="86" y="264" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800" fill="#334155">Solid</text>
+    <text x="234" y="160" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#0284c7" transform="rotate(-48 234 160)">Liquid (E = mcΔT)</text>
+    <text x="444" y="90" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800" fill="#991b1b">Gas</text>
+
+    <text x="268" y="254" font-family="system-ui, sans-serif" font-size="8.4" font-weight="700" fill="#1e40af" text-anchor="middle">Flat = energy breaks bonds</text>
+    <text x="268" y="266" font-family="system-ui, sans-serif" font-size="8.4" font-weight="700" fill="#1e40af" text-anchor="middle">(Potential E↑, Kinetic E same!)</text>
+  </g>
+
+  <!-- Right: SHC & Latent Heat Formula Cards -->
+  <g transform="translate(558, 68)">
+    <rect x="0" y="0" width="276" height="338" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <text x="138" y="24" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">TWO THERMAL EQUATIONS</text>
+
+    <rect x="16" y="42" width="244" height="128" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <text x="138" y="64" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#166534" text-anchor="middle">SLOPES (TEMP CHANGES)</text>
+    <text x="138" y="92" font-family="system-ui, sans-serif" font-size="18" font-weight="800" fill="#0f172a" text-anchor="middle">ΔE = m c Δθ</text>
+    <text x="138" y="114" font-family="system-ui, sans-serif" font-size="8.6" font-weight="600" fill="#14532d" text-anchor="middle">c = specific heat capacity (J/kg°C)</text>
+    <text x="138" y="130" font-family="system-ui, sans-serif" font-size="8.6" font-weight="600" fill="#14532d" text-anchor="middle">Water: c = 4200 J/kg°C (HUGE!)</text>
+    <text x="138" y="148" font-family="system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#15803d" text-anchor="middle">Higher c = heats up slowly</text>
+
+    <rect x="16" y="184" width="244" height="136" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="138" y="206" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#92400e" text-anchor="middle">PLATEAUS (STATE CHANGES)</text>
+    <text x="138" y="234" font-family="system-ui, sans-serif" font-size="18" font-weight="800" fill="#0f172a" text-anchor="middle">E = m L</text>
+    <text x="138" y="256" font-family="system-ui, sans-serif" font-size="8.6" font-weight="600" fill="#78350f" text-anchor="middle">L_f = latent heat of fusion (melt)</text>
+    <text x="138" y="272" font-family="system-ui, sans-serif" font-size="8.6" font-weight="600" fill="#78350f" text-anchor="middle">L_v = latent heat of vaporisation</text>
+    <text x="138" y="294" font-family="system-ui, sans-serif" font-size="8.4" font-weight="800" fill="#b45309" text-anchor="middle">NO Δθ during a state change!</text>
+  </g>
+
+  <rect x="24" y="418" width="812" height="34" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="34" y="424" width="66" height="22" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <text x="67" y="439" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">KEY TIP</text>
+  <text x="112" y="439" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Evaporation cools the remaining liquid because the FASTEST (highest kinetic energy) particles escape from the surface, lowering average KE.</text>
+</svg>

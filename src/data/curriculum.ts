@@ -17,27 +17,57 @@ import {
   HISTORY_UNITS,
 } from './full/humanitiesFull';
 import { FRENCH_UNITS, SPANISH_UNITS } from './full/languagesFull';
+import { BIOLOGY_ENRICHMENT } from './full/enrichment/biologyEnrich';
+import { MATHS_ENRICHMENT } from './full/enrichment/mathsEnrich';
+import { ENGLISH_ENRICHMENT } from './full/enrichment/englishEnrich';
+import { CHEMISTRY_ENRICHMENT } from './full/enrichment/chemistryEnrich';
+import { PHYSICS_ENRICHMENT } from './full/enrichment/physicsEnrich';
+import { CS_ENRICHMENT } from './full/enrichment/csEnrich';
 import type {
   FlashcardItem,
+  RevisionBlock,
   QuizQuestion,
   SubjectKey,
   SyllabusTopic,
   SyllabusUnit,
 } from '../types/study';
 
+const ACTIVE_ENRICHMENTS: Record<string, RevisionBlock[]> = {
+  ...BIOLOGY_ENRICHMENT,
+  ...MATHS_ENRICHMENT,
+  ...ENGLISH_ENRICHMENT,
+  ...CHEMISTRY_ENRICHMENT,
+  ...PHYSICS_ENRICHMENT,
+  ...CS_ENRICHMENT,
+};
+
+function applyEnrichment(units: SyllabusUnit[]): SyllabusUnit[] {
+  return units.map((unit) => ({
+    ...unit,
+    topics: unit.topics.map((topic) => {
+      const extra = ACTIVE_ENRICHMENTS[topic.id];
+      if (!extra || extra.length === 0) return topic;
+      return {
+        ...topic,
+        notes: [...topic.notes, ...extra],
+      };
+    }),
+  }));
+}
+
 export const BUSINESS_UNITS: SyllabusUnit[] = [...UNITS_1_TO_3, ...UNITS_4_TO_6];
 
 export const SUBJECT_UNITS_MAP: Record<SubjectKey, SyllabusUnit[]> = {
-  maths: MATHS_UNITS,
-  add_maths: ADD_MATHS_UNITS,
-  english: ENGLISH_UNITS,
-  esl: ESL_UNITS,
-  literature: LITERATURE_UNITS,
-  biology: BIOLOGY_UNITS,
-  chemistry: CHEMISTRY_UNITS,
-  physics: PHYSICS_UNITS,
+  maths: applyEnrichment(MATHS_UNITS),
+  add_maths: applyEnrichment(ADD_MATHS_UNITS),
+  english: applyEnrichment(ENGLISH_UNITS),
+  esl: applyEnrichment(ESL_UNITS),
+  literature: applyEnrichment(LITERATURE_UNITS),
+  biology: applyEnrichment(BIOLOGY_UNITS),
+  chemistry: applyEnrichment(CHEMISTRY_UNITS),
+  physics: applyEnrichment(PHYSICS_UNITS),
   combined_science: COMBINED_SCIENCE_UNITS,
-  cs: CS_UNITS,
+  cs: applyEnrichment(CS_UNITS),
   ict: ICT_UNITS,
   business: BUSINESS_UNITS,
   economics: ECONOMICS_UNITS,

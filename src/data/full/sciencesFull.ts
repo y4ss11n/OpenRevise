@@ -29,6 +29,27 @@ export const PHYSICS_UNITS: SyllabusUnit[] = [
           {
             heading: 'Distance-Time vs Speed-Time Graphs',
             summary: 'Gradient of d-t graph = speed; Gradient of v-t graph = acceleration; Area under v-t graph = distance.',
+            comparison: {
+              headers: ['Graph Feature', 'Distance–Time (d–t)', 'Speed–Time (v–t)'],
+              rows: [
+                ['Horizontal flat line', 'Stationary (speed = 0)', 'Constant speed (a = 0)'],
+                ['Straight sloped line', 'Constant speed (gradient = v)', 'Constant acceleration (gradient = a)'],
+                ['Area under graph', '(Not used)', 'Total distance travelled'],
+              ],
+            },
+            points: [
+              'Terminal velocity stages: (1) Release: weight > air resistance → accelerates at g; (2) Speed rises → air resistance rises → resultant force & acceleration fall; (3) Air resistance = weight → constant terminal velocity.',
+            ],
+            formula: {
+              label: 'Kinematics Equations',
+              expression: 'a = (v − u) ÷ t    ·    Distance (constant a) = ½(u + v) × t',
+              example: 'From 4 m/s to 20 m/s in 8 s: a = 16/8 = 2 m/s², distance = ½(24)×8 = 96 m.',
+            },
+            diagram: {
+              src: '/assets/diagrams/phys_motion_graphs.svg',
+              alt: 'Side-by-side cartoon comparison of distance-time and speed-time graphs with gradient and shaded area rules',
+              caption: 'Always check the y-axis: flat means stopped on distance–time, but constant speed on speed–time.',
+            },
           },
         ],
         flashcards: [
@@ -61,6 +82,21 @@ export const PHYSICS_UNITS: SyllabusUnit[] = [
           {
             heading: 'Car Safety & Impulse',
             summary: 'Seatbelts, airbags, and crumple zones extend collision time Δt for the same Δp, lowering average force F = Δp / Δt.',
+            formula: {
+              label: 'Force, Moments & Momentum',
+              expression: 'F = ma    ·    p = mv    ·    Impulse = FΔt = m(v − u)    ·    Moment = F × d⊥',
+              example: '2 kg at 6 m/s hits stationary 4 kg trolley and sticks: 12 = (2+4)v → v = 2 m/s.',
+            },
+            points: [
+              'Conservation of Momentum: total momentum BEFORE collision = total momentum AFTER (in a closed system with no external forces).',
+              'Stability: lower centre of gravity + wider base = object can tilt further before line of action of weight falls outside its base.',
+            ],
+            diagram: {
+              src: '/assets/diagrams/phys_forces_moments.svg',
+              alt: 'Illustrated guide to resultant force F = ma, balanced moments see-saw, momentum conservation, and airbag impulse equation',
+              caption: 'Forces, Moments & Momentum: F = ma, anticlockwise = clockwise balance, and F = Δp/Δt.',
+            },
+            examinerTip: 'Never forget the sign! Velocity and momentum are VECTORS—assign + to right and − to left if objects rebound.',
           },
         ],
         flashcards: [
@@ -93,6 +129,20 @@ export const PHYSICS_UNITS: SyllabusUnit[] = [
           {
             heading: 'Fluid Pressure',
             summary: 'Pressure in a liquid depends on depth, density, and g—not container width or shape.',
+            formula: {
+              label: 'Density, Springs & Pressure',
+              expression: 'ρ = m ÷ V    ·    F = kx    ·    P = F ÷ A    ·    Δp = ρgΔh',
+              example: 'At 10 m depth in water (ρ = 1000 kg/m³, g = 9.8): Δp = 1000 × 9.8 × 10 = 98,000 Pa (98 kPa).',
+            },
+            points: [
+              'Limit of proportionality: point where F–x graph starts curving (beyond it, Hooke’s law no longer applies).',
+              'Sharp knives cut easily because tiny contact area A produces huge pressure P = F ÷ A.',
+            ],
+            diagram: {
+              src: '/assets/diagrams/phys_density_hookes_pressure.svg',
+              alt: 'Density formula triangle with float/sink water tank, Hooke law force-extension graph, and solid vs liquid pressure p = rho g h',
+              caption: 'Density, Hooke’s Law & Pressure: ρ = m/V, limit of proportionality on F–x graphs, and depth pressure jets.',
+            },
           },
         ],
         flashcards: [
@@ -133,6 +183,24 @@ export const PHYSICS_UNITS: SyllabusUnit[] = [
           {
             heading: 'Vacuum Flask & Radiation',
             summary: 'Matte black surfaces are best emitters AND absorbers of infrared; shiny silver surfaces are poor emitters and good reflectors.',
+            comparison: {
+              headers: ['Transfer Method', 'Medium & Mechanism', 'Key Application / Prevention'],
+              rows: [
+                ['Conduction', 'Solids: vibrating atoms + free electrons (metals)', 'Copper pan base; trapped air wool slows conduction'],
+                ['Convection', 'Fluids: warm fluid expands, less dense, rises', 'Room heaters, sea breezes; lids trap hot air'],
+                ['Radiation (IR)', 'Vacuum OK: electromagnetic waves', 'Solar panels (black); emergency foil blankets (shiny)'],
+              ],
+            },
+            diagram: {
+              src: '/assets/diagrams/phys_thermal_transfer.svg',
+              alt: 'Three-panel cartoon comparing conduction in solids, convection currents in fluids, and matte black vs shiny silver infrared radiation',
+              caption: 'Thermal Transfer: conduction (free electrons), convection (density loop), and radiation (matte black vs shiny silver).',
+            },
+            formula: {
+              label: 'Boyle’s Law (Constant T)',
+              expression: 'P₁V₁ = P₂V₂',
+              example: '200 kPa × 3.0 m³ = P₂ × 1.5 m³ → P₂ = 400 kPa.',
+            },
           },
         ],
         flashcards: [
@@ -170,6 +238,11 @@ export const PHYSICS_UNITS: SyllabusUnit[] = [
               expression: 'KE = ½mv²  |  ΔGPE = mgΔh  |  W = Fd',
               example: 'A 4 kg mass falling 5 m (g = 9.8 N/kg) loses 4 × 9.8 × 5 = 196 J of GPE.',
             },
+            diagram: {
+              src: '/assets/diagrams/phys_energy_sankey.svg',
+              alt: 'Illustrated Sankey diagram showing 100 J input split into 70 J useful and 30 J wasted energy alongside KE, GPE, work, and power formulas',
+              caption: 'Sankey Diagram & Efficiency: arrow width shows energy flow, plus KE, GPE, work, and power formulas.',
+            },
           },
         ],
         flashcards: [
@@ -202,6 +275,20 @@ export const PHYSICS_UNITS: SyllabusUnit[] = [
           {
             heading: 'Change of State Plateaus',
             summary: 'During melting or boiling, potential energy of particles increases to overcome forces while average kinetic energy (temperature) stays constant.',
+            formula: {
+              label: 'Specific Heat Capacity',
+              expression: 'ΔE = m × c × ΔT    ·    Electrical Heater: E = P × t = I × V × t',
+              example: 'Heating 2 kg water (c = 4200) by 15°C: ΔE = 2 × 4200 × 15 = 126,000 J (126 kJ).',
+            },
+            points: [
+              'Evaporation vs Boiling: evaporation occurs at ANY temperature from the surface only; boiling occurs at a fixed boiling point throughout the liquid.',
+              'Cooling curve experimental losses: insulate beaker with lagging, add a lid, and stir gently for uniform temperature.',
+            ],
+            diagram: {
+              src: '/assets/diagrams/phys_heating_curve_shc.svg',
+              alt: 'Water heating curve from ice to steam highlighting flat melting and boiling plateaus alongside E = mc delta theta and E = mL formula cards',
+              caption: 'SHC & Latent Heat: slopes change temperature (mcΔθ), flat plateaus break intermolecular bonds (mL).',
+            },
           },
         ],
         flashcards: [
@@ -211,7 +298,12 @@ export const PHYSICS_UNITS: SyllabusUnit[] = [
           {
             id: 'q_p2_3', topicId: 'phys_2_3', unitId: 'phys_u2', difficulty: 'Extended',
             question: 'Why does temperature stay constant while ice melts at 0°C?',
-            options: ['No energy enters the ice', 'Thermal energy increases particle potential energy to break intermolecular bonds instead of kinetic energy', 'Heat capacity becomes infinite', 'Ice reflects heat'], correctIndex: 1,
+            options: [
+              'No thermal energy is transferred into the ice until melting finishes',
+              'Energy increases potential energy to break bonds, not kinetic energy',
+              'Specific heat capacity rises continuously as ice crystals expand',
+              'Incoming thermal energy is radiated straight back into the surroundings',
+            ], correctIndex: 1,
             explanation: 'Latent heat goes into breaking lattice bonds rather than raising average kinetic energy.', marks: 2,
           },
         ],
@@ -240,8 +332,52 @@ export const PHYSICS_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Refraction Summary',
-            summary: 'Light entering a denser medium (air → glass) slows down, wavelength decreases, frequency stays constant, and ray bends TOWARDS the normal.',
+            heading: 'Transverse vs Longitudinal Waves & Wave Equation',
+            summary:
+              'Waves transfer energy and information without transferring matter. Direction of particle oscillation relative to energy transfer separates transverse waves from longitudinal waves.',
+            comparison: {
+              headers: ['Wave Type', 'Oscillation Direction', 'Examples & Key Regions'],
+              rows: [
+                [
+                  'Transverse',
+                  'Perpendicular (90°) to wave direction',
+                  'Light, all EM waves, water ripples, waves on a rope — crests & troughs.',
+                ],
+                [
+                  'Longitudinal',
+                  'Parallel to wave direction',
+                  'Sound waves, ultrasound, P-waves — compressions (high pressure) & rarefactions (low pressure).',
+                ],
+              ],
+            },
+            formula: {
+              label: 'Wave Speed & Period Formulas',
+              expression: 'v = f × λ    and    f = 1 ÷ T',
+              example: 'A water wave with frequency 4.0 Hz and wavelength 0.35 m travels at v = 4.0 × 0.35 = 1.4 m/s.',
+            },
+            diagram: {
+              src: '/assets/diagrams/phys_waves_diagram.svg',
+              alt: 'Transverse wave labeled with crest, trough, amplitude and wavelength above a longitudinal wave showing compressions, rarefactions, and wavelength',
+              caption: 'Transverse vs longitudinal waves — amplitude (A) and wavelength (λ)',
+            },
+          },
+          {
+            heading: 'Reflection, Refraction, Snell’s Law & Total Internal Reflection',
+            summary:
+              'Light entering a denser medium (air → glass) slows down, wavelength decreases, frequency stays constant, and the ray bends towards the normal.',
+            points: [
+              'Law of Reflection: angle of incidence (i) = angle of reflection (r), both measured from the NORMAL (never from the mirror surface!).',
+              'Refractive index: n = sin i ÷ sin r (for light entering from air/vacuum into glass or water).',
+              'Critical angle: sin c = 1 ÷ n. When light travels from optically denser → less dense medium AND i > c, Total Internal Reflection (TIR) occurs.',
+              'Optical fibres use continuous TIR inside a glass core to transmit internet data and endoscope images with minimal signal loss.',
+            ],
+            diagram: {
+              src: '/assets/diagrams/phys_reflection_refraction.svg',
+              alt: 'Cartoon diagram comparing plane mirror reflection (i = r) and light refraction bending through a glass block',
+              caption: 'Measure every angle from the dashed normal: light bends toward the normal when entering denser glass.',
+            },
+            examinerTip:
+              'Always draw the dashed normal line at 90° to the boundary first, and measure i, r, and c between the RAY and the NORMAL—not between the ray and the glass surface.',
           },
         ],
         flashcards: [
@@ -274,6 +410,20 @@ export const PHYSICS_UNITS: SyllabusUnit[] = [
           {
             heading: 'Converging Lens Cases',
             summary: 'When u < F, a converging lens forms an upright, magnified, virtual image (used as a magnifying glass).',
+            comparison: {
+              headers: ['Object Position', 'Image Type & Size', 'Real-Life Use'],
+              rows: [
+                ['Beyond 2F', 'Real, inverted, diminished', 'Camera / human eye'],
+                ['Between F and 2F', 'Real, inverted, magnified', 'Projector'],
+                ['Closer than F (u < F)', 'Virtual, upright, magnified', 'Magnifying glass'],
+              ],
+            },
+            diagram: {
+              src: '/assets/diagrams/phys_converging_lens.svg',
+              alt: 'Ray diagram for a thin converging lens with object beyond 2F beside a glass prism dispersing white light into a rainbow spectrum',
+              caption: 'Converging Lens & Dispersion: principal rays locating real inverted images, plus red vs violet bending in a prism.',
+            },
+            examinerTip: 'Dispersion order through a prism: Red bends LEAST (longest λ, fastest in glass), Violet bends MOST (shortest λ, slowest in glass).',
           },
         ],
         flashcards: [
@@ -304,8 +454,29 @@ export const PHYSICS_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Echo Distance Trap',
-            summary: 'For echo/sonar problems, distance = (speed × time) ÷ 2 because the pulse travels to the reflector AND back!',
+            heading: 'Electromagnetic Spectrum: Uses, Hazards & Sound Echoes',
+            summary: 'All seven electromagnetic waves are transverse waves that travel through a vacuum at c = 3.0 × 10⁸ m/s. Going from Radio to Gamma, wavelength decreases while frequency and ionising energy increase.',
+            comparison: {
+              headers: ['EM Region', 'Main Uses', 'Key Hazard'],
+              rows: [
+                ['Radio & Micro', 'Broadcasting, Wi-Fi, satellites, microwave ovens', 'Microwaves cause internal tissue heating'],
+                ['Infrared & Visible', 'Remote controls, thermal cameras, vision, fibre optics', 'Infrared causes skin burns'],
+                ['Ultraviolet (UV)', 'Fluorescent lamps, detecting forged banknotes, sterilising water', 'Sunburn, eye damage, skin cancer'],
+                ['X-rays & Gamma (γ)', 'Medical imaging, airport security, cancer radiotherapy', 'Ionising — cell mutation & DNA damage'],
+              ],
+            },
+            diagram: {
+              src: '/assets/diagrams/phys_em_spectrum.svg',
+              alt: 'Illustrated rainbow electromagnetic spectrum from radio waves to gamma rays with icons and hazards',
+              caption: 'Electromagnetic spectrum showing changing wavelength, frequency, icons, uses, and hazards.',
+            },
+            formula: {
+              label: 'Wave Speed & Echo Distance Formula',
+              expression: 'v = f × λ    ·    Echo depth = (speed × total time) ÷ 2',
+              example: 'A boat receives a sonar echo after 0.6 s in water (v = 1500 m/s): depth = (1500 × 0.6) ÷ 2 = 450 m.',
+            },
+            examinerTip:
+              'Common exam trap: Sound is a LONGITUDINAL wave requiring a medium (it cannot travel in a vacuum!). Always divide total echo time by 2 because the sound travels down AND back up.',
           },
         ],
         flashcards: [
@@ -346,6 +517,21 @@ export const PHYSICS_UNITS: SyllabusUnit[] = [
           {
             heading: 'Why a Filament Lamp Curves',
             summary: 'Higher current heats the filament, increasing metal ion lattice vibration and resistance so I rises more slowly than V.',
+            formula: {
+              label: 'Current, Voltage & Resistance',
+              expression: 'I = Q ÷ t    ·    V = E ÷ Q    ·    V = I × R',
+              example: '12 V across a 4 Ω resistor gives I = 12 ÷ 4 = 3.0 A.',
+            },
+            points: [
+              'Ohmic resistor: straight line through origin (constant resistance at constant temperature).',
+              'Diode: conducts in ONE direction only once threshold voltage (~0.6 V) is reached; infinite resistance in reverse.',
+              'Wire resistance: proportional to length (R ∝ L) and inversely proportional to cross-sectional area (R ∝ 1/A).',
+            ],
+            diagram: {
+              src: '/assets/diagrams/phys_iv_graphs_ohms.svg',
+              alt: 'I-V characteristic graphs for an ohmic resistor, filament lamp, and diode above Q = It, V = E/Q, and V = IR formula cards',
+              caption: 'Ohm’s Law & I–V Graphs: linear resistor, heating filament S-curve, and one-way diode.',
+            },
           },
         ],
         flashcards: [
@@ -376,8 +562,46 @@ export const PHYSICS_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'LDR & Thermistor Rules',
-            summary: 'Light Up, Resistance Down (LDR); Temp Up, Resistance Down (NTC thermistor).',
+            heading: 'Series vs Parallel Circuits',
+            summary:
+              'Connect ammeters in SERIES to measure current (I) and voltmeters in PARALLEL across a component to measure potential difference (V).',
+            comparison: {
+              headers: ['Property', 'Series (Single Loop)', 'Parallel (Multiple Branches)'],
+              rows: [
+                [
+                  'Current (I)',
+                  'Identical everywhere: Iₜ = I₁ = I₂',
+                  'Splits at junctions: Iₜ = I₁ + I₂',
+                ],
+                [
+                  'Voltage (V)',
+                  'Shared across components: Vₜ = V₁ + V₂',
+                  'Full supply voltage across each branch: Vₜ = V₁ = V₂',
+                ],
+                [
+                  'Combined Resistance',
+                  'Rₜ = R₁ + R₂ (increases as resistors added)',
+                  '1/Rₜ = 1/R₁ + 1/R₂ (always less than smallest branch R)',
+                ],
+              ],
+            },
+            diagram: {
+              src: '/assets/diagrams/phys_circuits_diagram.svg',
+              alt: 'Standard IEC circuit schematics comparing series circuit with ammeter and two resistors against parallel circuit with junction branches and voltmeter',
+              caption: 'Series vs parallel circuits — standard symbols and current/voltage laws',
+            },
+          },
+          {
+            heading: 'Potential Dividers, LDRs & NTC Thermistors',
+            summary:
+              'In a series potential divider, a larger resistance takes a proportionally larger share of the total supply voltage.',
+            points: [
+              'LDR (Light-Dependent Resistor): Bright light → resistance DECREASES (used in automatic street lamps turning ON in the dark).',
+              'NTC Thermistor: Temperature UP → resistance DECREASES (used in thermostats, incubators, and fire alarms).',
+              'Voltage divider formula: V_out = V_in × [ R₂ ÷ (R₁ + R₂) ].',
+            ],
+            examinerTip:
+              'If asked why household lamps are wired in parallel: (1) each lamp receives the full mains voltage and shines at normal brightness, (2) each can be switched independently, and (3) if one filament breaks, the others stay on.',
           },
         ],
         flashcards: [
@@ -410,6 +634,20 @@ export const PHYSICS_UNITS: SyllabusUnit[] = [
           {
             heading: 'Fuse Placement Rule',
             summary: 'Always place switches and fuses on the LIVE wire so opening/blowing disconnects the high-voltage supply from the appliance.',
+            formula: {
+              label: 'Electrical Power & Energy',
+              expression: 'P = I × V = I²R = V² ÷ R    ·    E = I × V × t',
+              example: 'A 2.0 kW kettle running for 3 h uses 6 kWh; at $0.25/kWh = $1.50.',
+            },
+            points: [
+              'Wire colours: Live (brown, high voltage), Neutral (blue, completes circuit ~0 V), Earth (green/yellow, safety ground).',
+              'Double-insulated appliances have plastic outer casings and need NO earth wire.',
+            ],
+            diagram: {
+              src: '/assets/diagrams/phys_mains_plug_safety.svg',
+              alt: 'Colour-coded UK 3-pin mains plug wiring diagram paired with fuse, earth wire, circuit breaker, double insulation, and electrical power formulas',
+              caption: 'Mains Plug & Safety: neutral (blue left), live (brown right + fuse), earth (green/yellow top), and P = IV / kWh cost.',
+            },
           },
         ],
         flashcards: [
@@ -450,6 +688,16 @@ export const PHYSICS_UNITS: SyllabusUnit[] = [
           {
             heading: 'Fleming’s Left-Hand Rule',
             summary: 'Thumb = Motion/Force, First finger = Magnetic Field (N→S), Second finger = Conventional Current (+→−).',
+            points: [
+              'Ways to strengthen an electromagnet: (1) more turns on the coil, (2) higher current, (3) soft iron core (magnetises & demagnetises instantly!).',
+              'DC motor coil keeps turning in the same direction because the split-ring commutator swaps brush contacts every half-revolution (180°).',
+              'Increase DC motor speed/force: stronger magnet, larger current, or more turns on the coil.',
+            ],
+            diagram: {
+              src: '/assets/diagrams/phys_motor_effect_flhr.svg',
+              alt: 'Bar magnet N to S field lines, Fleming Left-Hand Rule orthogonal vector guide, and DC motor split-ring commutator summary',
+              caption: 'Magnetic Fields & Motor Effect: N → S field lines, FLHR (Force–Field–Current), and split-ring commutator.',
+            },
           },
         ],
         flashcards: [
@@ -483,6 +731,20 @@ export const PHYSICS_UNITS: SyllabusUnit[] = [
           {
             heading: 'Why High-Voltage Power Lines Save Energy',
             summary: 'For constant power P = IV, stepping voltage UP reduces current I in cables, slashing resistive heating P_loss = I²R.',
+            formula: {
+              label: 'Transformer Ratio Equations',
+              expression: 'Vₚ ÷ Vₛ = Nₚ ÷ Nₛ    ·    VₚIₚ = VₛIₛ (100% efficient)',
+              example: '400 primary turns at 240 V, 50 secondary turns → Vₛ = 240 × (50/400) = 30 V (step-down).',
+            },
+            points: [
+              'Transformers need AC so the changing magnetic flux in the soft iron core continuously cuts the secondary coil and induces an EMF.',
+              'AC generators use slip rings (output reverses every half turn); DC motors use split-ring commutators.',
+            ],
+            diagram: {
+              src: '/assets/diagrams/phys_transformer_induction.svg',
+              alt: 'Step-up transformer soft iron core diagram showing coil turns ratio, National Grid high-voltage I squared R loss reduction, and EM induction tips',
+              caption: 'Transformers & EM Induction: turns ratio, why high-voltage cables cut I²R losses, and inducing larger e.m.f.',
+            },
           },
         ],
         flashcards: [
@@ -492,7 +754,12 @@ export const PHYSICS_UNITS: SyllabusUnit[] = [
           {
             id: 'q_p5_2', topicId: 'phys_5_2', unitId: 'phys_u5', difficulty: 'Extended',
             question: 'Why must transformers operate on alternating current (AC) rather than steady DC?',
-            options: ['DC melts copper wires', 'Transformers need a continuously changing magnetic field to induce EMF in the secondary coil', 'AC travels faster than DC', 'DC cannot enter soft iron'], correctIndex: 1,
+            options: [
+              'Steady DC generates excessive eddy currents that melt copper coils',
+              'A continuously changing magnetic flux is needed to induce secondary EMF',
+              'AC electrons travel through the soft-iron core faster than DC electrons',
+              'Steady DC cannot produce a magnetic field inside a laminated iron core',
+            ], correctIndex: 1,
             explanation: 'Steady DC creates a static magnetic field with zero flux change, inducing zero voltage.', marks: 2,
           },
         ],
@@ -523,6 +790,20 @@ export const PHYSICS_UNITS: SyllabusUnit[] = [
           {
             heading: 'Background Subtraction Rule',
             summary: 'Always subtract background count rate BEFORE halving, then add background back if asked for the final detector reading.',
+            comparison: {
+              headers: ['Radiation', 'Nature & Charge', 'Penetration / Ionising'],
+              rows: [
+                ['Alpha (α)', 'He nucleus (2p + 2n), +2', 'Stopped by paper · MOST ionising'],
+                ['Beta (β⁻)', 'Fast electron, −1', 'Stopped by few mm Al · Medium ionising'],
+                ['Gamma (γ)', 'EM wave, 0 charge/mass', 'Reduced by thick lead/concrete · LEAST ionising'],
+              ],
+            },
+            diagram: {
+              src: '/assets/diagrams/phys_radioactivity_halflife.svg',
+              alt: 'Alpha, beta, and gamma penetration through paper, aluminium, and lead beside an exponential half-life decay curve and fission vs fusion summary',
+              caption: 'Radioactivity & Half-Life: ionising power vs penetration, exponential halving curve, and decay equations.',
+            },
+            examinerTip: 'Nuclear equations must balance BOTH top numbers (mass number A) AND bottom numbers (proton/atomic number Z)!',
           },
         ],
         flashcards: [
@@ -557,6 +838,20 @@ export const PHYSICS_UNITS: SyllabusUnit[] = [
           {
             heading: 'Big Bang Evidence',
             summary: 'Two key pillars: 1) Redshift of distant galaxies (further galaxies recede faster), 2) Uniform CMBR microwave echo across the entire sky.',
+            formula: {
+              label: 'Orbital Speed & Hubble’s Law',
+              expression: 'v = 2πr ÷ T    ·    v = H₀d    ·    Age ≈ 1 ÷ H₀',
+              example: 'If orbital radius r = 7.0 × 10⁶ m and period T = 5600 s: v = 2π(7.0×10⁶)/5600 ≈ 7850 m/s.',
+            },
+            points: [
+              'Sun-sized star: Nebula → Protostar → Main Sequence → Red Giant → Planetary Nebula → White Dwarf.',
+              'Massive star (>8× Sun): Main Sequence → Red Supergiant → Supernova → Neutron Star or Black Hole.',
+            ],
+            diagram: {
+              src: '/assets/diagrams/phys_space_star_lifecycle.svg',
+              alt: 'Star life cycle branching diagram for Sun-like and massive stars above spectral redshift lines and Big Bang CMBR evidence cards',
+              caption: 'Star Life Cycle & Redshift: nebula to white dwarf vs supernova/black hole, plus evidence for the Big Bang.',
+            },
           },
         ],
         flashcards: [
@@ -566,7 +861,12 @@ export const PHYSICS_UNITS: SyllabusUnit[] = [
           {
             id: 'q_p6_2', topicId: 'phys_6_2', unitId: 'phys_u6', difficulty: 'Extended',
             question: 'What does a larger redshift from a distant galaxy indicate?',
-            options: ['The galaxy is cooler', 'The galaxy is moving away faster and is further away', 'The galaxy is shrinking', 'Gravity is zero'], correctIndex: 1,
+            options: [
+              'The galaxy has a lower surface temperature and emits dimmer light',
+              'The galaxy is receding faster and lies farther away from Earth',
+              'The galaxy is contracting rapidly under its own inward gravity',
+              'The galaxy is moving toward Earth at a higher orbital velocity',
+            ], correctIndex: 1,
             explanation: 'By Hubble’s Law v = H₀d, faster recession produces greater wavelength redshift.', marks: 2,
           },
         ],
@@ -598,8 +898,28 @@ export const COMBINED_SCIENCE_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Enzymes & Digestion Basics',
-            summary: 'Amylase digests starch → maltose; protease digests protein → amino acids; lipase digests fats → fatty acids + glycerol.',
+            heading: 'Animal vs Plant Cells, Food Tests & Enzymes',
+            summary: 'Plant cells contain every organelle found in animal cells plus three extras: cellulose cell wall, chloroplasts, and a large permanent vacuole. Enzymes are biological catalysts whose active site is complementary to one substrate.',
+            comparison: {
+              headers: ['Nutrient / Test', 'Reagent & Method', 'Positive Colour Change'],
+              rows: [
+                ['Starch', 'Iodine solution (room temp)', 'Orange-brown → Blue-black'],
+                ['Reducing sugar', 'Benedict’s solution + heat (80°C)', 'Blue → Green → Yellow → Brick-red'],
+                ['Protein', 'Biuret reagent (KOH + CuSO₄)', 'Blue → Lilac / Purple'],
+                ['Lipids (Fats)', 'Ethanol then shake with cold water', 'Clear → Milky white emulsion'],
+              ],
+            },
+            diagram: {
+              src: '/assets/diagrams/bio_cell_structure.svg',
+              alt: 'Illustrated comparison of animal cell and plant cell organelles',
+              caption: 'Core Combined Science cell diagram: compare plant-only structures against animal cells.',
+            },
+            points: [
+              'Amylase digests starch → maltose; protease digests protein → amino acids; lipase digests fats → fatty acids + glycerol.',
+              'Above optimum temperature, hydrogen bonds break and the enzyme active site changes shape (denatures)—the substrate can no longer bind.',
+            ],
+            examinerTip:
+              'Never write that enzymes are "killed" by heat—they are protein molecules, not living cells! Always use the word "denatured" and mention the active site shape.',
           },
         ],
         flashcards: [
@@ -632,6 +952,15 @@ export const COMBINED_SCIENCE_UNITS: SyllabusUnit[] = [
           {
             heading: 'Limiting Factors',
             summary: 'Increasing light intensity speeds up photosynthesis until CO₂ or temperature becomes limiting.',
+            formula: {
+              label: 'Photosynthesis Balanced Equation',
+              expression: '6CO₂ + 6H₂O —(light + chlorophyll)→ C₆H₁₂O₆ + 6O₂',
+              example: 'At night, light intensity is zero so plants only respire (release CO₂, absorb O₂).',
+            },
+            points: [
+              'Palisade mesophyll: tall cells packed with chloroplasts near upper surface for max light.',
+              'Small intestine villi adaptations: huge surface area, thin 1-cell epithelium, rich capillary network + lacteal for fats.',
+            ],
           },
         ],
         flashcards: [
@@ -672,6 +1001,17 @@ export const COMBINED_SCIENCE_UNITS: SyllabusUnit[] = [
           {
             heading: 'Plant vs Animal Transport',
             summary: 'Xylem carries water upward; phloem carries sucrose; arteries carry blood away from the heart at high pressure.',
+            comparison: {
+              headers: ['Vessel', 'Wall & Lumen', 'Pressure & Valves'],
+              rows: [
+                ['Artery', 'Thick muscular elastic wall, narrow lumen', 'High pressure, no valves (away from heart)'],
+                ['Vein', 'Thin wall, wide lumen', 'Low pressure, one-way valves (to heart)'],
+                ['Capillary', '1-cell thick permeable wall', 'Exchange of O₂, glucose & CO₂'],
+              ],
+            },
+            points: [
+              'Aerobic: C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O (much energy). Anaerobic in muscle: glucose → lactic acid (less energy, causes oxygen debt).',
+            ],
           },
         ],
         flashcards: [
@@ -704,6 +1044,10 @@ export const COMBINED_SCIENCE_UNITS: SyllabusUnit[] = [
           {
             heading: 'Energy Loss in Food Chains',
             summary: 'Only ~10% of energy passes up each trophic level due to respiration, movement, and heat loss.',
+            points: [
+              'Reflex arc path: Stimulus → Receptor → Sensory neurone → Relay neurone (CNS) → Motor neurone → Effector (fast, automatic, protective).',
+              'Insect-pollinated flowers: bright petals, scent, sticky pollen; Wind-pollinated: feathery stigmas, light smooth pollen, no nectar.',
+            ],
           },
         ],
         flashcards: [
@@ -743,6 +1087,14 @@ export const COMBINED_SCIENCE_UNITS: SyllabusUnit[] = [
           {
             heading: 'Balancing Equations',
             summary: 'Never change subscript formulas when balancing; adjust coefficients in front of formulas.',
+            comparison: {
+              headers: ['Bond Type', 'Particles & Electrons', 'Typical Properties'],
+              rows: [
+                ['Ionic', 'Metal → Non-metal electron transfer (ions)', 'High m.p., conducts when molten/aqueous'],
+                ['Covalent (simple)', 'Shared electron pairs (non-metals)', 'Low m.p., does not conduct electricity'],
+                ['Metallic', 'Positive ions + sea of delocalised e⁻', 'Malleable, conducts electricity as solid'],
+              ],
+            },
           },
         ],
         flashcards: [
@@ -774,6 +1126,10 @@ export const COMBINED_SCIENCE_UNITS: SyllabusUnit[] = [
           {
             heading: 'Rates Summary',
             summary: 'Higher concentration, smaller pieces (larger surface area), higher temperature, and catalysts all increase reaction rate.',
+            points: [
+              'Electrolysis: OIL RIG — Oxidation (loss of e⁻) at Anode (+); Reduction (gain of e⁻) at Cathode (−).',
+              'Collision theory: faster rate occurs when there are MORE frequent successful collisions with energy ≥ activation energy.',
+            ],
           },
         ],
         flashcards: [
@@ -813,6 +1169,10 @@ export const COMBINED_SCIENCE_UNITS: SyllabusUnit[] = [
           {
             heading: 'Gas Tests',
             summary: 'H₂ burns with a squeaky pop; CO₂ turns limewater milky; O₂ relights a glowing splint.',
+            points: [
+              'Acid + Metal → Salt + Hydrogen; Acid + Base → Salt + Water; Acid + Carbonate → Salt + Water + CO₂.',
+              'Group I metals get MORE reactive down the group (outer e⁻ further from nucleus); Group VII halogens get LESS reactive down the group.',
+            ],
           },
         ],
         flashcards: [
@@ -842,8 +1202,17 @@ export const COMBINED_SCIENCE_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Air Composition',
-            summary: 'Clean dry air: ~78% N₂, 21% O₂, 0.9% Ar, 0.04% CO₂.',
+            heading: 'Air Composition, Greenhouse Gases & Organic Fuels',
+            summary: 'Clean dry air: ~78% N₂, 21% O₂, 0.9% Ar, 0.04% CO₂. Fractional distillation separates crude oil by boiling point (short chains rise to the cool top; long viscous chains leave at the hot bottom).',
+            comparison: {
+              headers: ['Hydrocarbon Family', 'Bond & Formula', 'Bromine Water Test'],
+              rows: [
+                ['Alkanes (saturated)', 'Single C–C only · CₙH₂ₙ₊₂', 'Stays orange-brown (no reaction)'],
+                ['Alkenes (unsaturated)', 'Contains C=C double bond · CₙH₂ₙ', 'Turns orange-brown → colourless'],
+                ['Complete Combustion', 'Plenty of O₂ available', 'Produces CO₂ + H₂O (not toxic CO)'],
+              ],
+            },
+            examinerTip: 'Never forget: greenhouse gases like CO₂ and methane trap outgoing infrared radiation—say "absorbs and re-emits infrared radiation", NOT "traps UV light".',
           },
         ],
         flashcards: [
@@ -883,6 +1252,9 @@ export const COMBINED_SCIENCE_UNITS: SyllabusUnit[] = [
           {
             heading: 'Core Mechanics Formulas',
             summary: 'v = d/t, ρ = m/V, W = Fd, P = E/t, KE = ½mv², GPE = mgh.',
+            points: [
+              'Conduction = solids (metals best); Convection = fluids (hot rises, cool sinks); Radiation = infrared waves (works in vacuum; matte black absorbs/emits best).',
+            ],
           },
         ],
         flashcards: [
@@ -912,8 +1284,17 @@ export const COMBINED_SCIENCE_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Wave Speed Equation',
-            summary: 'v = fλ works for both water/sound waves and electromagnetic waves.',
+            heading: 'Wave Speed Equation & EM Spectrum',
+            summary: 'v = fλ works for both water/sound waves and electromagnetic waves. All EM waves travel at 3.0 × 10⁸ m/s in a vacuum, ordered from longest wavelength (radio) to shortest (gamma).',
+            formula: {
+              label: 'Wave Speed Relationship',
+              expression: 'v = f × λ    (m/s = Hz × m)',
+              example: 'A 500 Hz sound wave with λ = 0.68 m travels at v = 500 × 0.68 = 340 m/s.',
+            },
+            points: [
+              'Transverse waves (light, EM, water ripples): oscillations are perpendicular to energy transfer; longitudinal (sound): parallel compressions & rarefactions.',
+              'Sound echoes: remember the pulse travels THERE AND BACK, so divide total distance or time by 2 (d = v × t ÷ 2).',
+            ],
           },
         ],
         flashcards: [
@@ -953,6 +1334,11 @@ export const COMBINED_SCIENCE_UNITS: SyllabusUnit[] = [
           {
             heading: 'Series vs Parallel Circuits',
             summary: 'Series: R_total = R₁ + R₂ (current same everywhere). Parallel: voltage same across branches, current splits.',
+            formula: {
+              label: 'Core Circuit Equations',
+              expression: 'V = I × R    ·    P = I × V    ·    E = P × t',
+              example: '230 V kettle drawing 10 A → P = 2300 W (use 13 A fuse on live wire).',
+            },
           },
         ],
         flashcards: [
@@ -983,7 +1369,16 @@ export const COMBINED_SCIENCE_UNITS: SyllabusUnit[] = [
         notes: [
           {
             heading: 'Gravitational Attraction in Orbits',
-            summary: 'Inner planets experience stronger solar gravity and orbit faster than outer gas giants.',
+            summary: 'Inner rocky planets experience stronger solar gravity and orbit faster than outer gas giants. Gravity supplies the inward centripetal force keeping planets, moons, and satellites on curved paths.',
+            formula: {
+              label: 'Average Orbital Speed',
+              expression: 'v = (2 × π × r) ÷ T',
+              example: 'Convert orbital radius r to km (or m) and period T to hours (or s) so units match cleanly.',
+            },
+            points: [
+              'Day & night = Earth’s 24-hour spin on its axis; Seasons = Earth’s 23.5° axial tilt changing daylight hours and sunlight intensity across the year.',
+              'Planet order from the Sun: Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune.',
+            ],
           },
         ],
         flashcards: [

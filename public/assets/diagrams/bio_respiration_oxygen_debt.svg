@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470">
+  <rect width="860" height="470" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="458" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header ribbon -->
+  <rect x="24" y="18" width="376" height="32" rx="10" fill="#10b981" stroke="#065f46" stroke-width="2"/>
+  <text x="212" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.4">AEROBIC VS ANAEROBIC RESPIRATION</text>
+  <text x="832" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">IGCSE BIOLOGY</text>
+
+  <!-- Left: Aerobic -->
+  <g transform="translate(26, 68)">
+    <rect x="0" y="0" width="394" height="196" rx="16" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+    <rect x="16" y="12" width="176" height="24" rx="7" fill="#16a34a"/>
+    <text x="104" y="28" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">AEROBIC (WITH OXYGEN)</text>
+
+    <!-- Cute Mitochondrion -->
+    <ellipse cx="78" cy="108" rx="50" ry="30" fill="#fb923c" stroke="#1e293b" stroke-width="2.5"/>
+    <path d="M40,108 C48,88 58,128 66,108 C74,88 84,128 92,108 C100,88 110,122 118,104" fill="none" stroke="#fef3c7" stroke-width="4" stroke-linecap="round"/>
+    <text x="78" y="156" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#14532d" text-anchor="middle">MITOCHONDRIA</text>
+
+    <g transform="translate(148, 52)">
+      <rect x="0" y="0" width="228" height="58" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+      <text x="114" y="18" font-family="system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#166534" text-anchor="middle">WORD &amp; BALANCED EQUATION</text>
+      <text x="114" y="34" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#0f172a" text-anchor="middle">Glucose + Oxygen → CO₂ + Water</text>
+      <text x="114" y="49" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="#15803d" text-anchor="middle">C₆H₁₂O₆ + 6O₂ → 6CO₂ + 6H₂O</text>
+
+      <rect x="0" y="70" width="228" height="52" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+      <text x="114" y="90" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#b45309" text-anchor="middle">LOTS OF ATP RELEASED</text>
+      <text x="114" y="108" font-family="system-ui, sans-serif" font-size="8.6" font-weight="600" fill="#78350f" text-anchor="middle">Complete breakdown of glucose</text>
+    </g>
+  </g>
+
+  <!-- Right: Anaerobic -->
+  <g transform="translate(440, 68)">
+    <rect x="0" y="0" width="394" height="196" rx="16" fill="#fef2f2" stroke="#ef4444" stroke-width="2"/>
+    <rect x="16" y="12" width="204" height="24" rx="7" fill="#dc2626"/>
+    <text x="118" y="28" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">ANAEROBIC (NO OXYGEN)</text>
+
+    <!-- Human Muscle -->
+    <rect x="16" y="50" width="362" height="56" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.6"/>
+    <text x="30" y="70" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#991b1b">HUMANS (SPRINTING MUSCLES):</text>
+    <text x="30" y="88" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#0f172a">Glucose → Lactic Acid  (+ small ATP)</text>
+    <text x="30" y="100" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#b91c1c">NO CO₂ produced in humans!</text>
+
+    <!-- Yeast -->
+    <rect x="16" y="114" width="362" height="68" rx="10" fill="#ffedd5" stroke="#fb923c" stroke-width="1.6"/>
+    <text x="30" y="134" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#9a3412">YEAST (BREWING &amp; BAKING):</text>
+    <text x="30" y="152" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#0f172a">Glucose → Ethanol + Carbon Dioxide</text>
+    <text x="30" y="169" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700" fill="#c2410c">C₆H₁₂O₆ → 2C₂H₅OH + 2CO₂  (CO₂ makes bread rise!)</text>
+  </g>
+
+  <!-- Bottom: Oxygen Debt Recovery Strip -->
+  <g transform="translate(26, 280)">
+    <rect x="0" y="0" width="808" height="126" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <text x="18" y="24" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#1e3a8a">HOW THE BODY REPAYS “OXYGEN DEBT” AFTER EXERCISE</text>
+
+    <g transform="translate(18, 38)">
+      <rect x="0" y="0" width="180" height="72" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+      <text x="90" y="22" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#991b1b" text-anchor="middle">1. HARD EXERCISE</text>
+      <text x="90" y="40" font-family="system-ui, sans-serif" font-size="8.8" font-weight="600" fill="#7f1d1d" text-anchor="middle">Muscles run short of O₂</text>
+      <text x="90" y="54" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#dc2626" text-anchor="middle">Lactic acid builds up</text>
+
+      <path d="M184,36 L204,36" stroke="#334155" stroke-width="2.5"/>
+      <polygon points="208,36 200,31 200,41" fill="#334155"/>
+
+      <rect x="210" y="0" width="180" height="72" rx="12" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+      <text x="300" y="22" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#92400e" text-anchor="middle">2. KEEP PANTING</text>
+      <text x="300" y="40" font-family="system-ui, sans-serif" font-size="8.8" font-weight="600" fill="#78350f" text-anchor="middle">Heart rate &amp; breathing stay</text>
+      <text x="300" y="54" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#b45309" text-anchor="middle">HIGH after stopping</text>
+
+      <path d="M394,36 L414,36" stroke="#334155" stroke-width="2.5"/>
+      <polygon points="418,36 410,31 410,41" fill="#334155"/>
+
+      <rect x="420" y="0" width="176" height="72" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="508" y="22" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#1e40af" text-anchor="middle">3. TO THE LIVER</text>
+      <text x="508" y="40" font-family="system-ui, sans-serif" font-size="8.8" font-weight="600" fill="#1e3a8a" text-anchor="middle">Blood carries lactic acid</text>
+      <text x="508" y="54" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#2563eb" text-anchor="middle">to the liver cells</text>
+
+      <path d="M600,36 L618,36" stroke="#334155" stroke-width="2.5"/>
+      <polygon points="622,36 614,31 614,41" fill="#334155"/>
+
+      <rect x="624" y="0" width="148" height="72" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+      <text x="698" y="22" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#166534" text-anchor="middle">4. REPAID!</text>
+      <text x="698" y="40" font-family="system-ui, sans-serif" font-size="8.6" font-weight="600" fill="#14532d" text-anchor="middle">O₂ breaks lactic acid</text>
+      <text x="698" y="54" font-family="system-ui, sans-serif" font-size="8.6" font-weight="800" fill="#15803d" text-anchor="middle">down to CO₂ + H₂O</text>
+    </g>
+  </g>
+
+  <!-- KEY TIP -->
+  <rect x="24" y="418" width="812" height="34" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="34" y="424" width="66" height="22" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <text x="67" y="439" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">KEY TIP</text>
+  <text x="112" y="439" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Always say respiration “RELEASES energy” (never “makes” or “produces” energy). Uses: muscle contraction, active transport, warmth.</text>
+</svg>

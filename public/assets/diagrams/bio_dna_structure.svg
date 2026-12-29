@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470">
+  <rect width="860" height="470" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="458" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header ribbon -->
+  <rect x="24" y="18" width="330" height="32" rx="10" fill="#7c3aed" stroke="#4c1d95" stroke-width="2"/>
+  <text x="189" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.4">DNA DOUBLE HELIX &amp; BASE PAIRING</text>
+  <text x="832" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">IGCSE BIOLOGY</text>
+
+  <!-- LEFT: Cartoon DNA Double Helix -->
+  <g transform="translate(150, 74)">
+    <!-- Base pair rungs behind strands -->
+    <!-- Rung 1: A-T -->
+    <rect x="-54" y="24" width="54" height="20" rx="5" fill="#fb923c" stroke="#1e293b" stroke-width="2"/>
+    <rect x="0" y="24" width="54" height="20" rx="5" fill="#fbbf24" stroke="#1e293b" stroke-width="2"/>
+    <text x="-27" y="38" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">A</text>
+    <text x="27" y="38" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#78350f" text-anchor="middle">T</text>
+
+    <!-- Rung 2: C-G -->
+    <rect x="-66" y="72" width="66" height="20" rx="5" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/>
+    <rect x="0" y="72" width="66" height="20" rx="5" fill="#4ade80" stroke="#1e293b" stroke-width="2"/>
+    <text x="-33" y="86" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#0c4a6e" text-anchor="middle">C</text>
+    <text x="33" y="86" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#14532d" text-anchor="middle">G</text>
+
+    <!-- Rung 3: T-A -->
+    <rect x="-46" y="120" width="46" height="20" rx="5" fill="#fbbf24" stroke="#1e293b" stroke-width="2"/>
+    <rect x="0" y="120" width="46" height="20" rx="5" fill="#fb923c" stroke="#1e293b" stroke-width="2"/>
+    <text x="-23" y="134" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#78350f" text-anchor="middle">T</text>
+    <text x="23" y="134" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">A</text>
+
+    <!-- Rung 4: G-C -->
+    <rect x="-46" y="186" width="46" height="20" rx="5" fill="#4ade80" stroke="#1e293b" stroke-width="2"/>
+    <rect x="0" y="186" width="46" height="20" rx="5" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/>
+    <text x="-23" y="200" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#14532d" text-anchor="middle">G</text>
+    <text x="23" y="200" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#0c4a6e" text-anchor="middle">C</text>
+
+    <!-- Rung 5: A-T -->
+    <rect x="-66" y="234" width="66" height="20" rx="5" fill="#fb923c" stroke="#1e293b" stroke-width="2"/>
+    <rect x="0" y="234" width="66" height="20" rx="5" fill="#fbbf24" stroke="#1e293b" stroke-width="2"/>
+    <text x="-33" y="248" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">A</text>
+    <text x="33" y="248" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#78350f" text-anchor="middle">T</text>
+
+    <!-- Rung 6: C-G -->
+    <rect x="-52" y="282" width="52" height="20" rx="5" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/>
+    <rect x="0" y="282" width="52" height="20" rx="5" fill="#4ade80" stroke="#1e293b" stroke-width="2"/>
+    <text x="-26" y="296" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#0c4a6e" text-anchor="middle">C</text>
+    <text x="26" y="296" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#14532d" text-anchor="middle">G</text>
+
+    <!-- Twisting Sugar-Phosphate Backbones -->
+    <path d="M-40,0 C-88,62 -88,108 0,164 C88,220 88,266 40,326" fill="none" stroke="#1e293b" stroke-width="18" stroke-linecap="round"/>
+    <path d="M-40,0 C-88,62 -88,108 0,164 C88,220 88,266 40,326" fill="none" stroke="#a78bfa" stroke-width="12" stroke-linecap="round"/>
+
+    <path d="M40,0 C88,62 88,108 0,164 C-88,220 -88,266 -40,326" fill="none" stroke="#1e293b" stroke-width="18" stroke-linecap="round"/>
+    <path d="M40,0 C88,62 88,108 0,164 C-88,220 -88,266 -40,326" fill="none" stroke="#f472b6" stroke-width="12" stroke-linecap="round"/>
+
+    <!-- Highlight label for backbone -->
+    <rect x="-112" y="314" width="224" height="24" rx="7" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="0" y="330" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#5b21b6" text-anchor="middle">SUGAR–PHOSPHATE BACKBONES</text>
+  </g>
+
+  <!-- RIGHT TOP: Base Pairing Rule Cards -->
+  <g transform="translate(320, 74)">
+    <rect x="0" y="0" width="514" height="156" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="20" y="26" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#0f172a">COMPLEMENTARY BASE PAIRING RULES</text>
+
+    <!-- A - T pair -->
+    <g transform="translate(24, 46)">
+      <rect x="0" y="0" width="222" height="86" rx="12" fill="#fff7ed" stroke="#fdba74" stroke-width="2"/>
+      <rect x="18" y="18" width="76" height="42" rx="10" fill="#fb923c" stroke="#1e293b" stroke-width="2.2"/>
+      <text x="56" y="45" font-family="system-ui, sans-serif" font-size="20" font-weight="800" fill="#ffffff" text-anchor="middle">A</text>
+      <text x="111" y="44" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#9a3412" text-anchor="middle">&#8596;</text>
+      <rect x="128" y="18" width="76" height="42" rx="10" fill="#fbbf24" stroke="#1e293b" stroke-width="2.2"/>
+      <text x="166" y="45" font-family="system-ui, sans-serif" font-size="20" font-weight="800" fill="#78350f" text-anchor="middle">T</text>
+      <text x="111" y="75" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#9a3412" text-anchor="middle">ADENINE pairs with THYMINE</text>
+    </g>
+
+    <!-- C - G pair -->
+    <g transform="translate(268, 46)">
+      <rect x="0" y="0" width="222" height="86" rx="12" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+      <rect x="18" y="18" width="76" height="42" rx="10" fill="#38bdf8" stroke="#1e293b" stroke-width="2.2"/>
+      <text x="56" y="45" font-family="system-ui, sans-serif" font-size="20" font-weight="800" fill="#0c4a6e" text-anchor="middle">C</text>
+      <text x="111" y="44" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#166534" text-anchor="middle">&#8596;</text>
+      <rect x="128" y="18" width="76" height="42" rx="10" fill="#4ade80" stroke="#1e293b" stroke-width="2.2"/>
+      <text x="166" y="45" font-family="system-ui, sans-serif" font-size="20" font-weight="800" fill="#14532d" text-anchor="middle">G</text>
+      <text x="111" y="75" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#166534" text-anchor="middle">CYTOSINE pairs with GUANINE</text>
+    </g>
+  </g>
+
+  <!-- RIGHT BOTTOM: Protein Synthesis Flow Strip -->
+  <g transform="translate(320, 246)">
+    <rect x="0" y="0" width="514" height="156" rx="16" fill="#faf5ff" stroke="#d8b4fe" stroke-width="2"/>
+    <text x="20" y="26" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#581c87">HOW A GENE MAKES A PROTEIN (EXTENDED)</text>
+
+    <!-- Step 1: DNA in nucleus -->
+    <rect x="20" y="46" width="110" height="72" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+    <text x="75" y="72" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#5b21b6" text-anchor="middle">1. DNA</text>
+    <text x="75" y="88" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#6b21a8" text-anchor="middle">stays safely</text>
+    <text x="75" y="101" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#6b21a8" text-anchor="middle">in nucleus</text>
+
+    <path d="M134,82 L152,82" stroke="#7c3aed" stroke-width="2.5"/>
+    <polygon points="157,82 149,77 149,87" fill="#7c3aed"/>
+
+    <!-- Step 2: mRNA copy -->
+    <rect x="160" y="46" width="110" height="72" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+    <text x="215" y="72" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#075985" text-anchor="middle">2. mRNA</text>
+    <text x="215" y="88" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#0369a1" text-anchor="middle">single-strand</text>
+    <text x="215" y="101" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#0369a1" text-anchor="middle">copy leaves</text>
+
+    <path d="M274,82 L292,82" stroke="#0284c7" stroke-width="2.5"/>
+    <polygon points="297,82 289,77 289,87" fill="#0284c7"/>
+
+    <!-- Step 3: Ribosome -->
+    <rect x="300" y="46" width="104" height="72" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="352" y="72" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#92400e" text-anchor="middle">3. RIBOSOME</text>
+    <text x="352" y="88" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#b45309" text-anchor="middle">reads base</text>
+    <text x="352" y="101" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#b45309" text-anchor="middle">triplets</text>
+
+    <path d="M408,82 L422,82" stroke="#16a34a" stroke-width="2.5"/>
+    <polygon points="427,82 419,77 419,87" fill="#16a34a"/>
+
+    <!-- Step 4: Protein chain -->
+    <g transform="translate(430, 46)">
+      <rect x="0" y="0" width="66" height="72" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+      <circle cx="20" cy="28" r="8" fill="#fb923c" stroke="#1e293b" stroke-width="1.5"/>
+      <circle cx="34" cy="40" r="8" fill="#38bdf8" stroke="#1e293b" stroke-width="1.5"/>
+      <circle cx="48" cy="28" r="8" fill="#a78bfa" stroke="#1e293b" stroke-width="1.5"/>
+      <text x="33" y="62" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800" fill="#14532d" text-anchor="middle">PROTEIN</text>
+    </g>
+
+    <text x="257" y="140" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#6b21a8" text-anchor="middle">Order of bases  &#8594;  Order of amino acids  &#8594;  Unique folded protein shape</text>
+  </g>
+
+  <!-- Bottom tip strip -->
+  <rect x="24" y="418" width="812" height="34" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="34" y="424" width="66" height="22" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <text x="67" y="439" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">KEY TIP</text>
+  <text x="112" y="439" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Memory trick: “Apples in the Tree” (A–T) and “Cars in the Garage” (C–G) — base order decides which protein is built.</text>
+</svg>

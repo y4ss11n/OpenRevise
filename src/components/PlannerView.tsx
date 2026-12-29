@@ -24,6 +24,8 @@ function daysUntil(dateStr: string): number | null {
 
 export function PlannerView() {
   const {
+    user,
+    cloudSynced,
     activeSubject,
     enrolledSubjects,
     topicProgress,
@@ -119,7 +121,10 @@ export function PlannerView() {
           <h1 className="text-xl font-bold text-ink">Study Planner</h1>
           <p className="text-xs text-ink-2 tabular-nums">
             Organise revision tasks across your {mySubjects.length} subjects, track exam countdowns, and time your focus sessions · {pendingCount} pending{' '}
-            {pendingCount === 1 ? 'task' : 'tasks'}
+            {pendingCount === 1 ? 'task' : 'tasks'} ·{' '}
+            {user?.emailVerified && cloudSynced
+              ? 'Synced to your account'
+              : 'Sign in to sync across devices'}
           </p>
         </div>
 

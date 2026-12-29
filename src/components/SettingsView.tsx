@@ -1,15 +1,21 @@
 import { useMemo, useState } from 'react';
 import {
+  AlertTriangle,
   Check,
+  Download,
   LogIn,
   LogOut,
   Minus,
+  Moon,
   Plus,
   RotateCcw,
   Search,
+  Sun,
+  Trash2,
 } from 'lucide-react';
 import { SUBJECTS_CATALOG } from '../data/subjectsCatalog';
 import { buildDefaultSubjectBoards, formatYearGradeLabel, useStudy } from '../context/StudyContext';
+import { EmailVerifyBanner } from './AuthModal';
 import { ScholarStickerAvatar, SubjectStickerBadge } from './StudyDoodleStickers';
 import type {
   ExamBoard,
@@ -39,15 +45,27 @@ export function SettingsView() {
     setGradeLevel,
     updateDisplayName,
     reopenOnboarding,
-    signIn,
+    openAuthModal,
     signOut,
     authError,
+    exportUserData,
+    deleteAccountAndData,
+    darkMode,
+    setDarkMode,
   } = useStudy();
 
   const [nameInput, setNameInput] = useState(profile.displayName);
   const [nameSaved, setNameSaved] = useState(false);
   const [search, setSearch] = useState('');
   const [expandedKey, setExpandedKey] = useState<SubjectKey | null>(null);
+  const [exportMessage, setExportMessage] = useState<string | null>(null);
+  const [deleteDialogOpen, setDeleteDialogOpen] = useState(false);
+  const [deleteConfirmText, setDeleteConfirmText] = useState('');
+  const [deleteBusy, setDeleteBusy] = useState(false);
+  const [deleteFeedback, setDeleteFeedback] = useState<{
+    tone: 'error' | 'ok';
+    text: string;
+  } | null>(null);
 
   const filteredCatalog = useMemo(() => {
     const q = search.trim().toLowerCase();
@@ -72,6 +90,48 @@ export function SettingsView() {
     await updateDisplayName(nameInput);
     setNameSaved(true);
     window.setTimeout(() => setNameSaved(false), 2000);
+  };
+
+  const handleExportData = () => {
+    try {
+      const json = exportUserData();
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const stamp = new Date().toISOString().slice(0, 10);
+      a.href = url;
+      a.download = `openrevise-study-data-${stamp}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      setExportMessage('Downloaded your study data as JSON.');
+      window.setTimeout(() => setExportMessage(null), 3500);
+    } catch {
+      setExportMessage('Could not generate export file right now.');
+    }
+  };
+
+  const handleDeleteAccount = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (deleteConfirmText.trim().toUpperCase() !== 'DELETE') return;
+    setDeleteBusy(true);
+    setDeleteFeedback(null);
+    const res = await deleteAccountAndData();
+    setDeleteBusy(false);
+    if (res.ok) {
+      setDeleteDialogOpen(false);
+      setDeleteConfirmText('');
+      setDeleteFeedback({
+        tone: 'ok',
+        text: 'Your account and cloud study data have been deleted.',
+      });
+    } else {
+      setDeleteFeedback({
+        tone: 'error',
+        text: res.error || 'Unable to delete account right now.',
+      });
+    }
   };
 
   const renderSubjectRow = (item: (typeof SUBJECTS_CATALOG)[number]) => {
@@ -230,18 +290,28 @@ export function SettingsView() {
                 Sign out
               </button>
             ) : (
-              <button
-                type="button"
-                onClick={() => void signIn()}
-                className="sticker-nav-btn inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg text-xs font-bold cursor-pointer"
-              >
-                <LogIn className="w-3.5 h-3.5" />
-                Sign in
-              </button>
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => openAuthModal('signin')}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-hairline bg-surface hover-bg-subtle text-xs font-bold text-ink cursor-pointer whitespace-nowrap"
+                >
+                  <LogIn className="w-3.5 h-3.5" />
+                  Sign in
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openAuthModal('signup')}
+                  className="sticker-nav-btn inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold cursor-pointer whitespace-nowrap"
+                >
+                  Create account
+                </button>
+              </div>
             )}
           </div>
         </div>
       </section>
+      <EmailVerifyBanner className="-mt-3" />
       {authError && <p className="text-xs text-red-600 -mt-5">{authError}</p>}
 
       {/* Courses Manager (matching Images 4 & 5) */}
@@ -298,7 +368,44 @@ export function SettingsView() {
         )}
       </section>
 
-      {/* Study Level & Quick Board Presets (Theme section removed — Emerald Cream is the sole brand palette) */}
+      {/* Appearance (Light / Emerald Dark Mode) */}
+      <section className="relative pt-2.5">
+        <span className="sticker-tag-light absolute left-4 top-0 z-10">
+          Appearance
+        </span>
+        <div className="sticker-card p-5 pt-7 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <h2 className="text-sm font-bold text-ink">Theme mode</h2>
+            <p className="text-xs text-ink-muted">
+              Switch between warm cream light mode and pure black emerald dark mode.
+            </p>
+          </div>
+          <div className="inline-flex items-center p-1 rounded-xl bg-subtle border border-hairline shrink-0 self-start sm:self-auto">
+            <button
+              type="button"
+              onClick={() => setDarkMode(false)}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                !darkMode ? 'btn-accent' : 'text-ink-2 hover:text-ink'
+              }`}
+            >
+              <Sun className="w-3.5 h-3.5" />
+              Light
+            </button>
+            <button
+              type="button"
+              onClick={() => setDarkMode(true)}
+              className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer ${
+                darkMode ? 'btn-accent' : 'text-ink-2 hover:text-ink'
+              }`}
+            >
+              <Moon className="w-3.5 h-3.5" />
+              Dark
+            </button>
+          </div>
+        </div>
+      </section>
+
+      {/* Study Level & Quick Board Presets */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 pt-1">
         <section className="relative pt-2.5">
           <span className="sticker-tag-dark absolute left-4 top-0 z-10">
@@ -367,6 +474,152 @@ export function SettingsView() {
           </div>
         </section>
       </div>
+
+      {/* Data Export & Account Deletion */}
+      <section className="relative pt-2.5">
+        <span className="sticker-tag-dark absolute left-4 top-0 z-10">
+          Your Data &amp; Account
+        </span>
+        <div className="sticker-card p-5 sm:p-6 pt-7 space-y-5">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1 max-w-md">
+              <h2 className="text-sm font-bold text-ink">Export study progress</h2>
+              <p className="text-xs text-ink-muted leading-relaxed">
+                Download a JSON copy of your profile, enrolled subjects, topic progress,
+                flashcard review schedule, mistakes, planner items, and past paper scores.
+              </p>
+              {exportMessage && (
+                <p className="text-xs font-semibold text-accent pt-1">{exportMessage}</p>
+              )}
+            </div>
+            <button
+              type="button"
+              onClick={handleExportData}
+              className="sticker-row inline-flex items-center justify-center gap-2 px-4 py-2 text-xs font-bold text-ink cursor-pointer shrink-0"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Export JSON
+            </button>
+          </div>
+
+          <div className="border-t border-hairline pt-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-1 max-w-md">
+              <h2 className="text-sm font-bold text-red-700 dark:text-red-400">Delete account &amp; cloud data</h2>
+              <p className="text-xs text-ink-muted leading-relaxed">
+                {user
+                  ? 'Permanently remove your profile, leaderboard entry, synced preferences, planner items, flashcard schedules, progress, mistakes, and login.'
+                  : 'Sign in to delete a synced cloud account. Guest progress lives only inside this browser.'}
+              </p>
+              {deleteFeedback && (
+                <p
+                  className={`text-xs font-semibold pt-1 ${
+                    deleteFeedback.tone === 'ok' ? 'text-accent' : 'text-red-600 dark:text-red-400'
+                  }`}
+                >
+                  {deleteFeedback.text}
+                </p>
+              )}
+            </div>
+
+            {user ? (
+              <button
+                type="button"
+                onClick={() => {
+                  setDeleteConfirmText('');
+                  setDeleteFeedback(null);
+                  setDeleteDialogOpen(true);
+                }}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-red-300 dark:border-red-800/70 bg-red-50 dark:bg-red-950/50 hover:bg-red-100 dark:hover:bg-red-950/80 text-xs font-bold text-red-700 dark:text-red-300 cursor-pointer shrink-0 transition-colors"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                Delete account
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={() => openAuthModal('signin')}
+                className="inline-flex items-center justify-center gap-2 px-4 py-2 rounded-lg border border-hairline bg-surface hover-bg-subtle text-xs font-semibold text-ink cursor-pointer shrink-0"
+              >
+                <LogIn className="w-3.5 h-3.5" />
+                Sign in
+              </button>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {deleteDialogOpen && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#0b221e]/40 backdrop-blur-[2px]"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Confirm account deletion"
+          onClick={() => !deleteBusy && setDeleteDialogOpen(false)}
+        >
+          <form
+            onSubmit={(e) => void handleDeleteAccount(e)}
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-md sticker-card p-6 space-y-4"
+          >
+            <div className="flex items-start gap-3">
+              <div className="w-9 h-9 rounded-lg bg-red-50 dark:bg-red-950/50 border border-red-200 dark:border-red-800/70 flex items-center justify-center shrink-0 text-red-600 dark:text-red-400">
+                <AlertTriangle className="w-4.5 h-4.5" />
+              </div>
+              <div className="space-y-1">
+                <h3 className="text-base font-bold text-ink">
+                  Delete your account permanently?
+                </h3>
+                <p className="text-xs text-ink-2 leading-relaxed">
+                  This removes your OpenRevise login, leaderboard row, preferences, planner tasks,
+                  flashcard review schedules, quiz history, mistakes, and past paper logs. This
+                  action cannot be undone.
+                </p>
+              </div>
+            </div>
+
+            <div className="space-y-1.5">
+              <label
+                htmlFor="confirm-delete-input"
+                className="block text-xs font-semibold text-ink"
+              >
+                Type <span className="font-mono font-bold text-red-700 dark:text-red-400">DELETE</span> to confirm
+              </label>
+              <input
+                id="confirm-delete-input"
+                type="text"
+                value={deleteConfirmText}
+                onChange={(e) => setDeleteConfirmText(e.target.value)}
+                placeholder="DELETE"
+                autoComplete="off"
+                className="w-full px-3 py-2 text-sm bg-surface border border-hairline rounded-lg text-ink focus:outline-none focus:border-red-500"
+              />
+            </div>
+
+            {deleteFeedback?.tone === 'error' && (
+              <p className="text-xs font-semibold text-red-600">{deleteFeedback.text}</p>
+            )}
+
+            <div className="flex items-center justify-end gap-2 pt-1">
+              <button
+                type="button"
+                disabled={deleteBusy}
+                onClick={() => setDeleteDialogOpen(false)}
+                className="px-3.5 py-2 rounded-lg border border-hairline bg-surface hover-bg-subtle text-xs font-semibold text-ink-2 cursor-pointer"
+              >
+                Cancel
+              </button>
+              <button
+                type="submit"
+                disabled={deleteBusy || deleteConfirmText.trim().toUpperCase() !== 'DELETE'}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-red-600 hover:bg-red-700 disabled:opacity-45 text-white text-xs font-bold cursor-pointer transition-colors"
+              >
+                <Trash2 className="w-3.5 h-3.5" />
+                {deleteBusy ? 'Deleting...' : 'Permanently delete'}
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 }

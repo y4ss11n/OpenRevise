@@ -12,6 +12,7 @@ import { SUBJECTS_CATALOG } from '../data/subjectsCatalog';
 import { useStudy } from '../context/StudyContext';
 import { OpenReviseLogo } from './OpenReviseLogo';
 import { ScholarStickerAvatar, SubjectStickerBadge } from './StudyDoodleStickers';
+import { resetOnboardingTourForNewUser } from './OnboardingTour';
 import type { ExamBoard, GradeLevel, SubjectKey } from '../types/study';
 
 const SCIENCE_MATHS_KEYS = new Set<SubjectKey>([
@@ -48,6 +49,7 @@ export function OnboardingWizard() {
     gradeLevel,
     completeOnboarding,
     signIn,
+    openAuthModal,
     authError,
   } = useStudy();
 
@@ -92,6 +94,7 @@ export function OnboardingWizard() {
     if (selected.length === 0) return;
     setSaving(true);
     try {
+      resetOnboardingTourForNewUser();
       await completeOnboarding({
         displayName: nameInput.trim() || user?.displayName || 'Student',
         board,
@@ -146,19 +149,37 @@ export function OnboardingWizard() {
               </h1>
 
               {!user && (
-                <button
-                  type="button"
-                  onClick={() => void signIn()}
-                  className="sticker-row w-full flex items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-ink cursor-pointer"
-                >
-                  <span className="flex items-center gap-2.5">
-                    <span className="w-5 h-5 rounded-full bg-accent-soft text-accent flex items-center justify-center text-xs font-extrabold">
-                      G
+                <div className="space-y-2">
+                  <button
+                    type="button"
+                    onClick={() => void signIn()}
+                    className="sticker-row w-full flex items-center justify-between gap-3 px-4 py-3 text-sm font-semibold text-ink cursor-pointer"
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <span className="w-5 h-5 rounded-full bg-accent-soft text-accent flex items-center justify-center text-xs font-extrabold">
+                        G
+                      </span>
+                      Continue with Google
                     </span>
-                    Continue with Google
-                  </span>
-                  <ChevronRight className="w-4 h-4 text-ink-muted" />
-                </button>
+                    <ChevronRight className="w-4 h-4 text-ink-muted" />
+                  </button>
+                  <div className="grid grid-cols-2 gap-2">
+                    <button
+                      type="button"
+                      onClick={() => openAuthModal('signin')}
+                      className="sticker-row py-2.5 px-3 text-xs font-bold text-ink text-center cursor-pointer"
+                    >
+                      Sign in with email
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => openAuthModal('signup')}
+                      className="py-2.5 px-3 rounded-xl btn-accent text-xs font-bold text-center cursor-pointer"
+                    >
+                      Create account
+                    </button>
+                  </div>
+                </div>
               )}
               {authError && <p className="text-xs text-red-600 text-center">{authError}</p>}
 

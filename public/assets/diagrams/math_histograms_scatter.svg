@@ -1,0 +1,121 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect x="6" y="6" width="848" height="458" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="16" y="16" width="828" height="438" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header ribbon -->
+  <rect x="28" y="26" width="420" height="40" rx="10" fill="#4f46e5" stroke="#312e81" stroke-width="2"/>
+  <text x="48" y="52" font-size="16" font-weight="800" fill="#ffffff" letter-spacing="0.6">HISTOGRAMS &amp; SCATTER GRAPHS</text>
+  <text x="826" y="51" font-size="12" font-weight="700" fill="#64748b" text-anchor="end" letter-spacing="1.2">IGCSE MATHEMATICS</text>
+
+  <!-- Left Card: Histogram (Unequal Class Widths) -->
+  <g filter="url(#cardShadow)">
+    <rect x="28" y="80" width="440" height="314" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+  </g>
+  <rect x="44" y="94" width="246" height="24" rx="6" fill="#4f46e5"/>
+  <text x="167" y="110" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">1. HISTOGRAM (AREA = FREQUENCY)</text>
+
+  <!-- Histogram Chart -->
+  <rect x="44" y="128" width="408" height="196" rx="10" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+  <line x1="88" y1="294" x2="432" y2="294" stroke="#334155" stroke-width="2.2"/>
+  <line x1="88" y1="142" x2="88" y2="294" stroke="#334155" stroke-width="2.2"/>
+  <text x="64" y="218" font-size="10.5" font-weight="800" fill="#312e81" text-anchor="middle" transform="rotate(-90 64 218)">Freq Density</text>
+
+  <!-- Bars of unequal width (NO gaps!) -->
+  <!-- 0-10: w=10, FD=2 -->
+  <rect x="88" y="234" width="52" height="60" fill="#c7d2fe" stroke="#312e81" stroke-width="2"/>
+  <text x="114" y="268" font-size="10.5" font-weight="800" fill="#312e81" text-anchor="middle">f = 20</text>
+  <!-- 10-20: w=10, FD=4 -->
+  <rect x="140" y="174" width="52" height="120" fill="#818cf8" stroke="#312e81" stroke-width="2"/>
+  <text x="166" y="238" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">f = 40</text>
+  <!-- 20-40: w=20, FD=3 -->
+  <rect x="192" y="204" width="104" height="90" fill="#a5b4fc" stroke="#312e81" stroke-width="2"/>
+  <text x="244" y="253" font-size="10.5" font-weight="800" fill="#312e81" text-anchor="middle">f = 60</text>
+  <!-- 40-65: w=25, FD=1.2 -->
+  <rect x="296" y="258" width="128" height="36" fill="#e0e7ff" stroke="#312e81" stroke-width="2"/>
+  <text x="360" y="280" font-size="10.5" font-weight="800" fill="#312e81" text-anchor="middle">f = 30</text>
+
+  <!-- X ticks -->
+  <text x="88" y="310" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">0</text>
+  <text x="140" y="310" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">10</text>
+  <text x="192" y="310" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">20</text>
+  <text x="296" y="310" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">40</text>
+  <text x="424" y="310" font-size="9.5" font-weight="700" fill="#475569" text-anchor="middle">65</text>
+
+  <!-- FD labels -->
+  <text x="82" y="238" font-size="9.5" font-weight="700" fill="#475569" text-anchor="end">2</text>
+  <text x="82" y="208" font-size="9.5" font-weight="700" fill="#475569" text-anchor="end">3</text>
+  <text x="82" y="178" font-size="9.5" font-weight="700" fill="#475569" text-anchor="end">4</text>
+
+  <!-- Formula bar -->
+  <rect x="44" y="332" width="408" height="48" rx="9" fill="#ffffff" stroke="#6366f1" stroke-width="1.8"/>
+  <text x="248" y="352" font-size="13" font-weight="900" fill="#312e81" text-anchor="middle">Frequency Density = Frequency ÷ Class Width</text>
+  <text x="248" y="370" font-size="10.8" font-weight="700" fill="#4f46e5" text-anchor="middle">Reverse: Frequency = Area of bar = FD × Class Width</text>
+
+  <!-- Right Card: Scatter Graphs & Correlation -->
+  <g filter="url(#cardShadow)">
+    <rect x="484" y="80" width="348" height="314" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+  </g>
+  <rect x="500" y="94" width="246" height="24" rx="6" fill="#15803d"/>
+  <text x="623" y="110" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">2. SCATTER GRAPHS &amp; CORRELATION</text>
+
+  <!-- 3 Mini Scatter Plots -->
+  <!-- Positive -->
+  <rect x="500" y="130" width="98" height="106" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <line x1="512" y1="214" x2="588" y2="214" stroke="#475569" stroke-width="1.5"/>
+  <line x1="512" y1="142" x2="512" y2="214" stroke="#475569" stroke-width="1.5"/>
+  <line x1="518" y1="208" x2="582" y2="148" stroke="#16a34a" stroke-width="2" stroke-dasharray="3,2"/>
+  <circle cx="522" cy="202" r="2.8" fill="#15803d"/>
+  <circle cx="534" cy="196" r="2.8" fill="#15803d"/>
+  <circle cx="546" cy="180" r="2.8" fill="#15803d"/>
+  <circle cx="556" cy="176" r="2.8" fill="#15803d"/>
+  <circle cx="566" cy="160" r="2.8" fill="#15803d"/>
+  <circle cx="578" cy="154" r="2.8" fill="#15803d"/>
+  <text x="549" y="229" font-size="9.5" font-weight="800" fill="#15803d" text-anchor="middle">Positive ↗</text>
+
+  <!-- Negative -->
+  <rect x="609" y="130" width="98" height="106" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <line x1="621" y1="214" x2="697" y2="214" stroke="#475569" stroke-width="1.5"/>
+  <line x1="621" y1="142" x2="621" y2="214" stroke="#475569" stroke-width="1.5"/>
+  <line x1="627" y1="148" x2="691" y2="208" stroke="#dc2626" stroke-width="2" stroke-dasharray="3,2"/>
+  <circle cx="630" cy="152" r="2.8" fill="#b91c1c"/>
+  <circle cx="642" cy="166" r="2.8" fill="#b91c1c"/>
+  <circle cx="655" cy="170" r="2.8" fill="#b91c1c"/>
+  <circle cx="666" cy="186" r="2.8" fill="#b91c1c"/>
+  <circle cx="678" cy="194" r="2.8" fill="#b91c1c"/>
+  <circle cx="688" cy="206" r="2.8" fill="#b91c1c"/>
+  <text x="658" y="229" font-size="9.5" font-weight="800" fill="#b91c1c" text-anchor="middle">Negative ↘</text>
+
+  <!-- No correlation -->
+  <rect x="718" y="130" width="98" height="106" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="730" y1="214" x2="806" y2="214" stroke="#475569" stroke-width="1.5"/>
+  <line x1="730" y1="142" x2="730" y2="214" stroke="#475569" stroke-width="1.5"/>
+  <circle cx="742" cy="156" r="2.8" fill="#475569"/>
+  <circle cx="754" cy="200" r="2.8" fill="#475569"/>
+  <circle cx="766" cy="168" r="2.8" fill="#475569"/>
+  <circle cx="778" cy="192" r="2.8" fill="#475569"/>
+  <circle cx="792" cy="152" r="2.8" fill="#475569"/>
+  <circle cx="798" cy="204" r="2.8" fill="#475569"/>
+  <text x="767" y="229" font-size="9.5" font-weight="800" fill="#475569" text-anchor="middle">No Correlation</text>
+
+  <!-- Line of Best Fit rules -->
+  <rect x="500" y="248" width="316" height="132" rx="10" fill="#ffffff" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="658" y="270" font-size="11.5" font-weight="800" fill="#14532d" text-anchor="middle">Line of Best Fit &amp; Warnings</text>
+  <line x1="516" y1="278" x2="800" y2="278" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="516" y="298" font-size="10.8" font-weight="700" fill="#334155">✓ Pass through the mean point (x̄, ȳ)</text>
+  <text x="516" y="318" font-size="10.8" font-weight="700" fill="#334155">✓ Equal points above &amp; below the line</text>
+  <text x="516" y="338" font-size="10.8" font-weight="700" fill="#15803d">✓ Interpolation (inside range) = reliable</text>
+  <text x="516" y="358" font-size="10.8" font-weight="700" fill="#b91c1c">✗ Extrapolation (outside range) = unreliable</text>
+  <text x="516" y="373" font-size="9.8" font-weight="700" fill="#64748b">Ignore obvious outliers when drawing the line!</text>
+
+  <!-- Key Tip bar -->
+  <rect x="28" y="406" width="804" height="36" rx="10" fill="#fefce8" stroke="#b45309" stroke-width="1.8"/>
+  <rect x="38" y="413" width="68" height="22" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <text x="72" y="428" font-size="10.5" font-weight="900" fill="#78350f" text-anchor="middle">KEY TIP</text>
+  <text x="120" y="429" font-size="12" font-weight="700" fill="#78350f">In histograms, there are NO gaps between bars and height is NEVER frequency — always plot Frequency Density (Freq ÷ Width)!</text>
+</svg>

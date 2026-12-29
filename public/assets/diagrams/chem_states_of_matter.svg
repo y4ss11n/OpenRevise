@@ -1,0 +1,117 @@
+<svg width="960" height="440" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif">
+  <rect width="960" height="440" fill="#ffffff"/>
+  <text x="48" y="42" font-size="20" font-weight="800" fill="#0b221e">States of Matter &amp; Heating Curve</text>
+  <text x="48" y="64" font-size="12" fill="#475569">IGCSE Chemistry · Kinetic Particle Theory &amp; Phase Changes</text>
+
+  <!-- Arrowhead defs -->
+  <defs>
+    <marker id="arrTeal" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0e5a50"/>
+    </marker>
+    <marker id="arrSlate" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#475569"/>
+    </marker>
+    <marker id="arrAxis" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1e293b"/>
+    </marker>
+  </defs>
+
+  <!-- SOLID BOX -->
+  <text x="108" y="136" text-anchor="middle" font-size="15" font-weight="700" fill="#0e5a50">Solid</text>
+  <rect x="48" y="150" width="120" height="120" rx="14" fill="#f0fdfa" stroke="#0e5a50" stroke-width="2.2"/>
+  <g fill="#0e5a50">
+    <!-- 4x4 tight regular lattice -->
+    <circle cx="72" cy="174" r="11"/><circle cx="96" cy="174" r="11"/><circle cx="120" cy="174" r="11"/><circle cx="144" cy="174" r="11"/>
+    <circle cx="72" cy="198" r="11"/><circle cx="96" cy="198" r="11"/><circle cx="120" cy="198" r="11"/><circle cx="144" cy="198" r="11"/>
+    <circle cx="72" cy="222" r="11"/><circle cx="96" cy="222" r="11"/><circle cx="120" cy="222" r="11"/><circle cx="144" cy="222" r="11"/>
+    <circle cx="72" cy="246" r="11"/><circle cx="96" cy="246" r="11"/><circle cx="120" cy="246" r="11"/><circle cx="144" cy="246" r="11"/>
+  </g>
+  <text x="108" y="340" text-anchor="middle" font-size="11" fill="#334155">Regular lattice</text>
+  <text x="108" y="356" text-anchor="middle" font-size="11" fill="#334155">Vibrates in place</text>
+
+  <!-- LIQUID BOX -->
+  <text x="292" y="136" text-anchor="middle" font-size="15" font-weight="700" fill="#0f766e">Liquid</text>
+  <rect x="232" y="150" width="120" height="120" rx="14" fill="#f0fdfa" stroke="#0f766e" stroke-width="2.2"/>
+  <g fill="#0d9488">
+    <circle cx="258" cy="184" r="10.5"/><circle cx="282" cy="180" r="10.5"/><circle cx="308" cy="186" r="10.5"/><circle cx="330" cy="179" r="10.5"/>
+    <circle cx="266" cy="208" r="10.5"/><circle cx="292" cy="204" r="10.5"/><circle cx="316" cy="210" r="10.5"/>
+    <circle cx="256" cy="231" r="10.5"/><circle cx="280" cy="234" r="10.5"/><circle cx="304" cy="230" r="10.5"/><circle cx="328" cy="232" r="10.5"/>
+    <circle cx="266" cy="252" r="10.5"/><circle cx="293" cy="254" r="10.5"/><circle cx="318" cy="252" r="10.5"/>
+  </g>
+  <text x="292" y="340" text-anchor="middle" font-size="11" fill="#334155">Close, irregular</text>
+  <text x="292" y="356" text-anchor="middle" font-size="11" fill="#334155">Slides past each other</text>
+
+  <!-- GAS BOX -->
+  <text x="476" y="136" text-anchor="middle" font-size="15" font-weight="700" fill="#334155">Gas</text>
+  <rect x="416" y="150" width="120" height="120" rx="14" fill="#f8fafc" stroke="#334155" stroke-width="2.2"/>
+  <g fill="#14b8a6" stroke="#0e5a50" stroke-width="1">
+    <circle cx="442" cy="178" r="9"/>
+    <circle cx="506" cy="176" r="9"/>
+    <circle cx="476" cy="212" r="9"/>
+    <circle cx="444" cy="244" r="9"/>
+    <circle cx="508" cy="246" r="9"/>
+  </g>
+  <g stroke="#0e5a50" stroke-width="1.6" marker-end="url(#arrTeal)">
+    <line x1="451" y1="175" x2="467" y2="168"/>
+    <line x1="506" y1="185" x2="517" y2="201"/>
+    <line x1="467" y1="212" x2="449" y2="210"/>
+    <line x1="452" y1="242" x2="469" y2="236"/>
+    <line x1="500" y1="246" x2="484" y2="253"/>
+  </g>
+  <text x="476" y="340" text-anchor="middle" font-size="11" fill="#334155">Far apart, random</text>
+  <text x="476" y="356" text-anchor="middle" font-size="11" fill="#334155">Fast constant motion</text>
+
+  <!-- Phase Change Arrows (EXACT directions!) -->
+  <!-- Solid -> Liquid: Melting -->
+  <line x1="174" y1="186" x2="225" y2="186" stroke="#0e5a50" stroke-width="2.2" marker-end="url(#arrTeal)"/>
+  <text x="200" y="176" text-anchor="middle" font-size="11" font-weight="700" fill="#0e5a50">Melting</text>
+  <!-- Liquid -> Solid: Freezing -->
+  <line x1="225" y1="234" x2="174" y2="234" stroke="#475569" stroke-width="2.2" marker-end="url(#arrSlate)"/>
+  <text x="200" y="252" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Freezing</text>
+
+  <!-- Liquid -> Gas: Boiling/Evaporation -->
+  <line x1="358" y1="186" x2="409" y2="186" stroke="#0e5a50" stroke-width="2.2" marker-end="url(#arrTeal)"/>
+  <text x="384" y="170" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0e5a50">Boiling /</text>
+  <text x="384" y="181" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0e5a50">Evaporating</text>
+  <!-- Gas -> Liquid: Condensing -->
+  <line x1="409" y1="234" x2="358" y2="234" stroke="#475569" stroke-width="2.2" marker-end="url(#arrSlate)"/>
+  <text x="384" y="252" text-anchor="middle" font-size="11" font-weight="700" fill="#475569">Condensing</text>
+
+  <!-- Top/Bottom Sublimation note -->
+  <rect x="48" y="382" width="488" height="32" rx="8" fill="#f1f5f9"/>
+  <text x="292" y="402" text-anchor="middle" font-size="11" font-weight="600" fill="#334155">Heating → endothermic (absorbs energy)   |   Cooling ← exothermic (releases energy)</text>
+
+  <!-- Divider -->
+  <line x1="566" y1="90" x2="566" y2="412" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- HEATING CURVE -->
+  <text x="756" y="106" text-anchor="middle" font-size="16" font-weight="700" fill="#0b221e">Heating Curve (Pure Substance)</text>
+
+  <!-- Axes -->
+  <line x1="612" y1="364" x2="922" y2="364" stroke="#1e293b" stroke-width="2" marker-end="url(#arrAxis)"/>
+  <line x1="612" y1="364" x2="612" y2="128" stroke="#1e293b" stroke-width="2" marker-end="url(#arrAxis)"/>
+  <text x="767" y="392" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b">Time / Heat Added →</text>
+  <text x="590" y="246" text-anchor="middle" font-size="12" font-weight="700" fill="#1e293b" transform="rotate(-90 590 246)">Temperature (°C)</text>
+
+  <!-- Dashed guides for m.p. and b.p. -->
+  <line x1="612" y1="296" x2="660" y2="296" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <line x1="612" y1="196" x2="778" y2="196" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <text x="606" y="300" text-anchor="end" font-size="10.5" font-weight="700" fill="#0e5a50">m.p.</text>
+  <text x="606" y="200" text-anchor="end" font-size="10.5" font-weight="700" fill="#0e5a50">b.p.</text>
+
+  <!-- Curve path -->
+  <path d="M618,354 L660,296 L728,296 L778,196 L856,196 L902,138" fill="none" stroke="#0e5a50" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Segment labels -->
+  <text x="646" y="336" font-size="10.5" font-weight="700" fill="#334155">Solid</text>
+  <text x="694" y="286" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0e5a50">Melting</text>
+  <text x="694" y="312" text-anchor="middle" font-size="9.5" fill="#475569">(S + L, temp flat)</text>
+  <text x="765" y="256" font-size="10.5" font-weight="700" fill="#334155">Liquid</text>
+  <text x="817" y="185" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0e5a50">Boiling</text>
+  <text x="817" y="212" text-anchor="middle" font-size="9.5" fill="#475569">(L + G, temp flat)</text>
+  <text x="892" y="168" font-size="10.5" font-weight="700" fill="#334155">Gas</text>
+
+  <!-- Key takeaway -->
+  <rect x="612" y="402" width="310" height="24" rx="6" fill="#ecfdf5"/>
+  <text x="767" y="418" text-anchor="middle" font-size="10.5" font-weight="600" fill="#065f46">Flat plateau = energy breaks forces, NOT raising KE</text>
+</svg>

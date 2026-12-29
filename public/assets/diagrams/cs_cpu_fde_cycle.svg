@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 440" width="860" height="440">
+  <rect width="860" height="440" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="428" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="24" y="18" width="338" height="32" rx="10" fill="#6366f1" stroke="#3730a3" stroke-width="2"/>
+  <text x="193" y="39" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">VON NEUMANN CPU &amp; F-D-E CYCLE</text>
+
+  <!-- Big cute CPU chip -->
+  <g transform="translate(36, 76)">
+    <!-- Chip pins top/bottom/sides -->
+    <g fill="#94a3b8" stroke="#1e293b" stroke-width="1.5">
+      <rect x="66" y="-12" width="12" height="14" rx="2"/><rect x="116" y="-12" width="12" height="14" rx="2"/>
+      <rect x="166" y="-12" width="12" height="14" rx="2"/><rect x="216" y="-12" width="12" height="14" rx="2"/>
+      <rect x="266" y="-12" width="12" height="14" rx="2"/><rect x="316" y="-12" width="12" height="14" rx="2"/>
+      <rect x="66" y="258" width="12" height="14" rx="2"/><rect x="116" y="258" width="12" height="14" rx="2"/>
+      <rect x="166" y="258" width="12" height="14" rx="2"/><rect x="216" y="258" width="12" height="14" rx="2"/>
+      <rect x="266" y="258" width="12" height="14" rx="2"/><rect x="316" y="258" width="12" height="14" rx="2"/>
+    </g>
+    <rect width="400" height="260" rx="20" fill="#e0e7ff" stroke="#1e293b" stroke-width="3"/>
+    <text x="200" y="28" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#312e81" text-anchor="middle">CENTRAL PROCESSING UNIT (CPU)</text>
+
+    <!-- CU -->
+    <rect x="24" y="46" width="166" height="90" rx="12" fill="#c7d2fe" stroke="#1e293b" stroke-width="2.2"/>
+    <text x="107" y="72" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#1e1b4b" text-anchor="middle">CONTROL UNIT (CU)</text>
+    <text x="107" y="92" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#312e81" text-anchor="middle">Fetches &amp; decodes</text>
+    <text x="107" y="106" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#312e81" text-anchor="middle">instructions + clock</text>
+    <rect x="66" y="114" width="82" height="15" rx="5" fill="#fde047" stroke="#ca8a04" stroke-width="1.3"/>
+    <text x="107" y="125" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#0f172a" text-anchor="middle">BOSS OF CPU</text>
+
+    <!-- ALU -->
+    <rect x="210" y="46" width="166" height="90" rx="12" fill="#fecdd3" stroke="#1e293b" stroke-width="2.2"/>
+    <text x="293" y="72" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#881337" text-anchor="middle">ALU</text>
+    <text x="293" y="92" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#9f1239" text-anchor="middle">Maths (+ − × ÷)</text>
+    <text x="293" y="106" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#9f1239" text-anchor="middle">&amp; Logic (AND OR NOT)</text>
+    <rect x="252" y="114" width="82" height="15" rx="5" fill="#fde047" stroke="#ca8a04" stroke-width="1.3"/>
+    <text x="293" y="125" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#0f172a" text-anchor="middle">CALCULATOR</text>
+
+    <!-- Registers -->
+    <rect x="24" y="154" width="352" height="86" rx="12" fill="#fef3c7" stroke="#1e293b" stroke-width="2.2"/>
+    <text x="200" y="175" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#92400e" text-anchor="middle">FAST REGISTERS (tiny super-fast storage)</text>
+    <g font-family="system-ui, sans-serif" font-size="10" font-weight="800" text-anchor="middle">
+      <rect x="38" y="186" width="60" height="40" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+      <text x="68" y="205" fill="#0f172a">PC</text><text x="68" y="218" font-size="8" font-weight="600" fill="#64748b">next addr</text>
+      <rect x="104" y="186" width="60" height="40" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+      <text x="134" y="205" fill="#0f172a">MAR</text><text x="134" y="218" font-size="8" font-weight="600" fill="#64748b">address</text>
+      <rect x="170" y="186" width="60" height="40" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+      <text x="200" y="205" fill="#0f172a">MDR</text><text x="200" y="218" font-size="8" font-weight="600" fill="#64748b">data</text>
+      <rect x="236" y="186" width="60" height="40" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+      <text x="266" y="205" fill="#0f172a">CIR</text><text x="266" y="218" font-size="8" font-weight="600" fill="#64748b">current</text>
+      <rect x="302" y="186" width="60" height="40" rx="7" fill="#ffffff" stroke="#d97706" stroke-width="1.8"/>
+      <text x="332" y="205" fill="#0f172a">ACC</text><text x="332" y="218" font-size="8" font-weight="600" fill="#64748b">results</text>
+    </g>
+  </g>
+
+  <!-- Buses to RAM -->
+  <g font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" text-anchor="middle">
+    <line x1="436" y1="142" x2="544" y2="142" stroke="#0ea5e9" stroke-width="4.5"/>
+    <polygon points="550,142 538,136 538,148" fill="#0ea5e9"/>
+    <text x="492" y="132" fill="#0369a1">ADDRESS BUS →</text>
+
+    <line x1="444" y1="202" x2="542" y2="202" stroke="#10b981" stroke-width="4.5"/>
+    <polygon points="436,202 448,196 448,208" fill="#10b981"/>
+    <polygon points="550,202 538,196 538,208" fill="#10b981"/>
+    <text x="492" y="192" fill="#047857">⟷ DATA BUS</text>
+
+    <line x1="444" y1="262" x2="542" y2="262" stroke="#f97316" stroke-width="4.5"/>
+    <polygon points="436,262 448,256 448,268" fill="#f97316"/>
+    <polygon points="550,262 538,256 538,268" fill="#f97316"/>
+    <text x="492" y="252" fill="#c2410c">CONTROL BUS</text>
+  </g>
+
+  <!-- RAM box -->
+  <g transform="translate(556, 86)">
+    <rect width="268" height="240" rx="18" fill="#d1fae5" stroke="#1e293b" stroke-width="3"/>
+    <text x="134" y="30" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#064e3b" text-anchor="middle">MAIN MEMORY (RAM)</text>
+    <text x="134" y="48" font-family="system-ui, sans-serif" font-size="10.5" font-weight="600" fill="#047857" text-anchor="middle">Stores data + instructions together</text>
+    <g font-family="monospace" font-size="12" font-weight="700" text-anchor="middle">
+      <rect x="26" y="66" width="216" height="32" rx="7" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+      <text x="134" y="87" fill="#0f172a">001 · LOAD 12</text>
+      <rect x="26" y="106" width="216" height="32" rx="7" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+      <text x="134" y="127" fill="#0f172a">010 · ADD 7</text>
+      <rect x="26" y="146" width="216" height="32" rx="7" fill="#ffffff" stroke="#059669" stroke-width="1.8"/>
+      <text x="134" y="167" fill="#0f172a">011 · STORE 15</text>
+      <rect x="26" y="186" width="216" height="32" rx="7" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+      <text x="134" y="207" fill="#92400e">Data: 01011010</text>
+    </g>
+  </g>
+
+  <!-- F-D-E bottom step bar -->
+  <g transform="translate(24, 368)">
+    <rect width="256" height="52" rx="12" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+    <rect x="12" y="14" width="24" height="24" rx="6" fill="#fde047" stroke="#ca8a04" stroke-width="1.6"/>
+    <text x="24" y="30" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">1</text>
+    <text x="46" y="25" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#1e3a8a">FETCH</text>
+    <text x="46" y="40" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#1e40af">PC → MAR → MDR → CIR (PC+1)</text>
+
+    <rect x="278" width="256" height="52" rx="12" fill="#ede9fe" stroke="#1e293b" stroke-width="2"/>
+    <rect x="290" y="14" width="24" height="24" rx="6" fill="#fde047" stroke="#ca8a04" stroke-width="1.6"/>
+    <text x="302" y="30" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">2</text>
+    <text x="324" y="25" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#5b21b6">DECODE</text>
+    <text x="324" y="40" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#6d28d9">CU reads opcode &amp; operand in CIR</text>
+
+    <rect x="556" width="256" height="52" rx="12" fill="#ffe4e6" stroke="#1e293b" stroke-width="2"/>
+    <rect x="568" y="14" width="24" height="24" rx="6" fill="#fde047" stroke="#ca8a04" stroke-width="1.6"/>
+    <text x="580" y="30" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">3</text>
+    <text x="602" y="25" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#9f1239">EXECUTE</text>
+    <text x="602" y="40" font-family="system-ui, sans-serif" font-size="10" font-weight="600" fill="#be123c">ALU calculates · result into ACC</text>
+  </g>
+</svg>

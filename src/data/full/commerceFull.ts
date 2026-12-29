@@ -26,6 +26,16 @@ export const ECONOMICS_UNITS: SyllabusUnit[] = [
           {
             heading: 'Economic Goods vs Free Goods',
             summary: 'Economic goods use scarce resources and carry an opportunity cost; free goods (e.g. sunlight, air) are abundant with zero opportunity cost.',
+            comparison: {
+              headers: ['Factor of Production', 'Meaning / Example', 'Factor Income Reward'],
+              rows: [
+                ['Land', 'All natural resources (minerals, rivers, farmland)', 'Rent'],
+                ['Labour', 'Human mental & physical effort in production', 'Wages / Salaries'],
+                ['Capital', 'Man-made aids to production (machines, factories)', 'Interest'],
+                ['Enterprise', 'Risk-taking & organising the other three factors', 'Profit'],
+              ],
+            },
+            examinerTip: 'In Economics, "capital" means physical machinery/equipment—NOT money in a bank account!',
           },
         ],
         flashcards: [
@@ -58,6 +68,18 @@ export const ECONOMICS_UNITS: SyllabusUnit[] = [
           {
             heading: 'Movement vs Shift on a PPC',
             summary: 'Reallocating existing resources moves ALONG the curve; changing total quantity or quality of resources SHIFTS the whole PPC.',
+            points: [
+              'Point ON the curve = productively efficient (all resources fully used; increasing one good incurs opportunity cost).',
+              'Point INSIDE the curve = unemployed / inefficiently used resources (e.g. recession).',
+              'Point OUTSIDE the curve = currently unattainable given existing resources & technology.',
+              'Outward shift drivers: education/training, new technology, investment in capital goods, immigration of skilled labour, discovering natural resources.',
+            ],
+            diagram: {
+              src: '/assets/diagrams/econ_ppc_curve.svg',
+              alt: 'Cartoon Production Possibility Curve showing efficient point A, inefficient point B, unattainable point C, and outward growth shift',
+              caption: 'Points on the curve show full efficiency and opportunity cost; only an outward shift means true economic growth.',
+            },
+            examinerTip: 'A bowed-out (concave) PPC shows INCREASING opportunity cost because resources are not equally adaptable between both goods.',
           },
         ],
         flashcards: [
@@ -96,8 +118,23 @@ export const ECONOMICS_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Demand vs Supply Shifters',
-            summary: 'Demand shifts: income, substitutes/complements, advertising, population. Supply shifts: input costs, indirect taxes, subsidies, technology, weather.',
+            heading: 'Demand, Supply, Equilibrium & Shifts',
+            summary: 'Price determines QUANTITY demanded/supplied (a movement along the curve). Non-price factors shift the ENTIRE curve left or right, creating a new equilibrium price and quantity.',
+            comparison: {
+              headers: ['Situation', 'What Happens', 'How Market Clears'],
+              rows: [
+                ['Price above Pₑ', 'Excess Supply (Surplus): QS > QD', 'Firms cut prices → QD rises, QS falls to E'],
+                ['Price below Pₑ', 'Excess Demand (Shortage): QD > QS', 'Buyers bid prices up → QD falls, QS rises to E'],
+                ['Demand shifts RIGHT', 'Income/tastes/substitute price rises', 'New equilibrium at higher Pₑ and higher Qₑ'],
+              ],
+            },
+            diagram: {
+              src: '/assets/diagrams/econ_supply_demand.svg',
+              alt: 'Illustrated supply and demand graph showing equilibrium E, surplus, shortage, and rightward demand shift',
+              caption: 'Supply & Demand: equilibrium E, surplus/shortage zones, and rightward demand shift D₁→D₂.',
+            },
+            examinerTip:
+              'NEVER confuse a "change in demand" (curve shift caused by income, trends, ads) with a "change in quantity demanded" (movement along the curve caused ONLY by the good’s own price!).',
           },
         ],
         flashcards: [
@@ -107,7 +144,12 @@ export const ECONOMICS_UNITS: SyllabusUnit[] = [
           {
             id: 'q_ec2_1', topicId: 'econ_2_1', unitId: 'econ_u2', difficulty: 'Extended',
             question: 'If coffee and tea are substitutes and the price of coffee rises sharply, what happens to tea?',
-            options: ['Demand for tea shifts left', 'Demand for tea shifts right, raising price and quantity', 'Supply of tea falls', 'Nothing changes'], correctIndex: 1,
+            options: [
+              'Demand for tea shifts left, lowering equilibrium price and quantity',
+              'Demand for tea shifts right, raising equilibrium price and quantity',
+              'Supply of tea shifts right, lowering price and raising quantity',
+              'There is a movement down along the existing demand curve for tea',
+            ], correctIndex: 1,
             explanation: 'Consumers switch from expensive coffee to tea, shifting tea demand right.', marks: 2,
           },
         ],
@@ -131,11 +173,20 @@ export const ECONOMICS_UNITS: SyllabusUnit[] = [
           {
             heading: 'PED & Total Revenue Rule',
             summary: 'Inelastic (|PED| < 1) → raise price to boost revenue; Elastic (|PED| > 1) → cut price to boost revenue.',
+            comparison: {
+              headers: ['Elasticity Value', 'Meaning', 'Price Change to Raise Revenue'],
+              rows: [
+                ['|PED| < 1 (Inelastic)', '%ΔQD smaller than %ΔP (necessities, addicted)', 'RAISE price (tiny drop in QD)'],
+                ['|PED| > 1 (Elastic)', '%ΔQD larger than %ΔP (luxuries, close substitutes)', 'CUT price (big surge in QD)'],
+                ['|PED| = 1 (Unitary)', '%ΔQD equals %ΔP', 'Revenue stays unchanged'],
+              ],
+            },
             formula: {
               label: 'PED Formula',
               expression: 'PED = %ΔQuantity Demanded ÷ %ΔPrice',
               example: 'If price rises 10% and QD drops 4%, PED = −0.4 (inelastic).',
             },
+            examinerTip: 'PED is almost always NEGATIVE because of the law of demand—state whether it is elastic/inelastic by comparing the size (ignoring the minus sign).',
           },
         ],
         flashcards: [
@@ -145,7 +196,12 @@ export const ECONOMICS_UNITS: SyllabusUnit[] = [
           {
             id: 'q_ec2_2', topicId: 'econ_2_2', unitId: 'econ_u2', difficulty: 'Extended',
             question: 'Why are street lights classified as a public good causing market failure?',
-            options: ['They are luxury goods', 'Non-payers cannot be excluded (free-rider problem) and one person’s use does not reduce others’', 'They generate negative externalities', 'Supply is perfectly inelastic'], correctIndex: 1,
+            options: [
+              'Their high fixed costs create a natural monopoly with rising average costs',
+              'They are non-excludable (free-rider problem) and non-rival in consumption',
+              'They produce negative externalities that are underpriced by private firms',
+              'Consumers lack perfect information about the long-term benefits of safety',
+            ], correctIndex: 1,
             explanation: 'Non-excludability creates free-riders so private firms cannot profit.', marks: 2,
           },
         ],
@@ -168,6 +224,14 @@ export const ECONOMICS_UNITS: SyllabusUnit[] = [
           {
             heading: 'Intervention Consequences',
             summary: 'Taxes internalise negative externalities; subsidies encourage merit goods (education/healthcare) and positive externalities.',
+            comparison: {
+              headers: ['Government Tool', 'Market Effect', 'Unintended Risk'],
+              rows: [
+                ['Maximum Price (Ceiling)', 'Set BELOW equilibrium to keep essentials affordable', 'Shortages (excess demand), queues & black markets'],
+                ['Minimum Price (Floor)', 'Set ABOVE equilibrium (e.g. min wage, farm prices)', 'Surpluses (excess supply) or unemployment'],
+                ['Indirect Tax / Subsidy', 'Tax shifts Supply LEFT; Subsidy shifts Supply RIGHT', 'Tax hits poor disproportionately (regressive); subsidy costs budget'],
+              ],
+            },
           },
         ],
         flashcards: [
@@ -177,7 +241,12 @@ export const ECONOMICS_UNITS: SyllabusUnit[] = [
           {
             id: 'q_ec2_3', topicId: 'econ_2_3', unitId: 'econ_u2', difficulty: 'Extended',
             question: 'What is the intended economic effect of an indirect tax on cigarettes?',
-            options: ['Shift supply right', 'Raise price to internalise negative external costs and reduce consumption', 'Create a free-rider problem', 'Lower tax revenue'], correctIndex: 1,
+            options: [
+              'Shift supply right to lower retail prices and expand cigarette output',
+              'Raise prices to internalise external costs and reduce consumption',
+              'Eliminate the free-rider problem by making cigarettes non-excludable',
+              'Encourage firms to increase advertising and maintain market demand',
+            ], correctIndex: 1,
             explanation: 'Indirect taxes shift supply left, raising price to discourage demerit goods.', marks: 2,
           },
         ],
@@ -208,6 +277,11 @@ export const ECONOMICS_UNITS: SyllabusUnit[] = [
           {
             heading: 'Income & Spending Patterns',
             summary: 'Lower-income households spend a higher proportion (APC) on necessities; higher-income households save a higher proportion.',
+            points: [
+              'Four functions of money: medium of exchange, unit of account (measure of value), store of value, standard of deferred payment.',
+              'Central bank vs Commercial banks: Central bank sets interest rates, issues currency & regulates; commercial banks take deposits & lend to public/firms.',
+              'Trade union wage claims succeed best when labour demand is inelastic, firm profits are high, and union density is strong.',
+            ],
           },
         ],
         flashcards: [
@@ -241,6 +315,19 @@ export const ECONOMICS_UNITS: SyllabusUnit[] = [
           {
             heading: 'Internal Economies vs Diseconomies of Scale',
             summary: 'Purchasing, technical, financial, managerial, and marketing economies lower AC; poor communication and coordination cause diseconomies above optimal size.',
+            comparison: {
+              headers: ['Cost / Structure', 'Key Definition', 'Example / Effect'],
+              rows: [
+                ['Fixed vs Variable Cost', 'FC stays flat with output; VC rises with output', 'Rent (FC) vs raw materials & piece-rate wages (VC)'],
+                ['Internal Economies', 'Bulk-buying, specialist machines, cheap loans', 'Average cost per unit falls as firm grows'],
+                ['Monopoly vs Competition', '1 dominant seller vs many competing sellers', 'Monopoly: higher prices, less choice, possible R&D'],
+              ],
+            },
+            formula: {
+              label: 'Average Cost & Profit',
+              expression: 'AC = Total Cost ÷ Output    ·    Profit = Total Revenue − Total Cost',
+              example: 'If FC = $1000, VC = $4/unit, Output = 500 → TC = $3000, AC = $6.00/unit.',
+            },
           },
         ],
         flashcards: [
@@ -282,6 +369,15 @@ export const ECONOMICS_UNITS: SyllabusUnit[] = [
           {
             heading: 'Expansionary vs Contractionary Demand Policy',
             summary: 'Cutting taxes or interest rates raises AD (reduces unemployment, risks demand-pull inflation); raising rates cools inflation.',
+            comparison: {
+              headers: ['Policy Type', 'Main Tools', 'Primary Strength & Lag'],
+              rows: [
+                ['Fiscal Policy', 'Government spending (G) & taxation (T)', 'Direct impact on AD & inequality; risks budget deficit'],
+                ['Monetary Policy', 'Central bank interest rates & money supply', 'Fast to change; hurts borrowers/investment if rates spike'],
+                ['Supply-Side Policy', 'Education, R&D, deregulation, privatisation', 'Boosts long-run growth without inflation; slow to take effect'],
+              ],
+            },
+            examinerTip: 'In 8-mark evaluation questions, ALWAYS identify a policy conflict (e.g. stimulating growth reduces unemployment but risks demand-pull inflation).',
           },
         ],
         flashcards: [
@@ -315,6 +411,18 @@ export const ECONOMICS_UNITS: SyllabusUnit[] = [
           {
             heading: 'Macro Indicators Summary',
             summary: 'Cyclical unemployment rises during recessions (low AD); structural unemployment persists even in booms until workers retrain.',
+            comparison: {
+              headers: ['Unemployment Type', 'Cause', 'Best Policy Fix'],
+              rows: [
+                ['Frictional', 'Time lag moving between jobs', 'Better job centres & online portals'],
+                ['Structural', 'Skills mismatch / declining industry / AI', 'Retraining subsidies & education'],
+                ['Cyclical (Demand-Deficient)', 'Recession / falling Aggregate Demand', 'Expansionary fiscal or monetary policy'],
+              ],
+            },
+            points: [
+              'Demand-pull inflation: AD grows faster than AS ("too much money chasing too few goods").',
+              'Cost-push inflation: higher wages, oil, or raw material prices force firms to raise prices.',
+            ],
           },
         ],
         flashcards: [
@@ -355,6 +463,11 @@ export const ECONOMICS_UNITS: SyllabusUnit[] = [
           {
             heading: 'Why Real GDP per Head Has Limitations',
             summary: 'Ignores income inequality, unpaid/informal output, working hours, environmental pollution, and public healthcare quality.',
+            points: [
+              'HDI integrates 3 dimensions: GNI per head (PPP), Life Expectancy at birth, and Mean/Expected Years of Schooling.',
+              'Absolute poverty = income below threshold needed for basic food, water & shelter; Relative poverty = living below average national standard.',
+              'Poverty reduction policies: free education & healthcare, progressive income tax, minimum wage laws, and attracting inward FDI.',
+            ],
           },
         ],
         flashcards: [
@@ -386,6 +499,11 @@ export const ECONOMICS_UNITS: SyllabusUnit[] = [
           {
             heading: 'Ageing Population Impacts',
             summary: 'Raises pension and healthcare spending while shrinking the tax-paying labour force unless retirement ages rise.',
+            points: [
+              'Youthful population (wide pyramid base) strains schools & childcare now, but provides a large future workforce.',
+              'Ageing population (narrow base, wide top) raises old-age dependency ratio, healthcare & pension bills.',
+              'Responses: raising retirement age, encouraging skilled immigration, boosting productivity via automation.',
+            ],
           },
         ],
         flashcards: [
@@ -395,7 +513,12 @@ export const ECONOMICS_UNITS: SyllabusUnit[] = [
           {
             id: 'q_ec5_2', topicId: 'econ_5_2', unitId: 'econ_u5', difficulty: 'Core',
             question: 'As a country develops economically, what typically happens to birth rates?',
-            options: ['They rise sharply', 'They tend to fall due to female education, careers, and lower infant mortality', 'They stay at 100%', 'Death rates exceed 50%'], correctIndex: 1,
+            options: [
+              'They rise steadily as higher household incomes lower the cost of childcare',
+              'They fall with wider female education, careers, and lower infant mortality',
+              'They remain unchanged because cultural birth norms never respond to income',
+              'They drop below zero as death rates overtake births in early development',
+            ], correctIndex: 1,
             explanation: 'Higher living standards and education typically lower birth rates.', marks: 1,
           },
         ],
@@ -426,6 +549,14 @@ export const ECONOMICS_UNITS: SyllabusUnit[] = [
           {
             heading: 'Arguments For & Against Protectionism',
             summary: 'Protects infant industries and domestic jobs short-term, but raises consumer prices, lowers choice, and risks retaliatory tariffs.',
+            comparison: {
+              headers: ['Trade Barrier', 'How It Works', 'Key Side Effect'],
+              rows: [
+                ['Tariff', 'Import tax per unit / % of value', 'Raises revenue, but raises consumer prices'],
+                ['Quota', 'Physical limit on import quantity', 'No tax revenue for govt; pushes prices up'],
+                ['Subsidy / Embargo', 'Export grant / total import ban', 'Subsidies burden taxpayers; embargoes cut choice'],
+              ],
+            },
           },
         ],
         flashcards: [
@@ -458,6 +589,11 @@ export const ECONOMICS_UNITS: SyllabusUnit[] = [
           {
             heading: 'SPICED Mnemonic',
             summary: 'Strong Pound = Imports Cheaper, Exports Dearer (worsens trade deficit if demand is price elastic).',
+            points: [
+              'Appreciation lowers cost-push inflation (cheaper imported raw materials) but hurts domestic exporters & tourism.',
+              'Depreciation boosts export competitiveness and jobs, but risks imported inflation.',
+              'Current Account = Trade in Goods + Trade in Services + Primary Income (wages/profits/interest) + Secondary Income (remittances/foreign aid).',
+            ],
           },
         ],
         flashcards: [
@@ -467,7 +603,12 @@ export const ECONOMICS_UNITS: SyllabusUnit[] = [
           {
             id: 'q_ec6_2', topicId: 'econ_6_2', unitId: 'econ_u6', difficulty: 'Extended',
             question: 'Which item belongs in the Secondary Income section of the Current Account?',
-            options: ['Tourists visiting hotels', 'Foreign direct investment factory', 'Workers’ remittances and international aid transfers', 'Exported cars'], correctIndex: 2,
+            options: [
+              'Foreign tourists spending money at domestic coastal hotels',
+              'Multinational firms building a new manufacturing factory abroad',
+              'Workers’ remittances and international government aid transfers',
+              'Interest and dividends paid on overseas share investments',
+            ], correctIndex: 2,
             explanation: 'Unilateral transfers such as remittances and foreign aid are Secondary Income.', marks: 2,
           },
         ],
@@ -499,8 +640,26 @@ export const ACCOUNTING_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Cash Discount vs Trade Discount',
-            summary: 'Trade discounts are deducted before invoicing and NEVER appear in ledger books; cash discounts (allowed/received) DO appear in the 3-column cash book.',
+            heading: 'The Accounting Equation, DEAD CLIC & Discounts',
+            summary: 'Every single transaction affects TWO accounts equally so the accounting equation Assets = Capital + Liabilities ALWAYS stays balanced.',
+            points: [
+              'DEAD (Debit increases): Drawings, Expenses, Assets. (Decrease = Credit!)',
+              'CLIC (Credit increases): Capital, Liabilities, Income/Sales. (Decrease = Debit!)',
+              'Trade discount: deducted on the invoice BEFORE recording—NEVER entered in the ledger books.',
+              'Cash discount (allowed / received): rewards prompt payment and IS recorded in the 3-column cash book.',
+            ],
+            diagram: {
+              src: '/assets/diagrams/acc_double_entry_scales.svg',
+              alt: 'Illustrated balanced scale showing Assets equals Capital plus Liabilities alongside DEAD CLIC debit/credit rules',
+              caption: 'Balance scale equation + DEAD CLIC cheat card for every double-entry transaction.',
+            },
+            formula: {
+              label: 'Worked Double-Entry Example',
+              expression: 'Buy goods $900 on credit from K. Patel → Dr Purchases $900 | Cr K. Patel $900',
+              example: 'Purchases is an Expense (increases → Debit). K. Patel is a Liability / Trade Payable (increases → Credit).',
+            },
+            examinerTip:
+              'When balancing a T-account at month-end, write "balance c/d" on the shorter side and bring it down as "balance b/d" on the OPPOSITE side for the start of next month.',
           },
         ],
         flashcards: [
@@ -534,6 +693,18 @@ export const ACCOUNTING_UNITS: SyllabusUnit[] = [
           {
             heading: 'Source Document Matching',
             summary: 'Credit Purchases → Purchases Journal (Invoice); Sales Returns → Sales Returns Journal (Credit Note issued).',
+            comparison: {
+              headers: ['Source Document', 'Book of Prime Entry', 'Transaction Type'],
+              rows: [
+                ['Sales Invoice (issued)', 'Sales Journal', 'Goods sold on credit'],
+                ['Purchase Invoice (received)', 'Purchases Journal', 'Goods bought on credit'],
+                ['Credit Note (issued / received)', 'Sales / Purchases Returns Journal', 'Goods returned by/to credit party'],
+              ],
+            },
+            points: [
+              'Petty Cash Imprest System: restore the cash float by reimbursing the exact amount spent on vouchers during the period.',
+              'Three-column Cash Book tracks Cash, Bank, and memo Discount Allowed (Dr) / Discount Received (Cr) columns.',
+            ],
           },
         ],
         flashcards: [
@@ -574,6 +745,12 @@ export const ACCOUNTING_UNITS: SyllabusUnit[] = [
           {
             heading: 'Correcting Errors Step-by-Step',
             summary: 'Ask: 1) What WAS entered? 2) What SHOULD have been entered? 3) What journal bridges from (1) to (2)?',
+            points: [
+              '6 errors NOT affecting the trial balance (O-P-C-O-R-C): Omission, Principle (wrong class), Commission (wrong person, same class), Original Entry (wrong amount both sides), Reversal, Compensating.',
+              'Only one-sided errors (casting error, single posting, wrong side twice) create a Suspense Account difference.',
+              'Always write a clear narrative line underneath every General Journal entry for full presentation marks.',
+            ],
+            examinerTip: 'After correcting profit, remember: omitting an expense OVERSTATES profit, while omitting income UNDERSTATES profit.',
           },
         ],
         flashcards: [
@@ -606,6 +783,11 @@ export const ACCOUNTING_UNITS: SyllabusUnit[] = [
           {
             heading: 'Two-Step Bank Reconciliation',
             summary: 'Step 1: Put bank-only items (charges, standing orders, credit transfers) into the Updated Cash Book. Step 2: Reconcile timing differences (unpresented cheques, uncredited lodgements).',
+            points: [
+              'If starting from Balance per Updated Cash Book: ADD unpresented cheques, LESS uncredited deposits/lodgements = Bank Statement balance.',
+              'SLCA (Sales Ledger Control Account) tracks total Trade Receivables (Dr: credit sales, dishonoured cheques, interest charged; Cr: receipts, sales returns, discounts allowed, bad debts, contra).',
+              'PLCA (Purchases Ledger Control Account) mirrors Trade Payables (Cr: credit purchases; Dr: payments, returns, discounts received, contra).',
+            ],
           },
         ],
         flashcards: [
@@ -615,7 +797,12 @@ export const ACCOUNTING_UNITS: SyllabusUnit[] = [
           {
             id: 'q_ac2_2', topicId: 'acc_2_2', unitId: 'acc_u2', difficulty: 'Extended',
             question: 'In a Sales Ledger Control Account, which side records a customer’s dishonoured cheque?',
-            options: ['Credit side', 'Debit side (restores the customer’s debt)', 'Not recorded', 'Purchases Ledger only'], correctIndex: 1,
+            options: [
+              'Credit side (reduces the customer’s outstanding balance)',
+              'Debit side (restores the customer’s outstanding balance)',
+              'Omitted from the control account until payment is received',
+              'Entered only inside the Purchases Ledger Control Account',
+            ], correctIndex: 1,
             explanation: 'A bounced cheque cancels the earlier credit payment, restoring the receivable balance on the debit side.', marks: 2,
           },
         ],
@@ -646,6 +833,17 @@ export const ACCOUNTING_UNITS: SyllabusUnit[] = [
           {
             heading: 'Provision Movement Rule',
             summary: 'Only the CHANGE (increase = expense, decrease = other income) enters the Income Statement; the full closing provision is deducted from Trade Receivables in the SOFP.',
+            comparison: {
+              headers: ['Year-End Item', 'Income Statement Adjustment', 'SOFP Classification'],
+              rows: [
+                ['Expense Accrued (owing)', 'ADD to expense paid', 'Current Liability'],
+                ['Expense Prepaid (in advance)', 'SUBTRACT from expense paid', 'Current Asset'],
+                ['Income Accrued / Prepaid', 'ADD accrued · SUBTRACT prepaid', 'Current Asset / Current Liability'],
+              ],
+            },
+            points: [
+              'Bad (irrecoverable) debt written off: Dr Irrecoverable Debts, Cr Customer account (reduces Trade Receivables BEFORE calculating % provision!).',
+            ],
           },
         ],
         flashcards: [
@@ -655,7 +853,12 @@ export const ACCOUNTING_UNITS: SyllabusUnit[] = [
           {
             id: 'q_ac3_1a', topicId: 'acc_3_1_adj', unitId: 'acc_u3', difficulty: 'Extended',
             question: 'Provision for doubtful debts was $800 last year and should be $650 this year. Income Statement effect?',
-            options: ['$650 expense', '$150 expense', '$150 other income (added to gross profit)', '$800 income'], correctIndex: 2,
+            options: [
+              '$650 recorded as an administrative expense in the Income Statement',
+              '$150 recorded as an expense reducing profit for the year',
+              '$150 recorded as other income added to gross profit',
+              '$800 recorded as other income added to gross profit',
+            ], correctIndex: 2,
             explanation: 'A $150 decrease in provision reduces expected losses and is credited as other income.', marks: 2,
           },
         ],
@@ -678,6 +881,14 @@ export const ACCOUNTING_UNITS: SyllabusUnit[] = [
           {
             heading: 'Disposal Account Check',
             summary: 'Transfer original Cost to Dr Disposal, Provision for Depreciation to Cr Disposal, Sale Proceeds to Cr Disposal; balance gives Profit or Loss on Disposal.',
+            formula: {
+              label: 'Straight-Line vs Reducing Balance',
+              expression: 'Straight-Line = (Cost − Residual) ÷ Useful Life    ·    Reducing Balance = % × Net Book Value',
+              example: 'Cost $10,000, 20% reducing balance: Yr 1 = $2,000 (NBV $8,000); Yr 2 = 20% × $8,000 = $1,600.',
+            },
+            points: [
+              'Inventory rule (IAS 2 / Prudence): ALWAYS value closing inventory at the LOWER of Cost and Net Realisable Value (Selling Price − Repair/Selling Costs).',
+            ],
           },
         ],
         flashcards: [
@@ -718,6 +929,11 @@ export const ACCOUNTING_UNITS: SyllabusUnit[] = [
           {
             heading: 'Appropriation Sign Rule',
             summary: 'Add Interest on Drawings to Profit for the Year before deducting Partner Salaries and Interest on Capital to find Residual Profit.',
+            points: [
+              'Sole Trader Income Statement: Revenue − Sales Returns − Cost of Sales (Opening Inv + Purchases + Carriage In − Returns Out − Closing Inv) = Gross Profit.',
+              'Partnership Current Account: Cr side = salary, interest on capital, profit share; Dr side = drawings, interest on drawings, loss share.',
+              'Fixed Capital Accounts keep partner investment untouched; Current Accounts show annual fluctuating drawings & profits.',
+            ],
           },
         ],
         flashcards: [
@@ -751,6 +967,10 @@ export const ACCOUNTING_UNITS: SyllabusUnit[] = [
           {
             heading: 'Dividends & Debentures',
             summary: 'Debenture interest is an expense in the Income Statement; Ordinary Dividends paid are shown in the Statement of Changes in Equity (proposed dividends go in notes only).',
+            points: [
+              'Manufacturing Account: Direct Materials Consumed + Direct Labour + Direct Expenses = PRIME COST. Add Factory Overheads + Opening WIP − Closing WIP = Cost of Production.',
+              'Clubs & Societies: Subscriptions go to Income & Expenditure Account (accruals basis); Receipts & Payments Account is just a cash book summary.',
+            ],
           },
         ],
         flashcards: [
@@ -792,6 +1012,14 @@ export const ACCOUNTING_UNITS: SyllabusUnit[] = [
           {
             heading: 'Key Ratio Formulas',
             summary: 'Always state ratios to 2 decimal places with proper units (%, :1, days, or times).',
+            comparison: {
+              headers: ['Ratio Category', 'Formula', 'Target / Meaning'],
+              rows: [
+                ['Gross / Profit Margin', 'GP ÷ Rev × 100  ·  PFY ÷ Rev × 100', 'Higher = better pricing / cost control'],
+                ['Current / Acid Test', 'CA ÷ CL  ·  (CA − Inv) ÷ CL', 'Ideal: 1.5–2:1 Current · ~1:1 Liquid'],
+                ['Trade Rec / Pay Days', 'TR ÷ Credit Sales × 365', 'Collect TR fast; pay TP without losing discounts'],
+              ],
+            },
             formula: {
               label: 'Turnover & ROCE',
               expression: 'ROCE = Profit before interest ÷ Capital Employed × 100  |  Rate of Inventory Turnover = Cost of Sales ÷ Avg Inventory',
@@ -830,6 +1058,14 @@ export const ACCOUNTING_UNITS: SyllabusUnit[] = [
           {
             heading: 'Matching Principles in Exams',
             summary: 'Small stationery written off as an immediate expense rather than depreciated over 5 years illustrates Materiality.',
+            comparison: {
+              headers: ['Principle', 'Core Rule', 'Classic Exam Example'],
+              rows: [
+                ['Business Entity', 'Separate owner from business', 'Owner takes stock = Drawings'],
+                ['Prudence / Accruals', 'Never overstate profit; match period', 'Doubtful debt provision / prepaid rent'],
+                ['Historic Cost / Going Concern', 'Record at original cost; assume trading continues', 'Inflation ignored; NCAs depreciated'],
+              ],
+            },
           },
         ],
         flashcards: [

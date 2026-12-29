@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470">
+  <rect width="860" height="470" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="458" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header ribbon -->
+  <rect x="24" y="18" width="330" height="32" rx="10" fill="#ec4899" stroke="#9d174d" stroke-width="2"/>
+  <text x="189" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.4">THE pH SCALE &amp; UNIVERSAL INDICATOR</text>
+  <text x="832" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">IGCSE CHEMISTRY</text>
+
+  <!-- Strength zone banners above scale -->
+  <g font-family="system-ui, sans-serif" font-size="11" font-weight="800" text-anchor="middle">
+    <rect x="44" y="72" width="204" height="30" rx="8" fill="#fee2e2" stroke="#ef4444" stroke-width="1.8"/>
+    <text x="146" y="91" fill="#991b1b">STRONG ACID (more H&#8314;)</text>
+
+    <rect x="254" y="72" width="144" height="30" rx="8" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.8"/>
+    <text x="326" y="91" fill="#92400e">WEAK ACID</text>
+
+    <rect x="404" y="72" width="52" height="30" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="430" y="91" font-size="9.5" fill="#14532d">NEUT.</text>
+
+    <rect x="462" y="72" width="144" height="30" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="534" y="91" fill="#075985">WEAK ALKALI</text>
+
+    <rect x="612" y="72" width="204" height="30" rx="8" fill="#f3e8ff" stroke="#7c3aed" stroke-width="1.8"/>
+    <text x="714" y="91" fill="#5b21b6">STRONG ALKALI (more OH&#8315;)</text>
+  </g>
+
+  <!-- 15 Rainbow pH blocks (0 to 14) -->
+  <g transform="translate(44, 122)" font-family="system-ui, sans-serif" font-size="14" font-weight="800" text-anchor="middle">
+    <rect x="0" y="0" width="49" height="62" rx="7" fill="#dc2626" stroke="#1e293b" stroke-width="2"/><text x="24.5" y="37" fill="#ffffff">0</text>
+    <rect x="51.5" y="0" width="49" height="62" rx="7" fill="#ef4444" stroke="#1e293b" stroke-width="2"/><text x="76" y="37" fill="#ffffff">1</text>
+    <rect x="103" y="0" width="49" height="62" rx="7" fill="#f97316" stroke="#1e293b" stroke-width="2"/><text x="127.5" y="37" fill="#ffffff">2</text>
+    <rect x="154.5" y="0" width="49" height="62" rx="7" fill="#fb923c" stroke="#1e293b" stroke-width="2"/><text x="179" y="37" fill="#ffffff">3</text>
+    <rect x="206" y="0" width="49" height="62" rx="7" fill="#f59e0b" stroke="#1e293b" stroke-width="2"/><text x="230.5" y="37" fill="#ffffff">4</text>
+    <rect x="257.5" y="0" width="49" height="62" rx="7" fill="#fbbf24" stroke="#1e293b" stroke-width="2"/><text x="282" y="37" fill="#451a03">5</text>
+    <rect x="309" y="0" width="49" height="62" rx="7" fill="#a3e635" stroke="#1e293b" stroke-width="2"/><text x="333.5" y="37" fill="#1a2e05">6</text>
+    <rect x="360.5" y="0" width="51" height="70" rx="8" fill="#22c55e" stroke="#1e293b" stroke-width="3" transform="translate(0,-4)"/><text x="386" y="37" fill="#ffffff" font-size="16">7</text>
+    <rect x="414" y="0" width="49" height="62" rx="7" fill="#2dd4bf" stroke="#1e293b" stroke-width="2"/><text x="438.5" y="37" fill="#042f2e">8</text>
+    <rect x="465.5" y="0" width="49" height="62" rx="7" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/><text x="490" y="37" fill="#082f49">9</text>
+    <rect x="517" y="0" width="49" height="62" rx="7" fill="#0284c7" stroke="#1e293b" stroke-width="2"/><text x="541.5" y="37" fill="#ffffff">10</text>
+    <rect x="568.5" y="0" width="49" height="62" rx="7" fill="#2563eb" stroke="#1e293b" stroke-width="2"/><text x="593" y="37" fill="#ffffff">11</text>
+    <rect x="620" y="0" width="49" height="62" rx="7" fill="#4f46e5" stroke="#1e293b" stroke-width="2"/><text x="644.5" y="37" fill="#ffffff">12</text>
+    <rect x="671.5" y="0" width="49" height="62" rx="7" fill="#7c3aed" stroke="#1e293b" stroke-width="2"/><text x="696" y="37" fill="#ffffff">13</text>
+    <rect x="723" y="0" width="49" height="62" rx="7" fill="#581c87" stroke="#1e293b" stroke-width="2"/><text x="747.5" y="37" fill="#ffffff">14</text>
+  </g>
+
+  <!-- Everyday cartoon examples below scale -->
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <!-- Stomach acid pH 1 -->
+    <line x1="120" y1="186" x2="120" y2="216" stroke="#dc2626" stroke-width="2"/>
+    <rect x="52" y="216" width="136" height="72" rx="12" fill="#fff1f2" stroke="#f87171" stroke-width="2"/>
+    <rect x="108" y="226" width="24" height="24" rx="5" fill="#ef4444" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="120" y="242" font-size="9" font-weight="800" fill="#fff">HCl</text>
+    <text x="120" y="264" font-size="10" font-weight="800" fill="#991b1b">Stomach / HCl</text>
+    <text x="120" y="278" font-size="9" font-weight="600" fill="#b91c1c">pH 0–1 (Red)</text>
+
+    <!-- Lemon juice pH 2-3 -->
+    <line x1="224" y1="186" x2="224" y2="216" stroke="#f97316" stroke-width="2"/>
+    <rect x="198" y="216" width="128" height="72" rx="12" fill="#fff7ed" stroke="#fb923c" stroke-width="2"/>
+    <ellipse cx="262" cy="239" rx="15" ry="11" fill="#fde047" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="262" y="264" font-size="10" font-weight="800" fill="#9a3412">Lemon / Vinegar</text>
+    <text x="262" y="278" font-size="9" font-weight="600" fill="#c2410c">pH 2–4 (Orange)</text>
+
+    <!-- Pure water pH 7 -->
+    <line x1="430" y1="190" x2="430" y2="216" stroke="#16a34a" stroke-width="2.5"/>
+    <rect x="342" y="216" width="176" height="72" rx="12" fill="#f0fdf4" stroke="#22c55e" stroke-width="2.2"/>
+    <path d="M430,225 C430,225 418,240 418,246 A12,12 0 0,0 442,246 C442,240 430,225 430,225 Z" fill="#38bdf8" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="430" y="270" font-size="10.5" font-weight="800" fill="#14532d">Pure Water (Neutral)</text>
+    <text x="430" y="282" font-size="9" font-weight="600" fill="#166534">pH 7 (Green)</text>
+
+    <!-- Toothpaste / Soap pH 9-10 -->
+    <line x1="585" y1="186" x2="585" y2="216" stroke="#0284c7" stroke-width="2"/>
+    <rect x="534" y="216" width="128" height="72" rx="12" fill="#eff6ff" stroke="#38bdf8" stroke-width="2"/>
+    <rect x="580" y="229" width="36" height="19" rx="6" fill="#7dd3fc" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="598" y="264" font-size="10" font-weight="800" fill="#075985">Soap / Baking</text>
+    <text x="598" y="278" font-size="9" font-weight="600" fill="#0369a1">pH 8–10 (Blue)</text>
+
+    <!-- Bleach / NaOH pH 13-14 -->
+    <line x1="742" y1="186" x2="742" y2="216" stroke="#7c3aed" stroke-width="2"/>
+    <rect x="672" y="216" width="136" height="72" rx="12" fill="#faf5ff" stroke="#a78bfa" stroke-width="2"/>
+    <rect x="726" y="226" width="28" height="24" rx="5" fill="#7c3aed" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="740" y="242" font-size="7.5" font-weight="800" fill="#fff">NaOH</text>
+    <text x="740" y="264" font-size="10" font-weight="800" fill="#5b21b6">Bleach / NaOH</text>
+    <text x="740" y="278" font-size="9" font-weight="600" fill="#6b21a8">pH 13–14 (Purple)</text>
+  </g>
+
+  <!-- Neutralisation equation card -->
+  <g transform="translate(44, 306)">
+    <rect x="0" y="0" width="772" height="96" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="24" y="28" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#0f172a">NEUTRALISATION &amp; OTHER INDICATORS</text>
+
+    <!-- Equation pill -->
+    <rect x="24" y="42" width="320" height="38" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="184" y="66" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#14532d" text-anchor="middle">H&#8314;(aq) + OH&#8315;(aq)  &#8594;  H₂O(l)</text>
+
+    <!-- Quick indicator table -->
+    <g transform="translate(366, 36)" font-family="system-ui, sans-serif" font-size="9.5">
+      <rect x="0" y="0" width="122" height="46" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="61" y="18" font-weight="800" fill="#0f172a" text-anchor="middle">Litmus</text>
+      <text x="61" y="34" font-weight="700" fill="#475569" text-anchor="middle"><tspan fill="#dc2626">Acid: Red</tspan> · <tspan fill="#2563eb">Alk: Blue</tspan></text>
+
+      <rect x="132" y="0" width="128" height="46" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="196" y="18" font-weight="800" fill="#0f172a" text-anchor="middle">Methyl Orange</text>
+      <text x="196" y="34" font-weight="700" fill="#475569" text-anchor="middle"><tspan fill="#dc2626">Red</tspan> · <tspan fill="#ca8a04">Yellow</tspan></text>
+
+      <rect x="270" y="0" width="116" height="46" rx="8" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+      <text x="328" y="18" font-weight="800" fill="#0f172a" text-anchor="middle">Thymolphthalein</text>
+      <text x="328" y="34" font-weight="700" fill="#475569" text-anchor="middle">Clear · <tspan fill="#2563eb">Blue</tspan></text>
+    </g>
+  </g>
+
+  <!-- Bottom tip strip -->
+  <rect x="24" y="418" width="812" height="34" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="34" y="424" width="66" height="22" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <text x="67" y="439" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">KEY TIP</text>
+  <text x="112" y="439" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Every drop of 1 pH unit means 10&#215; more H&#8314; ions! Acids donate H&#8314; (proton donors); bases accept H&#8314;.</text>
+</svg>

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { ArrowRight, CalendarCheck, CheckCircle2, Flame, RotateCcw, XCircle } from 'lucide-react';
 import {
   getQuestionsForSubject,
@@ -10,6 +10,7 @@ import { getSubjectMeta, SUBJECTS_CATALOG } from '../data/subjectsCatalog';
 import { useStudy } from '../context/StudyContext';
 import { markQuestionsSeen, pickUnseenFirst } from '../utils/questionRotation';
 import type { QuizQuestion, SubjectKey } from '../types/study';
+import { MathText } from './MathText';
 
 export function DailyPracticeView() {
   const { profile, activeSubject, enrolledSubjects, recordQuizResult } = useStudy();
@@ -19,23 +20,30 @@ export function DailyPracticeView() {
   const today = getTodayDateString();
   const activeMeta = getSubjectMeta(activeSubject);
 
+  // Use a stable string key so array reference changes never cause question reshuffling
+  const enrolledKey = useMemo(() => enrolledSubjects.slice().sort().join(','), [enrolledSubjects]);
+
   const pool = useMemo(() => {
     const allowedKeys =
-      enrolledSubjects.length > 0
-        ? enrolledSubjects
+      enrolledKey.length > 0
+        ? (enrolledKey.split(',') as SubjectKey[])
         : (SUBJECTS_CATALOG.map((s) => s.key) as SubjectKey[]);
     return focusMode === 'all'
       ? allowedKeys.flatMap((sk) => getQuestionsForSubject(sk))
       : getQuestionsForSubject(activeSubject);
-  }, [focusMode, activeSubject, enrolledSubjects]);
+  }, [focusMode, activeSubject, enrolledKey]);
 
   const dailyScopeKey = focusMode === 'all' ? 'daily_all' : `daily_${activeSubject}`;
+  const pickSignature = `${dailyScopeKey}|${enrolledKey}|${userId}|${roundNonce}`;
 
   const [dailyQuestions, setDailyQuestions] = useState<QuizQuestion[]>([]);
+  const lastPickedSignatureRef = useRef<string>('');
   useEffect(() => {
+    if (lastPickedSignatureRef.current === pickSignature) return;
+    lastPickedSignatureRef.current = pickSignature;
     const { picked } = pickUnseenFirst(pool, 5, dailyScopeKey, userId);
     setDailyQuestions(picked);
-  }, [pool, dailyScopeKey, userId, roundNonce]);
+  }, [pool, dailyScopeKey, userId, pickSignature]);
 
   const alreadyCompletedToday = profile.lastPracticeDate === today;
 
@@ -212,17 +220,19 @@ export function DailyPracticeView() {
                     <div>
                       <p className="text-[11px] font-medium text-ink-muted">{meta.name}</p>
                       <p className="text-sm font-medium text-ink">
-                        {i + 1}. {item.question.question}
+                        {i + 1}. <MathText text={item.question.question} />
                       </p>
                     </div>
                   </div>
                   <p className="text-xs text-ink-2 pl-6">
                     Answer:{' '}
                     <span className="font-semibold text-ink">
-                      {item.question.options[item.question.correctIndex]}
+                      <MathText text={item.question.options[item.question.correctIndex]} />
                     </span>
                   </p>
-                  <p className="text-xs text-ink-muted pl-6">{item.question.explanation}</p>
+                  <p className="text-xs text-ink-muted pl-6">
+                    <MathText text={item.question.explanation} />
+                  </p>
                 </div>
               );
             })}
@@ -265,7 +275,9 @@ export function DailyPracticeView() {
             </div>
           )}
 
-          <h2 className="text-lg font-bold text-ink leading-snug">{q.question}</h2>
+          <h2 className="text-lg font-bold text-ink leading-snug">
+            <MathText text={q.question} />
+          </h2>
 
           <div className="space-y-2.5">
             {q.options.map((opt, optIdx) => {
@@ -293,7 +305,7 @@ export function DailyPracticeView() {
                     <span className="font-mono text-xs text-ink-muted">
                       {String.fromCharCode(65 + optIdx)}.
                     </span>
-                    <span>{opt}</span>
+                    <span><MathText text={opt} /></span>
                   </span>
                 </button>
               );
@@ -303,7 +315,7 @@ export function DailyPracticeView() {
           {submitted && (
             <div className="bg-subtle border border-hairline rounded-xl p-4 text-xs text-ink-2 leading-relaxed">
               <span className="font-bold text-ink">Explanation: </span>
-              {q.explanation}
+              <MathText text={q.explanation} />
             </div>
           )}
 

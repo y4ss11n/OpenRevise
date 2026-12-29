@@ -1,5 +1,12 @@
 import { useEffect, useState } from 'react';
-import { Bell, Pause, Play, RotateCcw, Timer } from 'lucide-react';
+import { Bell, BellOff, Pause, Play, RotateCcw, Timer } from 'lucide-react';
+import {
+  isTimerAlarmPlaying,
+  playTimerAlarm,
+  primeTimerAlarm,
+  stopTimerAlarm,
+  subscribeAlarmState,
+} from '../utils/alarmSound';
 
 interface SimpleExamTimerProps {
   compact?: boolean;
@@ -28,28 +35,7 @@ export function formatExamDuration(totalSeconds: number): string {
 }
 
 export function playTimerChime() {
-  try {
-    const AudioCtx =
-      window.AudioContext ||
-      (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!AudioCtx) return;
-    const ctx = new AudioCtx();
-    const now = ctx.currentTime;
-    [523.25, 659.25, 783.99].forEach((freq, i) => {
-      const osc = ctx.createOscillator();
-      const gain = ctx.createGain();
-      osc.type = 'sine';
-      osc.frequency.setValueAtTime(freq, now + i * 0.14);
-      gain.gain.setValueAtTime(0.08, now + i * 0.14);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + i * 0.14 + 0.35);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now + i * 0.14);
-      osc.stop(now + i * 0.14 + 0.38);
-    });
-  } catch {
-    // ignore audio errors if blocked by browser autoplay policy
-  }
+  playTimerAlarm();
 }
 
 export function SimpleExamTimer({
@@ -60,6 +46,11 @@ export function SimpleExamTimer({
   const [seconds, setSeconds] = useState<number>(defaultMinutes * 60);
   const [running, setRunning] = useState<boolean>(false);
   const [timeUp, setTimeUp] = useState<boolean>(false);
+  const [alarmPlaying, setAlarmPlaying] = useState<boolean>(() => isTimerAlarmPlaying());
+
+  useEffect(() => {
+    return subscribeAlarmState(setAlarmPlaying);
+  }, []);
 
   useEffect(() => {
     if (!running) return;
@@ -79,6 +70,7 @@ export function SimpleExamTimer({
   }, [running, presetMinutes]);
 
   const selectPreset = (mins: number) => {
+    stopTimerAlarm();
     setRunning(false);
     setTimeUp(false);
     setPresetMinutes(mins);
@@ -86,6 +78,7 @@ export function SimpleExamTimer({
   };
 
   const handleReset = () => {
+    stopTimerAlarm();
     setRunning(false);
     setTimeUp(false);
     setSeconds(presetMinutes * 60);
@@ -93,10 +86,15 @@ export function SimpleExamTimer({
 
   const handleToggle = () => {
     if (timeUp && presetMinutes > 0) {
+      stopTimerAlarm();
+      primeTimerAlarm();
       setSeconds(presetMinutes * 60);
       setTimeUp(false);
       setRunning(true);
       return;
+    }
+    if (!running) {
+      primeTimerAlarm();
     }
     setRunning((r) => !r);
   };
@@ -146,8 +144,8 @@ export function SimpleExamTimer({
 
   return (
     <section
-      className={`rounded-xl border p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 ${
-        timeUp ? 'status-danger' : 'bg-surface border-hairline'
+      className={`rounded-2xl border p-4 sm:p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 ${
+        timeUp ? 'status-danger' : 'or-glass or-glass-sheen border-hairline'
       }`}
     >
       <div className="flex items-center gap-4">
@@ -189,6 +187,17 @@ export function SimpleExamTimer({
             </button>
           ))}
         </div>
+
+        {timeUp && alarmPlaying && (
+          <button
+            type="button"
+            onClick={() => stopTimerAlarm()}
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg status-danger border text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer"
+          >
+            <BellOff className="w-3.5 h-3.5" />
+            Stop Alarm
+          </button>
+        )}
 
         <button
           type="button"

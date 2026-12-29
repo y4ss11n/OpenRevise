@@ -27,6 +27,11 @@ export const GEOGRAPHY_UNITS: SyllabusUnit[] = [
           {
             heading: 'Reading Population Pyramids Accurately',
             summary: 'Check the base width (birth rate), slope gradient (mortality/life expectancy), and top height (aged dependents).',
+            diagram: {
+              src: '/assets/diagrams/geo_population_pyramids.svg',
+              alt: 'Cartoon comparison of expanding LEDC, stationary stable, and contracting MEDC population pyramids',
+              caption: 'Read every population pyramid from bottom to top: base (birth rate), slope (death rate), and apex (life expectancy).',
+            },
             examinerTip: 'For 7-mark Geography case studies, always name a real place/country and include specific statistics or named government policies.',
           },
         ],
@@ -38,14 +43,24 @@ export const GEOGRAPHY_UNITS: SyllabusUnit[] = [
           {
             id: 'q_geo1_1', topicId: 'geo_1_1', unitId: 'geo_u1', difficulty: 'Core',
             question: 'Which change marks the transition from Stage 1 to Stage 2 of the Demographic Transition Model?',
-            options: ['Birth rate collapses immediately', 'Death rate falls rapidly due to sanitation and medicine while birth rate stays high', 'Net emigration doubles', 'Zero natural increase'],
+            options: [
+              'Birth rate collapses abruptly while death rate remains unchanged',
+              'Death rate falls rapidly with sanitation while birth rate stays high',
+              'Both birth rate and death rate rise sharply due to urbanisation',
+              'Birth rate falls below death rate causing steep natural decrease',
+            ],
             correctIndex: 1,
             explanation: 'Stage 2 features plummeting mortality and high birth rates, creating steep natural increase.', marks: 2,
           },
           {
             id: 'q_geo1_1b', topicId: 'geo_1_1', unitId: 'geo_u1', difficulty: 'Extended',
             question: 'What does a bulge in the 20–34 male age bracket of a city’s population pyramid usually indicate?',
-            options: ['High infant mortality', 'Selective in-migration of working-age males for construction or industry', 'Extreme ageing population', 'Pro-natalist baby boom'],
+            options: [
+              'High infant mortality rates and rapid rural out-migration of young adults',
+              'Selective in-migration of working-age males for construction or industry',
+              'An ageing population caused by falling birth rates and longer life expectancy',
+              'A temporary post-war baby boom sharply widening the youngest age cohorts',
+            ],
             correctIndex: 1,
             explanation: 'Economic migration disproportionately attracts young working-age adults.', marks: 2,
           },
@@ -70,6 +85,14 @@ export const GEOGRAPHY_UNITS: SyllabusUnit[] = [
           {
             heading: 'Origin vs Destination Trade-offs',
             summary: 'Migrants fill labour shortages and widen tax bases in host nations, while origin nations gain remittances but risk losing skilled youth.',
+            comparison: {
+              headers: ['Impact Type', 'Origin Country', 'Host / Destination'],
+              rows: [
+                ['Economic (+)', 'Remittances boost local GDP', 'Fills labour shortages & widens tax base'],
+                ['Social / Labour (−)', 'Brain drain of doctors & engineers', 'Pressure on housing, schools & healthcare'],
+                ['Demographic', 'Fewer young dependents left behind', 'Slower ageing; cultural diversity grows'],
+              ],
+            },
           },
         ],
         flashcards: [
@@ -79,7 +102,12 @@ export const GEOGRAPHY_UNITS: SyllabusUnit[] = [
           {
             id: 'q_geo1_2', topicId: 'geo_1_2', unitId: 'geo_u1', difficulty: 'Core',
             question: 'Which is a PULL factor encouraging rural-urban migration?',
-            options: ['Crop failure due to drought', 'Better-paid factory/service jobs and secondary schools in cities', 'Soil erosion', 'Lack of clean village water'],
+            options: [
+              'Repeated crop failure caused by prolonged regional drought',
+              'Better-paid service jobs and wider access to city schools',
+              'Declining farm yields caused by severe topsoil erosion',
+              'Limited village access to piped clean drinking water',
+            ],
             correctIndex: 1,
             explanation: 'Pull factors attract migrants to destination opportunities.', marks: 1,
           },
@@ -110,8 +138,16 @@ export const GEOGRAPHY_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'High-Order vs Low-Order Services',
+            heading: 'High-Order vs Low-Order Services & Urban Zones',
             summary: 'Corner bakeries have a small threshold and short range (visited daily); specialised hospitals or airports have huge thresholds and wide spheres of influence.',
+            comparison: {
+              headers: ['Service Level', 'Examples', 'Threshold & Range'],
+              rows: [
+                ['Low-Order (convenience)', 'Bakery, primary school, corner shop', 'Small threshold · short range · daily visits'],
+                ['Middle-Order', 'Supermarket, bank, secondary school', 'Medium threshold · weekly/monthly visits'],
+                ['High-Order (comparison)', 'Airport, university, luxury mall', 'Huge threshold · wide sphere of influence'],
+              ],
+            },
           },
         ],
         flashcards: [
@@ -121,7 +157,12 @@ export const GEOGRAPHY_UNITS: SyllabusUnit[] = [
           {
             id: 'q_geo2_1s', topicId: 'geo_2_1_set', unitId: 'geo_u2', difficulty: 'Core',
             question: 'Why do out-of-town retail parks often locate on the rural-urban fringe?',
-            options: ['No road access exists', 'Cheaper spacious land for parking and proximity to ring roads/motorways', 'Highest city-centre rents', 'Zero customers live nearby'],
+            options: [
+              'Closer access to historic high-street footfall and rail hubs',
+              'Cheaper spacious land for parking and access to ring roads',
+              'High-density multi-storey buildings with lower heating costs',
+              'Stricter inner-city planning limits that preserve retail parks',
+            ],
             correctIndex: 1,
             explanation: 'Large flat land parcels near ring roads attract supermarkets and distribution warehouses.', marks: 1,
           },
@@ -143,8 +184,13 @@ export const GEOGRAPHY_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Evaluating Urban Solutions',
+            heading: 'Evaluating Urban Solutions & Squatter Upgrading',
             summary: 'Congestion charges, bus rapid transit (BRT), and park-and-ride schemes reduce private car emissions far more equitably than simply widening roads.',
+            points: [
+              'Rapid urbanisation causes: rural-urban push/pull migration + high natural increase from young adult populations.',
+              'Slum clearance vs Self-help upgrading: bulldozing destroys communities and shifts poverty elsewhere; site-and-service schemes supply piped water, bricks, sanitation, and legal land deeds.',
+              'Traffic relief: combine dedicated bus lanes, cycleways, congestion pricing, and pedestrianised CBDs to beat induced demand.',
+            ],
           },
         ],
         flashcards: [
@@ -154,7 +200,12 @@ export const GEOGRAPHY_UNITS: SyllabusUnit[] = [
           {
             id: 'q_geo1_3', topicId: 'geo_2_2', unitId: 'geo_u2', difficulty: 'Extended',
             question: 'What is "self-help housing" improvement in informal settlements?',
-            options: ['Demolishing all homes without compensation', 'Supplying residents with building materials, clean water pipes, and legal land titles', 'Moving residents abroad', 'Raising property taxes by 300%'],
+            options: [
+              'Clearing informal settlements and relocating families to peripheral flats',
+              'Providing materials, clean water pipes, and legal land titles to residents',
+              'Introducing higher property taxes to encourage private landlord redevelopment',
+              'Restricting utility connections until residents fund full paved road access',
+            ],
             correctIndex: 1,
             explanation: 'Site-and-service/self-help schemes pair state infrastructure with resident labour.', marks: 2,
           },
@@ -187,6 +238,15 @@ export const GEOGRAPHY_UNITS: SyllabusUnit[] = [
           {
             heading: 'Why Hazard Impacts Vary Between MEDCs and LEDCs',
             summary: 'Strict seismic building codes, base isolation, early warning alerts, and insured emergency services dramatically cut deaths in wealthier regions.',
+            comparison: {
+              headers: ['Plate Boundary', 'Movement & Features', 'Hazard Type'],
+              rows: [
+                ['Constructive (Divergent)', 'Plates move apart; shield volcanoes', 'Gentle basalt lava + minor quakes'],
+                ['Destructive (Convergent)', 'Oceanic subducts; fold mts & trenches', 'Explosive composite volcanoes + huge quakes'],
+                ['Conservative (Transform)', 'Plates slide past; NO magma rises', 'Shallow violent earthquakes (no volcanoes)'],
+              ],
+            },
+            examinerTip: 'When explaining why people live near volcanoes, always pair 2 benefits (fertile mineral soil, geothermal power, tourism jobs) with monitoring/evacuation readiness.',
           },
         ],
         flashcards: [
@@ -218,8 +278,24 @@ export const GEOGRAPHY_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'River Erosion vs Transportation',
-            summary: 'Attrition reduces pebble size by knocking rocks together; abrasion grinds the bed and banks like sandpaper.',
+            heading: 'River Long Profile, Erosion, Transport & Flood Management',
+            summary: 'As a river travels from source to mouth, discharge, width, depth, and velocity increase while gradient and bedload particle size decrease.',
+            comparison: {
+              headers: ['Erosion Process', 'How It Works', 'Transport Twin'],
+              rows: [
+                ['Hydraulic Action', 'Force of water & trapped air cracks river banks', 'Traction: heavy boulders roll along bed'],
+                ['Abrasion', 'Stones grind bed & banks like sandpaper', 'Saltation: pebbles bounce/hop downstream'],
+                ['Attrition', 'Rocks collide & smash into smoother pebbles', 'Suspension: fine silt floats in water'],
+                ['Solution (Corrosion)', 'Weakly acidic water dissolves limestone/chalk', 'Solution: dissolved minerals carried invisibly'],
+              ],
+            },
+            diagram: {
+              src: '/assets/diagrams/geo_river_profile.svg',
+              alt: 'Illustrated river long profile from waterfall upper course to meanders middle course and floodplain lower course',
+              caption: 'River long profile from steep upper course down to flat lower course floodplain and sea mouth.',
+            },
+            examinerTip:
+              'Common Geography trap: Attrition does NOT erode the river bed/banks—it only shrinks and rounds the stones! Always pair hard engineering (dams, levées) with soft engineering (afforestation, zoning) in evaluation essays.',
           },
         ],
         flashcards: [
@@ -258,6 +334,19 @@ export const GEOGRAPHY_UNITS: SyllabusUnit[] = [
           {
             heading: 'Groynes & Down-Drift Erosion',
             summary: 'Wooden or rock groynes trap sand locally to build up a tourist beach, but starve beaches further down-drift, worsening cliff erosion there.',
+            comparison: {
+              headers: ['Strategy', 'Examples', 'Key Pros vs Cons'],
+              rows: [
+                ['Hard Engineering', 'Sea walls, groynes, rip-rap, gabions', 'Effective short-term; expensive & unsightly'],
+                ['Soft Engineering', 'Beach nourishment, dune planting, managed retreat', 'Natural & sustainable; needs regular upkeep'],
+                ['Headland Erosion Sequence', 'Crack → Cave → Arch → Stack → Stump', 'Hydraulic action & abrasion widen joints'],
+              ],
+            },
+            diagram: {
+              src: '/assets/diagrams/geo_longshore_drift.svg',
+              alt: 'Cartoon top-view diagram of coastal longshore drift, angled swash, straight backwash, and sand trapped by a wooden groyne',
+              caption: 'Angled swash and straight-down backwash zig-zag sand along the coast; groynes trap sand up-drift but starve beaches down-drift.',
+            },
           },
         ],
         flashcards: [
@@ -267,7 +356,12 @@ export const GEOGRAPHY_UNITS: SyllabusUnit[] = [
           {
             id: 'q_geo3_3c', topicId: 'geo_3_3', unitId: 'geo_u3', difficulty: 'Extended',
             question: 'What unintended negative effect can building timber groynes along a holiday beach cause?',
-            options: ['Stops tides worldwide', 'Starves down-drift beaches of sediment, accelerating cliff erosion further along the coast', 'Prevents rainfall', 'Forms coral reefs'],
+            options: [
+              'It traps offshore wave energy, increasing deposition on down-drift beaches',
+              'It starves down-drift beaches of sediment, accelerating cliff erosion',
+              'It reverses longshore drift direction along the entire protected headland',
+              'It deepens the offshore seabed, reducing hydraulic action on the cliffs',
+            ],
             correctIndex: 1,
             explanation: 'Blocking longshore drift traps sand up-drift at the expense of beaches downstream.', marks: 2,
           },
@@ -297,8 +391,17 @@ export const GEOGRAPHY_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Cloud Types & Rainfall',
+            heading: 'Cloud Types, Rainfall & Weather Instruments',
             summary: 'Cumulonimbus clouds tower vertically bringing heavy convectional thunderstorms; cirrus are high wispy ice-crystal clouds.',
+            comparison: {
+              headers: ['Rainfall Type', 'How Air Is Forced Up', 'Typical Location'],
+              rows: [
+                ['Convectional', 'Strong sun heats ground → warm air rises', 'Equatorial afternoon thunderstorms'],
+                ['Relief (Orographic)', 'Moist wind hits mountain → cools & rains', 'Windward mountain slopes (rain shadow behind)'],
+                ['Frontal', 'Warm air forced over denser cold air mass', 'Mid-latitude temperate depressions'],
+              ],
+            },
+            examinerTip: 'Match instruments cleanly: Barometer (pressure, mb/hPa), Anemometer (wind speed, km/h), Hygrometer (humidity, %), Rain gauge (mm).',
           },
         ],
         flashcards: [
@@ -331,6 +434,10 @@ export const GEOGRAPHY_UNITS: SyllabusUnit[] = [
           {
             heading: 'Rainforest Deforestation Consequence',
             summary: 'Clearing canopy trees breaks the rapid nutrient cycle: heavy equatorial convectional rain rapidly leaches bare soil into infertile crust.',
+            points: [
+              'Rainforest plant adaptations: buttress roots (anchor tall trunks), drip tips (shed heavy rain quickly), lianas (climb for light), waxy leaves.',
+              'Desert adaptations (xerophytes): deep tap roots or shallow wide roots, spines (reduce surface area & deter animals), thick fleshy water-storing stems.',
+            ],
           },
         ],
         flashcards: [
@@ -340,7 +447,12 @@ export const GEOGRAPHY_UNITS: SyllabusUnit[] = [
           {
             id: 'q_geo4_2', topicId: 'geo_4_2', unitId: 'geo_u4', difficulty: 'Extended',
             question: 'Why do cleared tropical rainforest soils quickly lose fertility within 2–3 years of farming?',
-            options: ['Temperatures drop below freezing', 'Most nutrients lived in trees/biomass and heavy rain leaches exposed soils', 'Deserts never rain', 'Soil contains 100% granite'],
+            options: [
+              'Cooler equatorial temperatures slow down chemical weathering of bedrock',
+              'Most nutrients are stored in biomass and heavy rain leaches exposed soil',
+              'Thick humus layers prevent rainwater from reaching deep mineral horizons',
+              'Low annual rainfall limits decomposition rates across the forest floor',
+            ],
             correctIndex: 1,
             explanation: 'Nutrient storage sits mainly in living vegetation; exposure accelerates leaching.', marks: 2,
           },
@@ -371,8 +483,16 @@ export const GEOGRAPHY_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Globalisation & Employment Structure',
-            summary: 'As countries develop, employment shifts from primary agriculture -> secondary manufacturing -> tertiary services & quaternary R&D.',
+            heading: 'Globalisation, TNCs & Employment Structure',
+            summary: 'As countries develop, employment shifts from primary agriculture -> secondary manufacturing -> tertiary services & quaternary R&D (Clark-Fisher model).',
+            comparison: {
+              headers: ['Development Factor', 'Benefit / Strength', 'Limitation / Risk'],
+              rows: [
+                ['TNC Investment', 'Creates jobs, infrastructure & tax revenue', 'Profits leak abroad; low wages/poor safety'],
+                ['HDI vs GDP per capita', 'Includes health, schooling & income', 'Still hides regional & gender inequality'],
+                ['Ecotourism', 'Funds conservation & local village wages', 'Small scale; fragile sites limit visitor numbers'],
+              ],
+            },
           },
         ],
         flashcards: [
@@ -382,7 +502,12 @@ export const GEOGRAPHY_UNITS: SyllabusUnit[] = [
           {
             id: 'q_geo3_2', topicId: 'geo_3_1', unitId: 'geo_u5', difficulty: 'Core',
             question: 'Why is HDI a fuller measure of human wellbeing than GDP per capita alone?',
-            options: ['HDI combines health and education outcomes with income', 'GDP ignores manufacturing', 'HDI ignores income', 'HDI tracks climate zones'], correctIndex: 0,
+            options: [
+              'HDI combines life expectancy, schooling, and GNI per capita',
+              'GDP per capita measures wealth distribution and literacy rates',
+              'HDI excludes income so countries are ranked on welfare alone',
+              'GDP per capita tracks informal subsistence trade accurately',
+            ], correctIndex: 0,
             explanation: 'Income can concentrate in a small elite; HDI captures literacy and life expectancy.', marks: 2,
           },
         ],
@@ -403,8 +528,13 @@ export const GEOGRAPHY_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Energy Security Balance',
+            heading: 'Energy, Water & Food Security Balance',
             summary: 'Diversifying a national grid across renewables plus storage lowers imported fuel vulnerability and greenhouse emissions.',
+            points: [
+              'Water supply options: reservoirs (large storage, flood valleys), boreholes (tap aquifers, risk over-abstraction), desalination (drought-proof, costly & salty brine waste).',
+              'Sustainable food production: drip irrigation, drought-resistant seeds, crop rotation, and reducing post-harvest waste.',
+              'Remember: "water stress" begins when annual freshwater drops below 1,700 m³ per person.',
+            ],
           },
         ],
         flashcards: [
@@ -414,7 +544,12 @@ export const GEOGRAPHY_UNITS: SyllabusUnit[] = [
           {
             id: 'q_geo5_2', topicId: 'geo_5_2', unitId: 'geo_u5', difficulty: 'Extended',
             question: 'What is a major environmental drawback of large hydroelectric dams?',
-            options: ['Produces constant CO₂ from coal burning', 'Floods valleys, displaces communities, and traps fertile silt upstream', 'Only works at night', 'Relies on uranium'], correctIndex: 1,
+            options: [
+              'Produces continuous sulfur dioxide emissions from turbine combustion',
+              'Floods valleys, displaces communities, and traps fertile silt upstream',
+              'Requires large underground deposits of imported fuel to keep running',
+              'Creates severe thermal pollution when cooling towers discharge steam',
+            ], correctIndex: 1,
             explanation: 'Reservoirs flood habitats/farmland and alter downstream sediment flow.', marks: 2,
           },
         ],
@@ -437,6 +572,10 @@ export const GEOGRAPHY_UNITS: SyllabusUnit[] = [
           {
             heading: 'Paper 2 Scale & Contour Check',
             summary: 'On a 1:50,000 map, 2 cm = 1 km. Closely packed contour lines mean a steep slope; V-shaped contours pointing uphill indicate a valley/river.',
+            points: [
+              '6-figure grid references: read Easting FIRST ("along the corridor"), then Northing ("up the stairs"), estimating tenths accurately.',
+              'Fieldwork sampling: random (eliminates bias), systematic (regular intervals along a transect), stratified (proportional across zones).',
+            ],
           },
         ],
         flashcards: [
@@ -498,7 +637,12 @@ export const HISTORY_UNITS: SyllabusUnit[] = [
           {
             id: 'q_his1_1', topicId: 'his_1_1', unitId: 'his_u1', difficulty: 'Core',
             question: 'Which military limit did the Treaty of Versailles impose on Germany?',
-            options: ['100,000 soldiers, no conscription, no air force or submarines', '500,000 soldiers', 'Unlimited battleships', 'Tanks stationed in the Rhineland'], correctIndex: 0,
+            options: [
+              '100,000 troops, no conscription, no air force or submarines',
+              '250,000 troops, limited conscription, and six dreadnoughts',
+              '300,000 troops, coastal submarines, and a defensive air corps',
+              '150,000 troops, no navy, and tanks permitted in the Rhineland',
+            ], correctIndex: 0,
             explanation: 'Versailles capped the Reichswehr at 100,000 volunteers and demilitarised the Rhineland.', marks: 2,
           },
         ],
@@ -522,6 +666,10 @@ export const HISTORY_UNITS: SyllabusUnit[] = [
           {
             heading: 'Why Sanctions Collapsed Over Abyssinia',
             summary: 'Britain and France delayed closing the Suez Canal and left oil/coal off the sanction list—then secretly drafted the Hoare-Laval Pact giving Italy two-thirds of Abyssinia.',
+            points: [
+              'Structural weaknesses of the League: no USA (weak sanctions), no standing army, unanimous voting slowed crisis action.',
+              'Manchuria (1931–33): slow Lytton Commission took a year; Japan simply ignored the verdict and walked out of the League.',
+            ],
           },
         ],
         flashcards: [
@@ -531,7 +679,12 @@ export const HISTORY_UNITS: SyllabusUnit[] = [
           {
             id: 'q_his1_2', topicId: 'his_1_2', unitId: 'his_u1', difficulty: 'Extended',
             question: 'Why did US Senate rejection of the League fatally weaken trade sanctions?',
-            options: ['Without the US economy, aggressors kept trading freely outside the League', 'Geneva was in New York', 'The League had no Assembly', 'Japan paid US tariffs'], correctIndex: 0,
+            options: [
+              'Without the US economy, aggressors kept trading freely outside the League',
+              'Britain and France lost their permanent seats on the League Council',
+              'The League’s Permanent Court of Justice could no longer issue rulings',
+              'Smaller nations were barred from voting inside the League Assembly',
+            ], correctIndex: 0,
             explanation: 'Universal economic pressure failed when non-member great powers kept supplying aggressors.', marks: 2,
           },
           {
@@ -570,6 +723,9 @@ export const HISTORY_UNITS: SyllabusUnit[] = [
           {
             heading: 'Did Appeasement Make War Inevitable?',
             summary: 'Arguments FOR Chamberlain: Britain needed time to rearm the RAF and radar; Versailles seemed harsh. Arguments AGAINST: betrayed Czechoslovakia, convinced Hitler Britain wouldn’t fight, and drove Stalin into Hitler’s arms.',
+            points: [
+              'Key escalation steps: 1935 Saar & Rearmament → 1936 Rhineland → March 1938 Anschluss → Sept 1938 Munich/Sudetenland → March 1939 Prague → Aug 1939 Nazi-Soviet Pact.',
+            ],
           },
         ],
         flashcards: [
@@ -579,7 +735,12 @@ export const HISTORY_UNITS: SyllabusUnit[] = [
           {
             id: 'q_his2_1w', topicId: 'his_2_1_ww2', unitId: 'his_u2', difficulty: 'Extended',
             question: 'Which event in March 1939 proved Hitler’s aims went beyond uniting German speakers, ending British Appeasement?',
-            options: ['Saar plebiscite', 'German invasion of the rest of non-German Czechoslovakia', '1936 Berlin Olympics', 'Anschluss with Austria'], correctIndex: 1,
+            options: [
+              'The 1935 Saar plebiscite vote to rejoin Germany',
+              'The 1939 occupation of non-German Czechoslovakia',
+              'The 1936 remilitarisation of the Rhineland',
+              'The 1938 Anschluss union with Austria',
+            ], correctIndex: 1,
             explanation: 'Occupying Prague/Bohemia-Moravia broke the Munich pledge and pushed Britain to guarantee Poland.', marks: 2,
           },
         ],
@@ -609,8 +770,13 @@ export const HISTORY_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Why West Berlin Was a Flashpoint',
+            heading: 'Why West Berlin Was a Cold War Flashpoint',
             summary: 'Stalin cut rail, canal, and road links in June 1948 to starve the Western sectors into surrender—Allied planes flew 277,000 sorties to defeat the blockade peacefully.',
+            points: [
+              'Yalta (Feb 1945) vs Potsdam (July 1945): Roosevelt replaced by hardline Truman; US tested atomic bomb; USSR refused free elections in Eastern Europe.',
+              'Containment pair: Truman Doctrine ($400m aid to resist communism in Greece/Turkey) + Marshall Plan ($13B reconstruction loans to stop poverty fuelling communism).',
+              'Consequences of 1948–49 Airlift: Germany formally split (West FDR vs East GDR), NATO formed (1949), Warsaw Pact followed (1955).',
+            ],
           },
         ],
         flashcards: [
@@ -626,7 +792,12 @@ export const HISTORY_UNITS: SyllabusUnit[] = [
           {
             id: 'q_his2_3', topicId: 'his_2_1', unitId: 'his_u3', difficulty: 'Core',
             question: 'Why was West Berlin geographically vulnerable during the Cold War?',
-            options: ['It lay 160 km inside the Soviet occupation zone of Germany', 'It had no airport', 'It bordered France', 'It lay on the Baltic coast'], correctIndex: 0,
+            options: [
+              'It lay 160 km inside the Soviet occupation zone of Germany',
+              'It lacked the airfield runways required for heavy transport',
+              'It sat directly across the French and British border zones',
+              'It served as West Germany’s sole deep-water Baltic port',
+            ], correctIndex: 0,
             explanation: 'West Berlin was a capitalist enclave surrounded by Soviet-held East Germany.', marks: 1,
           },
         ],
@@ -650,6 +821,10 @@ export const HISTORY_UNITS: SyllabusUnit[] = [
           {
             heading: 'Cuban Missile Crisis Outcomes',
             summary: 'Installed the Washington–Moscow Hotline, signed the 1963 Limited Test Ban Treaty, and shifted superpowers toward Détente.',
+            points: [
+              'Why the USA struggled in Vietnam: guerrilla Vietcong tunnels & Ho Chi Minh Trail, local hostility to Search-and-Destroy/Agent Orange, 1968 Tet Offensive media shock & anti-war protests.',
+              'Korea (1950): USSR was boycotting the UN Security Council over China’s seat, allowing the USA to pass a UN intervention resolution.',
+            ],
           },
         ],
         flashcards: [
@@ -680,8 +855,16 @@ export const HISTORY_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: '1989 Revolutions & 1991 Collapse',
+            heading: '1989 Revolutions & 1991 Collapse of the USSR',
             summary: 'When Gorbachev told Eastern European leaders Soviet tanks would no longer prop them up, the Berlin Wall fell in November 1989.',
+            comparison: {
+              headers: ['Crisis / Reform', 'Year & Event', 'Why It Mattered'],
+              rows: [
+                ['Hungary & Prague', '1956 & 1968 uprisings crushed', 'Brezhnev Doctrine banned leaving Warsaw Pact'],
+                ['Solidarity (Poland)', '1980–81 independent union (9M+)', 'Workers challenged communist rule from within'],
+                ['Glasnost & Perestroika', '1985–91 Gorbachev reforms', 'Openness & economic strain triggered 1989 collapse'],
+              ],
+            },
           },
         ],
         flashcards: [
@@ -691,7 +874,12 @@ export const HISTORY_UNITS: SyllabusUnit[] = [
           {
             id: 'q_his3_3u', topicId: 'his_3_3_ussr', unitId: 'his_u3', difficulty: 'Extended',
             question: 'Why did Poland’s Solidarity trade union under Lech Wałęsa rattle Soviet control in 1980–81?',
-            options: ['It was backed by NATO troops', 'An independent workers’ movement of 9+ million challenged a workers’ state from within', 'Poland left Europe', 'Solidarity invented nuclear arms'], correctIndex: 1,
+            options: [
+              'It relied on direct military intervention from NATO forces in West Berlin',
+              'An independent union of 9+ million challenged a workers’ state from within',
+              'It secured immediate full membership for Poland inside the European Community',
+              'It gained backing from Soviet army commanders opposing Polish martial law',
+            ], correctIndex: 1,
             explanation: 'Mass industrial strikes led by ordinary workers shattered communist claims to represent the proletariat.', marks: 2,
           },
         ],
@@ -722,6 +910,11 @@ export const HISTORY_UNITS: SyllabusUnit[] = [
           {
             heading: 'How Hitler Became Chancellor in Jan 1933',
             summary: 'Depression + SA street violence + conservative miscalculation (Papen/Hindenburg thought they could control Hitler) combined with Goebbels’ targeted propaganda.',
+            points: [
+              '1923 Crises: French Ruhr invasion → hyperinflation wiped savings → Munich Putsch failed, shifting Hitler to legal electoral tactics.',
+              '1924–29 Golden Years (Stresemann): Rentenmark, Dawes Plan US loans, Locarno & League entry—but dangerously dependent on Wall Street.',
+              '1929–33 Collapse: US recalled loans → 6M unemployed → proportional representation paralysed coalitions → Nazis surged from 12 seats (1928) to 230 (July 1932).',
+            ],
           },
         ],
         flashcards: [
@@ -731,7 +924,12 @@ export const HISTORY_UNITS: SyllabusUnit[] = [
           {
             id: 'q_his4_1w', topicId: 'his_4_1_weimar', unitId: 'his_u4', difficulty: 'Extended',
             question: 'Why did Weimar’s reliance on US Dawes Plan loans prove catastrophic in 1929?',
-            options: ['US banks immediately called in loans after the Wall Street Crash, crashing German industry and banks', 'Loans were paid in French francs', 'Germany banned exports', 'Stresemann cancelled the Rentenmark'], correctIndex: 0,
+            options: [
+              'US banks recalled short-term loans, collapsing German credit and industry',
+              'France cancelled the Dawes Plan and demanded instant repayment in gold',
+              'Germany abruptly withdrew from international exports and imposed embargoes',
+              'Stresemann abolished the Rentenmark to return Germany to hyperinflation',
+            ], correctIndex: 0,
             explanation: 'Foreign-loan dependency tied Weimar prosperity directly to Wall Street.', marks: 2,
           },
         ],
@@ -754,6 +952,9 @@ export const HISTORY_UNITS: SyllabusUnit[] = [
           {
             heading: 'Night of the Long Knives (June 1934)',
             summary: 'Purging Ernst Röhm and the SA leadership won the loyalty of the German Army (Reichswehr), clearing Hitler’s path to become Führer when Hindenburg died.',
+            points: [
+              'Consolidation ladder (1933–34): Jan 1933 Chancellor → Feb 1933 Reichstag Fire Decree → Mar 1933 Enabling Act → May 1933 Trade Unions & parties banned → Jun 1934 Night of the Long Knives → Aug 1934 Führer.',
+            ],
           },
         ],
         flashcards: [
@@ -794,8 +995,21 @@ export const HISTORY_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Paper 2 Comparison Formula',
-            summary: 'Always highlight BOTH agreements AND disagreements between two sources, backed by paired quotes and provenance checks.',
+            heading: 'Paper 2 Source Detective: OPVL + NOP & Comparison Formula',
+            summary: 'Top-band answers NEVER stop at "Source A is biased so it is useless." Analyse Origin, Nature, Purpose, Values, and Limitations—backed by short paired quotes and your own contextual knowledge.',
+            points: [
+              'Agreements & Disagreements: Always identify BOTH where sources agree AND where they conflict, quoting directly from each.',
+              'Origin & Purpose: Ask WHO made it, WHEN (exact crisis!), FOR WHOM, and WHY (persuade, reassure, attack, report?).',
+              'Value of Bias: Even Nazi or Soviet propaganda is HIGHLY useful for proving official fears, goals, and messages aimed at the public.',
+              'Cross-referencing: Test whether the claim matches another source OR known historical facts.',
+            ],
+            diagram: {
+              src: '/assets/diagrams/his_source_nop_lens.svg',
+              alt: 'Illustrated Paper 2 source analysis framework showing Origin, Purpose, Values, and Limitations around a source document',
+              caption: 'Paper 2 source detective checklist: Origin, Purpose, Values, and Limitations.',
+            },
+            examinerTip:
+              'Never summarise Source A then Source B in two separate blocks! Compare them directly point-by-point inside every paragraph to unlock the highest mark band.',
           },
         ],
         flashcards: [
@@ -806,13 +1020,23 @@ export const HISTORY_UNITS: SyllabusUnit[] = [
           {
             id: 'q_his3_1', topicId: 'his_3_1', unitId: 'his_u5', difficulty: 'Extended',
             question: 'What earns top marks when asked "How far do Sources A and B agree?"',
-            options: ['Summarising A then B separately', 'Direct point-by-point comparison of both agreements AND disagreements using quotes', 'Picking the longer source', 'Ignoring dates'], correctIndex: 1,
+            options: [
+              'Summarising Source A completely before describing Source B separately',
+              'Comparing both agreements and disagreements directly with quoted support',
+              'Choosing the more reliable source and ignoring the weaker extract',
+              'Paraphrasing each source’s main claim without linking to provenance',
+            ], correctIndex: 1,
             explanation: 'Integrated evaluation of both convergence and divergence reaches the top band.', marks: 2,
           },
           {
             id: 'q_his3_2', topicId: 'his_3_1', unitId: 'his_u5', difficulty: 'Core',
             question: 'When analysing a 1938 newspaper cartoon, why inspect the publication country and exact month?',
-            options: ['Establishes political angle and which specific diplomatic crisis is targeted', 'Counts word count', 'Replaces analysis', 'Proves objectivity'], correctIndex: 0,
+            options: [
+              'It reveals the likely angle, audience, and specific crisis being targeted',
+              'It removes the need to quote visual or textual details from the source',
+              'It proves the author was completely neutral and free from political bias',
+              'It lets you skip explaining the wider historical context of the period',
+            ], correctIndex: 0,
             explanation: 'Date and national origin anchor the cartoonist’s viewpoint in the exact historical crisis.', marks: 2,
           },
         ],
@@ -848,6 +1072,10 @@ export const GLOBAL_PERSPECTIVES_UNITS: SyllabusUnit[] = [
           {
             heading: 'RAVEN Source Credibility Test',
             summary: 'Check Reputation, Ability to know, Vested interest, Evidence cited, and Neutrality of language.',
+            points: [
+              'Fact = objectively verifiable measurement; Opinion = personal belief; Value judgement = claim about what is moral, fair, or desirable.',
+              'Always distinguish correlation (moving together) from causation (one directly triggers the other).',
+            ],
           },
         ],
         flashcards: [
@@ -864,7 +1092,12 @@ export const GLOBAL_PERSPECTIVES_UNITS: SyllabusUnit[] = [
           {
             id: 'q_gp1_2', topicId: 'gp_1_1', unitId: 'gp_u1', difficulty: 'Extended',
             question: 'A soft-drink firm surveys 25 of its own staff and claims "96% national approval". Main methodological flaw?',
-            options: ['Small, unrepresentative, biased sample with vested interest', 'Use of percentages', 'Published recently', 'Too many participants'], correctIndex: 0,
+            options: [
+              'Small, unrepresentative sample with clear vested interest',
+              'Using a structured survey rather than open interviews',
+              'Reporting the findings as percentages instead of totals',
+              'Collecting primary data directly from adult respondents',
+            ], correctIndex: 0,
             explanation: '25 company staff cannot represent a national population and lack independence.', marks: 2,
           },
         ],
@@ -884,8 +1117,16 @@ export const GLOBAL_PERSPECTIVES_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Comparing Two Arguments',
+            heading: 'Comparing Two Arguments Fairly',
             summary: 'Compare structure (balanced vs one-sided), evidence (independent data vs anecdote), and tone (measured vs sensational).',
+            comparison: {
+              headers: ['Argument Feature', 'Stronger Source', 'Weaker Source'],
+              rows: [
+                ['Evidence Base', 'Named peer-reviewed or UN datasets', 'Personal anecdote or unverified claim'],
+                ['Balance', 'Acknowledges counter-arguments', 'One-sided cherry-picking / straw-man'],
+                ['Tone & Bias', 'Measured, neutral, transparent funding', 'Emotive language & hidden vested interest'],
+              ],
+            },
           },
         ],
         flashcards: [
@@ -895,7 +1136,12 @@ export const GLOBAL_PERSPECTIVES_UNITS: SyllabusUnit[] = [
           {
             id: 'q_gp1_3', topicId: 'gp_1_2', unitId: 'gp_u1', difficulty: 'Core',
             question: 'What strengthens the credibility of an article on coastal plastic pollution?',
-            options: ['Citing independent peer-reviewed marine survey data', 'Using exclamation marks', 'Hiding author names', 'One anonymous blog comment'], correctIndex: 0,
+            options: [
+              'Citing independent peer-reviewed marine survey data',
+              'Using emotive adjectives to highlight urgent plastic waste',
+              'Quoting an anonymous industry spokesperson without dates',
+              'Relying on a single local resident’s personal opinion',
+            ], correctIndex: 0,
             explanation: 'Named, peer-reviewed empirical evidence enables verification.', marks: 1,
           },
         ],
@@ -927,6 +1173,9 @@ export const GLOBAL_PERSPECTIVES_UNITS: SyllabusUnit[] = [
           {
             heading: 'Full-Mark "How to Test This Claim" Blueprint',
             summary: 'State Method (e.g. questionnaire + before/after data) + Sample (size, diversity, random selection) + Specific questions/metrics + Why it confirms or refutes the claim.',
+            points: [
+              'Mention Triangulation (comparing primary surveys with secondary official data) and avoid leading/loaded survey questions for full marks.',
+            ],
           },
         ],
         flashcards: [
@@ -936,13 +1185,23 @@ export const GLOBAL_PERSPECTIVES_UNITS: SyllabusUnit[] = [
           {
             id: 'q_gp2_1', topicId: 'gp_2_1', unitId: 'gp_u2', difficulty: 'Core',
             question: 'Which design best tests whether free public buses cut city traffic?',
-            options: ['Interview one driver once', 'Compare traffic counter data and commuter surveys before and 6 months after launch', 'Read a tourism flyer', 'Ask five students'], correctIndex: 1,
+            options: [
+              'Interviewing one senior transport official about expected ticket demand',
+              'Comparing traffic counts and commuter surveys before and 6 months after launch',
+              'Analysing bus timetable changes published in a single city leaflet',
+              'Running a focus group with five high-school students who do not drive',
+            ], correctIndex: 1,
             explanation: 'Before/after traffic data paired with commuter surveys tracks real behaviour change.', marks: 2,
           },
           {
             id: 'q_gp2_2', topicId: 'gp_2_1', unitId: 'gp_u2', difficulty: 'Core',
             question: 'Key strength of closed multiple-choice questionnaire questions?',
-            options: ['Produce clean quantitative data easy to chart and compare across large samples', 'Capture open life stories automatically', 'Need zero sampling plan', 'Avoid translation'], correctIndex: 0,
+            options: [
+              'They produce standardised quantitative data easy to compare across large samples',
+              'They capture deep, unexpected personal motivations in the respondent’s own words',
+              'They completely remove the risk of sampling bias in small volunteer groups',
+              'They guarantee respondents answer sensitive ethical questions truthfully',
+            ], correctIndex: 0,
             explanation: 'Closed questions generate standard statistical comparisons.', marks: 1,
           },
         ],
@@ -962,8 +1221,13 @@ export const GLOBAL_PERSPECTIVES_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Thinking Across Three Scales',
+            heading: 'Thinking Across Three Scales (Cause → Consequence Chains)',
             summary: 'Always check whether a driver acts at Local (village/city), National (laws/budgets), or Global (climate/supply chains/treaties) level.',
+            points: [
+              'Local / Personal scale: household budgets, school policy, neighbourhood transport or air quality.',
+              'National scale: tax policy, healthcare funding, education curriculum, infrastructure investment.',
+              'Global scale: multinational supply chains, climate systems, international trade, UN treaties & migration waves.',
+            ],
           },
         ],
         flashcards: [
@@ -973,7 +1237,12 @@ export const GLOBAL_PERSPECTIVES_UNITS: SyllabusUnit[] = [
           {
             id: 'q_gp2_3', topicId: 'gp_2_2', unitId: 'gp_u2', difficulty: 'Extended',
             question: 'Which is a GLOBAL cause of food price inflation?',
-            options: ['One bakery closing early', 'International shipping disruptions and global fertiliser shortages', 'A single broken bridge', 'One school canteen change'], correctIndex: 1,
+            options: [
+              'A local supermarket raising its weekend delivery fee',
+              'International shipping disruptions and global fertiliser shortages',
+              'A temporary road closure delaying one regional grain lorry',
+              'A municipal council introducing a new district market licence',
+            ], correctIndex: 1,
             explanation: 'Global causes operate across borders through international supply chains.', marks: 2,
           },
         ],
@@ -1002,8 +1271,20 @@ export const GLOBAL_PERSPECTIVES_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Paper 1 Final 24-Mark Question Strategy',
-            summary: 'Never sit on the fence—evaluate the strengths AND drawbacks of all options, then justify clearly why your chosen option is best.',
+            heading: 'Scales, Stakeholders & Paper 1 Final 24-Mark Strategy',
+            summary: 'Every global issue looks completely different depending on whether you view it as a local citizen, national government, business, or NGO. Never sit on the fence—weigh options then justify ONE clear choice.',
+            points: [
+              'Local / Personal vs National vs Global: Link causes and consequences across at least two scales to show deep understanding.',
+              'Evaluation Criteria: Judge every proposed action on Cost/Funding, Feasibility/Enforcement, Equity (who wins/loses), and Long-term Sustainability.',
+              'Evidence Strength (RAVEC): Check Reliability, Authority, Vested Interest, Evidence quality, and Consistency before trusting a claim.',
+            ],
+            diagram: {
+              src: '/assets/diagrams/gp_perspective_map.svg',
+              alt: 'Illustrated concentric rings showing Local, National, and Global perspectives alongside 4 stakeholder groups',
+              caption: 'Map every issue across Local/National/Global scales and compare stakeholder priorities.',
+            },
+            examinerTip:
+              'In the final evaluation essay, explicitly argue why your chosen action is BETTER than the runner-up option (referencing evidence and side effects) rather than simply praising it.',
           },
         ],
         flashcards: [
@@ -1013,13 +1294,23 @@ export const GLOBAL_PERSPECTIVES_UNITS: SyllabusUnit[] = [
           {
             id: 'q_gp3_1', topicId: 'gp_3_1', unitId: 'gp_u3', difficulty: 'Extended',
             question: 'In a Paper 1 evaluation comparing three actions, what reaches the top mark band?',
-            options: ['Repeating Source 1 verbatim', 'Weighing pros, cons, evidence, and feasibility across options before justifying one clear recommendation', 'Listing unlinked bullets', 'Supporting every option equally without choosing'], correctIndex: 1,
+            options: [
+              'Summarising each source in order without making direct comparisons',
+              'Weighing evidence, trade-offs, and feasibility before justifying one choice',
+              'Listing separate bulleted strengths and weaknesses for every proposal',
+              'Concluding that all three options are equally strong without deciding',
+            ], correctIndex: 1,
             explanation: 'Balanced evaluation culminating in a decisive, evidence-based judgement earns top bands.', marks: 2,
           },
           {
             id: 'q_gp3_2', topicId: 'gp_3_1', unitId: 'gp_u3', difficulty: 'Core',
             question: 'Why might rural hauliers oppose a fuel tax that urban commuters support?',
-            options: ['Rural hauliers rely heavily on diesel with fewer public transit alternatives', 'Rural drivers never use fuel', 'Taxes only run on weekends', 'Cities ban buses'], correctIndex: 0,
+            options: [
+              'Rural hauliers rely heavily on diesel with fewer public transit alternatives',
+              'Fuel taxes are legally paid only by businesses located inside rural areas',
+              'Urban commuters receive full exemptions from vehicle taxes on weekdays',
+              'Rural delivery firms already operate entirely on electric freight trains',
+            ], correctIndex: 0,
             explanation: 'Economic reliance and lack of substitute transport shape stakeholder views.', marks: 2,
           },
         ],
@@ -1039,8 +1330,13 @@ export const GLOBAL_PERSPECTIVES_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Global vs National Governance',
+            heading: 'Global vs National Governance & Treaties',
             summary: 'Without independent verification and financial support for lower-income nations, voluntary treaties struggle to shift behaviour.',
+            points: [
+              'Sovereignty tension: national governments hesitate to sign binding penalties that hurt short-term jobs or industry.',
+              'Compliance tools: measurable targets, independent audits, technology sharing, and green-transition finance help close the compliance gap.',
+              'NGOs vs States: NGOs raise awareness and deliver grassroots aid fast, while states hold legal power and tax budgets to scale change.',
+            ],
           },
         ],
         flashcards: [
@@ -1079,8 +1375,13 @@ export const GLOBAL_PERSPECTIVES_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'What Examiners Look For in Reflections',
+            heading: 'What Examiners Look For in Reflections & Reports',
             summary: 'Describe SPECIFIC feedback or data showing your team action’s outcome and realistically evaluate what you would change next time.',
+            points: [
+              'Strong Individual Report titles are debatable ("To what extent...", "Should..."), focused in scope, and answerable with diverse global/national perspectives.',
+              'Team reflection checklist: evaluate personal contribution, teamwork strengths/clashes, actual measurable impact, and one realistic improvement.',
+            ],
+            examinerTip: 'Never write generic praise like "we worked well as a team"—cite a concrete example (e.g. a deadline missed and how you redistributed tasks).',
           },
         ],
         flashcards: [
@@ -1110,8 +1411,12 @@ export const GLOBAL_PERSPECTIVES_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Check Currency & Authority',
+            heading: 'Check Currency, Authority & Citations',
             summary: 'Always verify publication year—using 2005 smartphone statistics to debate 2025 youth habits ruins an argument.',
+            points: [
+              'Complete citation elements: Author/Organisation, Year, Article/Report Title, Full URL, and Date Accessed.',
+              'Corroborate key stats across 2+ independent sources and check for cultural/ethical sensitivity across different regions.',
+            ],
           },
         ],
         flashcards: [
@@ -1155,6 +1460,14 @@ export const ENVIRONMENTAL_MGMT_UNITS: SyllabusUnit[] = [
           {
             heading: 'Economic Benefits vs Environmental Costs of Mining',
             summary: 'Creates jobs and export tax revenue, but triggers habitat loss, noise/dust, acid mine drainage, and visual scarring.',
+            comparison: {
+              headers: ['Mining Aspect', 'Benefits / Methods', 'Impacts / Restoration'],
+              rows: [
+                ['Surface (open-cast)', 'Cheaper & safer; reaches shallow seams', 'Destroys habitat, dust, visual scarring'],
+                ['Subsurface (shaft)', 'Less surface damage; reaches deep seams', 'Collapse/gas risk, higher cost, subsidence'],
+                ['Land Restoration', 'Topsoil + native trees + lakes', 'Bioremediation cleans heavy-metal tailings'],
+              ],
+            },
           },
         ],
         flashcards: [
@@ -1185,8 +1498,16 @@ export const ENVIRONMENTAL_MGMT_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Intermittency vs Location Constraints',
+            heading: 'Intermittency vs Location Constraints in Energy',
             summary: 'Solar and wind are zero-carbon in operation but intermittent; geothermal works continuously but only near tectonic hotspots.',
+            comparison: {
+              headers: ['Energy Source', 'Key Advantage', 'Main Limitation'],
+              rows: [
+                ['Nuclear Fission', 'Zero CO₂ operation · 24/7 baseload', 'Radioactive waste & decommissioning cost'],
+                ['Solar PV & Wind', 'Renewable & falling costs', 'Intermittent; needs storage or backup'],
+                ['Geothermal / Hydro', 'Reliable renewable baseload', 'Location-specific; dams flood valleys'],
+              ],
+            },
           },
         ],
         flashcards: [
@@ -1228,6 +1549,10 @@ export const ENVIRONMENTAL_MGMT_UNITS: SyllabusUnit[] = [
           {
             heading: 'Eutrophication Exact Exam Sequence',
             summary: 'Excess fertiliser leaches -> algal bloom -> sunlight blocked -> submerged plants die -> aerobic bacteria decompose dead matter using dissolved O₂ -> fish suffocate.',
+            points: [
+              'Soil erosion prevention: terracing (steep hills), contour ploughing (parallel to slopes), windbreaks/shelterbelts, crop rotation with legumes, drip irrigation (stops salinisation!).',
+            ],
+            examinerTip: 'Never skip the step "aerobic bacteria decompose dead plants and USE UP dissolved oxygen" — it is essential for full marks on eutrophication.',
           },
         ],
         flashcards: [
@@ -1237,13 +1562,23 @@ export const ENVIRONMENTAL_MGMT_UNITS: SyllabusUnit[] = [
           {
             id: 'q_em1_1', topicId: 'em_2_1_soil', unitId: 'em_u2', difficulty: 'Core',
             question: 'Which sequence correctly explains eutrophication?',
-            options: ['Fertiliser leaching -> algal bloom -> light blocked -> decomposers consume oxygen -> aquatic animals die', 'Algal bloom -> ozone hole', 'Pesticide -> instant freezing', 'Wind erosion -> desalination'], correctIndex: 0,
+            options: [
+              'Fertiliser leaching → algal bloom → light blocked → decomposers use O₂ → fish die',
+              'Fertiliser leaching → soil acidification → excess silt → water cools → fish die',
+              'Algal bloom → oxygen rises steadily → submerged plants multiply → toxins drop',
+              'Pesticide runoff → water salinity triples → algae die instantly → oxygen rises',
+            ], correctIndex: 0,
             explanation: 'Bacterial decay of dead algae and submerged plants strips dissolved oxygen.', marks: 2,
           },
           {
             id: 'q_em1_2', topicId: 'em_2_1_soil', unitId: 'em_u2', difficulty: 'Extended',
             question: 'Why does drip irrigation reduce soil salinisation compared with flood irrigation?',
-            options: ['Delivers precise small volumes directly to roots, cutting surface evaporation', 'Adds extra salt', 'Washes topsoil downhill', 'Works only in snow'], correctIndex: 0,
+            options: [
+              'It delivers small water volumes to roots, cutting surface evaporation',
+              'It floods the topsoil briefly so salts wash straight into deep aquifers',
+              'It increases capillary draw upward to flush minerals onto the surface',
+              'It sprays seawater mists that dissolve crusted sodium carbonate layers',
+            ], correctIndex: 0,
             explanation: 'Less standing water means less capillary evaporation leaving salts at the surface.', marks: 2,
           },
         ],
@@ -1263,8 +1598,13 @@ export const ENVIRONMENTAL_MGMT_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Biological Control Caution',
+            heading: 'Biological Control Caution & Sustainable Farming',
             summary: 'Introducing an alien predator (like cane toads) can backfire if it attacks native species—rigorous ecological testing is vital.',
+            points: [
+              'Chemical pesticides: fast kill, BUT pests evolve resistance and toxins bioaccumulate/biomagnify up food chains.',
+              'Integrated Pest Management (IPM): blends crop rotation, resistant varieties, natural predators, and minimal targeted sprays.',
+              'Agroforestry & organic manure add humus, lock in soil moisture, shelter wind, and reduce synthetic fertiliser runoff.',
+            ],
           },
         ],
         flashcards: [
@@ -1274,7 +1614,12 @@ export const ENVIRONMENTAL_MGMT_UNITS: SyllabusUnit[] = [
           {
             id: 'q_em2_2f', topicId: 'em_2_2_farm', unitId: 'em_u2', difficulty: 'Core',
             question: 'Why do farmers include leguminous crops (clover, beans) in sustainable crop rotation?',
-            options: ['They freeze pests', 'Nitrogen-fixing bacteria in root nodules replenish soil nitrates naturally', 'They drain aquifers', 'They block sunlight'], correctIndex: 1,
+            options: [
+              'Their deep taproots lower water tables to prevent surface waterlogging',
+              'Nitrogen-fixing bacteria in root nodules replenish soil nitrates naturally',
+              'Their dense canopies release natural fungicides that sterilise the soil',
+              'They absorb heavy metals and turn clay soils into coarse sandy loam',
+            ], correctIndex: 1,
             explanation: 'Legumes host Rhizobium bacteria that convert atmospheric N₂ into usable nitrates.', marks: 1,
           },
         ],
@@ -1303,8 +1648,16 @@ export const ENVIRONMENTAL_MGMT_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Waterborne vs Vector-Borne Disease',
+            heading: 'Waterborne vs Vector-Borne Disease Control',
             summary: 'Cholera spreads via faecal-contaminated drinking water; malaria spreads via female Anopheles mosquito bites.',
+            comparison: {
+              headers: ['Disease', 'Transmission Route', 'Prevention Strategies'],
+              rows: [
+                ['Cholera (bacterial)', 'Waterborne (sewage → drinking water)', 'Piped clean water, latrines, chlorination, boiling'],
+                ['Malaria (protozoan)', 'Vector (female Anopheles mosquito)', 'Insecticide nets, spraying, draining stagnant pools'],
+                ['Dam Trade-offs', 'Stores water & generates HEP', 'Traps silt downstream; creates mosquito pools'],
+              ],
+            },
           },
         ],
         flashcards: [
@@ -1314,7 +1667,12 @@ export const ENVIRONMENTAL_MGMT_UNITS: SyllabusUnit[] = [
           {
             id: 'q_em3_1w', topicId: 'em_2_1', unitId: 'em_u3', difficulty: 'Core',
             question: 'Which intervention directly breaks the cholera transmission cycle?',
-            options: ['Distributing mosquito nets', 'Separating raw sewage from drinking water supplies and chlorinating water', 'Spraying pesticides on wheat', 'Raising chimneys'], correctIndex: 1,
+            options: [
+              'Distributing insecticide-treated mosquito nets to every household',
+              'Separating raw sewage from drinking water and chlorinating supply',
+              'Draining shallow roadside puddles where mosquito larvae develop',
+              'Increasing contour ploughing across neighbouring hill farmland',
+            ], correctIndex: 1,
             explanation: 'Cholera bacteria pass through faecal-oral contaminated water.', marks: 1,
           },
         ],
@@ -1335,8 +1693,13 @@ export const ENVIRONMENTAL_MGMT_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Double-Hulled Tankers & Clean-Up',
+            heading: 'Sustainable Fisheries, El Niño & Oil-Spill Clean-Up',
             summary: 'Chemical dispersants break up surface oil slicks into droplets, though toxic to shallow marine invertebrates; floating booms + skimmers physically recover oil.',
+            points: [
+              'Fishery protection: minimum net mesh size (lets juveniles escape to breed), catch quotas, closed breeding seasons, and Marine Protected Areas.',
+              'El Niño off Peru: weakened trade winds warm surface water → stops cold nutrient upwelling → plankton crashes → anchovies and seabirds collapse.',
+              'Oil spill prevention: MARPOL double-hulled tankers reduce hull-puncture spills; clean-up pairs floating booms, skimmers, and bioremediation.',
+            ],
           },
         ],
         flashcards: [
@@ -1346,7 +1709,12 @@ export const ENVIRONMENTAL_MGMT_UNITS: SyllabusUnit[] = [
           {
             id: 'q_em2_2', topicId: 'em_3_2_ocean', unitId: 'em_u3', difficulty: 'Extended',
             question: 'During an El Niño event off Peru, why do anchovy stocks collapse?',
-            options: ['Warm surface water suppresses cold nutrient upwelling, starving plankton food webs', 'The ocean freezes', 'Salinity drops to zero', 'Trawlers are banned'], correctIndex: 0,
+            options: [
+              'Warm surface water suppresses cold nutrient upwelling, starving plankton',
+              'Stronger cold Humboldt upwelling pushes anchovies down into deep trenches',
+              'Lower ocean surface temperatures prevent phytoplankton photosynthesis',
+              'Heavy monsoon flooding reduces coastal salinity below lethal levels',
+            ], correctIndex: 0,
             explanation: 'Less nitrate/phosphate upwelling reduces phytoplankton and fish biomass.', marks: 2,
           },
         ],
@@ -1377,6 +1745,14 @@ export const ENVIRONMENTAL_MGMT_UNITS: SyllabusUnit[] = [
           {
             heading: 'Critical Distinction in EM Exams',
             summary: 'NEVER blame climate change on the "ozone hole" or CFCs on acid rain—keep the pollutant, atmospheric layer, and impact paired strictly.',
+            comparison: {
+              headers: ['Atmospheric Issue', 'Main Pollutants', 'Key Solution / Treaty'],
+              rows: [
+                ['Acid Rain', 'SO₂ & NOₓ (coal/cars)', 'Flue-gas desulfurisation & catalytic converters'],
+                ['Ozone Depletion', 'CFCs (aerosols/coolants)', 'Montreal Protocol (1987 phase-out)'],
+                ['Enhanced Greenhouse', 'CO₂, CH₄, N₂O', 'Renewables, insulation & Paris Agreement'],
+              ],
+            },
           },
         ],
         flashcards: [
@@ -1392,7 +1768,12 @@ export const ENVIRONMENTAL_MGMT_UNITS: SyllabusUnit[] = [
           {
             id: 'q_em2_3', topicId: 'em_4_1_atm', unitId: 'em_u4', difficulty: 'Core',
             question: 'How does flue-gas desulfurisation reduce acid rain?',
-            options: ['Reacts exhaust SO₂ with limestone/calcium carbonate before chimney release', 'Cools water in rivers', 'Adds lead to petrol', 'Raises chimney height'], correctIndex: 0,
+            options: [
+              'Reacts exhaust SO₂ with limestone slurry before release from the chimney',
+              'Uses catalytic converters to trap carbon dioxide inside the furnace',
+              'Injects cold river water to condense sulfur dioxide into nitrogen gas',
+              'Raises chimney stacks higher so SO₂ breaks down in the stratosphere',
+            ], correctIndex: 0,
             explanation: 'Limestone scrubbers chemically neutralise sulfur dioxide gas.', marks: 2,
           },
         ],
@@ -1413,8 +1794,12 @@ export const ENVIRONMENTAL_MGMT_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Managing Natural Hazards',
+            heading: 'Managing Natural Hazards (Cyclones, Quakes & Drought)',
             summary: 'Why do cyclones lose power over land? They are cut off from warm ocean latent heat evaporation and slowed by land friction.',
+            points: [
+              'Cyclone fuel recipe: sea surface temp >27 °C (to ~50 m depth) + >5° from Equator for Coriolis spin + low wind shear.',
+              'Short-term emergency relief (food, tents, clean water, rescue) must pair with long-term resilience (seismic building codes, storm-surge levees, satellite tracking, drought-tolerant crops).',
+            ],
           },
         ],
         flashcards: [
@@ -1424,7 +1809,12 @@ export const ENVIRONMENTAL_MGMT_UNITS: SyllabusUnit[] = [
           {
             id: 'q_em4_2h', topicId: 'em_4_2_haz', unitId: 'em_u4', difficulty: 'Core',
             question: 'Why do tropical cyclones weaken rapidly after making landfall?',
-            options: ['Cut off from warm ocean moisture/heat energy and slowed by ground friction', 'Over-land Coriolis reverses', 'Ozone increases', 'Tides drop'], correctIndex: 0,
+            options: [
+              'Cut off from warm ocean moisture/heat energy and slowed by land friction',
+              'Lower air pressure over land stops warm air from rising into the eye',
+              'Increased Coriolis force over continents tears the eye wall apart',
+              'Cooler upper-air winds prevent storm clouds from condensing into rain',
+            ], correctIndex: 0,
             explanation: 'Warm tropical ocean evaporation is the engine powering cyclone convection.', marks: 1,
           },
         ],
@@ -1454,8 +1844,20 @@ export const ENVIRONMENTAL_MGMT_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Eliminating Fieldwork Bias',
-            summary: 'Never throw a quadrat randomly by eye—generate random X/Y grid coordinates or walk systematically at set metre intervals along a tape.',
+            heading: 'Carbon Cycle, Conservation & Unbiased Fieldwork Sampling',
+            summary: 'Photosynthesis is the ONLY major biological process removing CO₂ from the atmosphere, while respiration, decomposition, and fossil-fuel combustion all return CO₂ back to the air.',
+            points: [
+              'Random sampling (quadrats): use random number generators for X/Y coordinates to eliminate human eye bias when measuring abundance.',
+              'Systematic sampling (belt transect): sample at fixed intervals along a tape when tracking species change across an environmental gradient.',
+              'Conservation tools: biosphere reserves (core + buffer + sustainable zone), wildlife corridors (reconnecting habitats), seed banks, and CITES trade bans.',
+            ],
+            diagram: {
+              src: '/assets/diagrams/em_carbon_cycle.svg',
+              alt: 'Illustrated carbon cycle showing sun, plants photosynthesis, animals respiration, factory combustion, and fossil fuels',
+              caption: 'Carbon cycle: photosynthesis removes CO₂ while respiration and combustion add it back.',
+            },
+            examinerTip:
+              'Never write "throw a quadrat randomly over your shoulder"—examiners mark that down as biased! Always specify a grid and random number coordinates.',
           },
         ],
         flashcards: [
@@ -1472,13 +1874,23 @@ export const ENVIRONMENTAL_MGMT_UNITS: SyllabusUnit[] = [
           {
             id: 'q_em3_2', topicId: 'em_3_1', unitId: 'em_u5', difficulty: 'Extended',
             question: 'Why does large-scale tropical deforestation cut regional rainfall?',
-            options: ['Fewer trees reduce transpiration, lowering local atmospheric moisture and clouds', 'Roots make ocean tides', 'Soil becomes basalt', 'Nitrogen triples'], correctIndex: 0,
+            options: [
+              'Fewer trees reduce transpiration, lowering local atmospheric moisture',
+              'Bare soil absorbs more incoming heat, raising condensation rates',
+              'Loss of forest roots increases underground aquifer recharge and cloud cover',
+              'Higher surface wind speed keeps rainfall trapped over coastal oceans',
+            ], correctIndex: 0,
             explanation: 'Forest canopies recycle vast moisture back to the air via transpiration.', marks: 2,
           },
           {
             id: 'q_em3_3', topicId: 'em_3_1', unitId: 'em_u5', difficulty: 'Core',
             question: 'How do you remove human bias when placing 10 quadrats in a meadow?',
-            options: ['Throw by eye', 'Place near paths', 'Use a random number generator for grid coordinates', 'Pick tallest flowers'], correctIndex: 2,
+            options: [
+              'Place quadrats near open footpaths for easier species access',
+              'Throw each quadrat over your shoulder across the meadow',
+              'Use a random number generator to pick grid coordinates',
+              'Sample only the patches with the tallest visible vegetation',
+            ], correctIndex: 2,
             explanation: 'Random coordinate pairs prevent unconscious placement bias.', marks: 1,
           },
         ],
@@ -1498,8 +1910,12 @@ export const ENVIRONMENTAL_MGMT_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Resource Pressure',
+            heading: 'Resource Pressure & Sustainable Population Policy',
             summary: 'Both rapid population growth AND rising per-capita consumption in wealthy nations multiply carbon, water, and habitat footprints.',
+            points: [
+              'Carrying capacity: maximum population an ecosystem’s food, clean water, energy, and waste sinks can sustain indefinitely.',
+              'Non-coercive strategies that lower birth rates reliably: girls’ secondary education, maternal/child healthcare (lower infant mortality), voluntary family planning, and state pensions.',
+            ],
           },
         ],
         flashcards: [

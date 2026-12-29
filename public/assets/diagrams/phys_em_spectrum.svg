@@ -1,0 +1,114 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="860" height="390">
+  <defs>
+    <linearGradient id="emGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="17%" stop-color="#f97316"/>
+      <stop offset="33%" stop-color="#facc15"/>
+      <stop offset="50%" stop-color="#22c55e"/>
+      <stop offset="67%" stop-color="#3b82f6"/>
+      <stop offset="84%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#ec4899"/>
+    </linearGradient>
+  </defs>
+  <rect width="860" height="390" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="378" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="24" y="18" width="286" height="32" rx="10" fill="#8b5cf6" stroke="#5b21b6" stroke-width="2"/>
+  <text x="167" y="39" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">THE ELECTROMAGNETIC SPECTRUM</text>
+  <text x="832" y="39" font-family="system-ui, sans-serif" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">ALL TRAVEL AT 3 × 10⁸ m/s IN VACUUM</text>
+
+  <!-- Direction arrows above spectrum -->
+  <line x1="60" y1="74" x2="800" y2="74" stroke="#ef4444" stroke-width="3"/>
+  <polygon points="50,74 64,67 64,81" fill="#ef4444"/>
+  <text x="190" y="66" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#dc2626" text-anchor="middle">← LONGER WAVELENGTH (λ)</text>
+  <polygon points="810,74 796,67 796,81" fill="#7c3aed"/>
+  <text x="670" y="66" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#7c3aed" text-anchor="middle">HIGHER FREQUENCY (f) &amp; ENERGY →</text>
+
+  <!-- Cartoon continuous wave changing wavelength -->
+  <path d="M40,126 C62,88 94,88 116,126 C138,164 170,164 192,126 C210,88 234,88 252,126 C270,164 294,164 312,126 C326,88 344,88 358,126 C372,164 390,164 404,126 C415,88 428,88 438,126 C448,164 461,164 471,126 C479,88 489,88 497,126 C505,164 515,164 523,126 C530,88 538,88 545,126 C552,164 560,164 567,126 C573,88 579,88 585,126 C591,164 597,164 603,126 C608,88 613,88 618,126 C623,164 628,164 633,126 C637,88 642,88 646,126 C650,164 655,164 659,126 C663,88 667,88 671,126 C674,88 678,88 681,126 C684,164 688,164 691,126 C694,88 697,88 700,126 C703,164 706,164 709,126 C712,88 715,88 718,126 C721,164 724,164 727,126 C730,88 733,88 736,126 C739,164 742,164 745,126 C747,88 750,88 752,126 C754,164 757,164 759,126 C761,88 764,88 766,126 C768,164 771,164 773,126 C775,88 778,88 780,126 C782,164 785,164 787,126 C789,88 792,88 794,126 C796,164 799,164 801,126 C803,88 806,88 808,126 C810,164 813,164 815,126"
+        fill="none" stroke="url(#emGrad)" stroke-width="4.5" stroke-linecap="round"/>
+
+  <!-- 7 colourful cartoon band cards -->
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <!-- Radio -->
+    <rect x="28" y="176" width="110" height="148" rx="12" fill="#fee2e2" stroke="#1e293b" stroke-width="2.2"/>
+    <text x="83" y="200" font-size="12" font-weight="800" fill="#991b1b">RADIO</text>
+    <rect x="55" y="218" width="56" height="36" rx="6" fill="#f87171" stroke="#1e293b" stroke-width="2"/>
+    <line x1="66" y1="218" x2="96" y2="202" stroke="#1e293b" stroke-width="2"/>
+    <circle cx="72" cy="236" r="10" fill="#fecaca" stroke="#1e293b" stroke-width="1.6"/>
+    <circle cx="96" cy="232" r="4" fill="#1e293b"/><circle cx="96" cy="242" r="4" fill="#1e293b"/>
+    <text x="83" y="274" font-size="10" font-weight="700" fill="#7f1d1d">TV &amp; Radio</text>
+    <text x="83" y="288" font-size="9.5" font-weight="600" fill="#7f1d1d">broadcasting</text>
+    <text x="83" y="310" font-size="9" font-weight="800" fill="#16a34a">Safe</text>
+
+    <!-- Micro -->
+    <rect x="144" y="176" width="110" height="148" rx="12" fill="#ffedd5" stroke="#1e293b" stroke-width="2.2"/>
+    <text x="199" y="200" font-size="12" font-weight="800" fill="#9a3412">MICRO</text>
+    <rect x="171" y="218" width="56" height="36" rx="6" fill="#fb923c" stroke="#1e293b" stroke-width="2"/>
+    <rect x="178" y="224" width="32" height="24" rx="3" fill="#ffedd5" stroke="#1e293b" stroke-width="1.5"/>
+    <circle cx="218" cy="232" r="3" fill="#1e293b"/><circle cx="218" cy="242" r="3" fill="#1e293b"/>
+    <text x="199" y="274" font-size="10" font-weight="700" fill="#7c2d12">Satellites,</text>
+    <text x="199" y="288" font-size="9.5" font-weight="600" fill="#7c2d12">phones &amp; ovens</text>
+    <text x="199" y="310" font-size="9" font-weight="800" fill="#d97706">Internal heat</text>
+
+    <!-- Infrared -->
+    <rect x="260" y="176" width="110" height="148" rx="12" fill="#fef9c3" stroke="#1e293b" stroke-width="2.2"/>
+    <text x="315" y="200" font-size="12" font-weight="800" fill="#854d0e">INFRARED</text>
+    <rect x="296" y="214" width="38" height="44" rx="8" fill="#facc15" stroke="#1e293b" stroke-width="2"/>
+    <circle cx="315" cy="226" r="4" fill="#ef4444"/><rect x="306" y="236" width="18" height="6" rx="2" fill="#1e293b"/>
+    <text x="315" y="274" font-size="10" font-weight="700" fill="#713f12">Remotes &amp;</text>
+    <text x="315" y="288" font-size="9.5" font-weight="600" fill="#713f12">thermal cameras</text>
+    <text x="315" y="310" font-size="9" font-weight="800" fill="#d97706">Skin burns</text>
+
+    <!-- Visible -->
+    <rect x="376" y="176" width="110" height="148" rx="12" fill="#dcfce7" stroke="#1e293b" stroke-width="2.2"/>
+    <text x="431" y="200" font-size="12" font-weight="800" fill="#166534">VISIBLE</text>
+    <!-- Eye icon -->
+    <path d="M402,236 Q431,210 460,236 Q431,262 402,236 Z" fill="#ffffff" stroke="#1e293b" stroke-width="2"/>
+    <circle cx="431" cy="236" r="9" fill="#22c55e" stroke="#1e293b" stroke-width="1.6"/>
+    <circle cx="431" cy="236" r="4" fill="#0f172a"/>
+    <text x="431" y="274" font-size="10" font-weight="700" fill="#14532d">Vision, cameras</text>
+    <text x="431" y="288" font-size="9.5" font-weight="600" fill="#14532d">&amp; fibre optics</text>
+    <text x="431" y="310" font-size="9" font-weight="800" fill="#16a34a">ROYGBIV</text>
+
+    <!-- UV -->
+    <rect x="492" y="176" width="110" height="148" rx="12" fill="#dbeafe" stroke="#1e293b" stroke-width="2.2"/>
+    <text x="547" y="200" font-size="12" font-weight="800" fill="#1e40af">UV</text>
+    <!-- Sun icon -->
+    <circle cx="547" cy="236" r="14" fill="#fbbf24" stroke="#1e293b" stroke-width="2"/>
+    <g stroke="#f59e0b" stroke-width="2.2" stroke-linecap="round">
+      <line x1="547" y1="214" x2="547" y2="218"/><line x1="547" y1="254" x2="547" y2="258"/>
+      <line x1="525" y1="236" x2="529" y2="236"/><line x1="565" y1="236" x2="569" y2="236"/>
+    </g>
+    <text x="547" y="274" font-size="10" font-weight="700" fill="#1e3a8a">Fluorescence &amp;</text>
+    <text x="547" y="288" font-size="9.5" font-weight="600" fill="#1e3a8a">detecting fakes</text>
+    <text x="547" y="310" font-size="9" font-weight="800" fill="#dc2626">Skin cancer</text>
+
+    <!-- X-ray -->
+    <rect x="608" y="176" width="110" height="148" rx="12" fill="#ede9fe" stroke="#1e293b" stroke-width="2.2"/>
+    <text x="663" y="200" font-size="12" font-weight="800" fill="#5b21b6">X-RAYS</text>
+    <rect x="639" y="216" width="48" height="40" rx="6" fill="#1e293b"/>
+    <rect x="659" y="224" width="8" height="24" rx="3" fill="#e2e8f0"/>
+    <circle cx="658" cy="224" r="4" fill="#e2e8f0"/><circle cx="668" cy="224" r="4" fill="#e2e8f0"/>
+    <circle cx="658" cy="248" r="4" fill="#e2e8f0"/><circle cx="668" cy="248" r="4" fill="#e2e8f0"/>
+    <text x="663" y="274" font-size="10" font-weight="700" fill="#4c1d95">Bone scans &amp;</text>
+    <text x="663" y="288" font-size="9.5" font-weight="600" fill="#4c1d95">airport security</text>
+    <text x="663" y="310" font-size="9" font-weight="800" fill="#dc2626">Cell mutation</text>
+
+    <!-- Gamma -->
+    <rect x="724" y="176" width="108" height="148" rx="12" fill="#fce7f3" stroke="#1e293b" stroke-width="2.2"/>
+    <text x="778" y="200" font-size="12" font-weight="800" fill="#9d174d">GAMMA (γ)</text>
+    <circle cx="778" cy="236" r="17" fill="#fb7185" stroke="#1e293b" stroke-width="2"/>
+    <circle cx="778" cy="236" r="5" fill="#1e293b"/>
+    <text x="778" y="274" font-size="10" font-weight="700" fill="#831843">Sterilising &amp;</text>
+    <text x="778" y="288" font-size="9.5" font-weight="600" fill="#831843">cancer therapy</text>
+    <text x="778" y="310" font-size="9" font-weight="800" fill="#dc2626">Ionising DNA</text>
+  </g>
+
+  <!-- Memory hook -->
+  <rect x="24" y="338" width="812" height="34" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="34" y="344" width="80" height="22" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <text x="74" y="359" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">MEMORY</text>
+  <text x="128" y="359" font-family="system-ui, sans-serif" font-size="11.5" font-weight="700" fill="#334155">Rich Men In Vegas Use X-ray Glasses  ·  Remember: v = f × λ (speed of light stays constant in vacuum!)</text>
+</svg>

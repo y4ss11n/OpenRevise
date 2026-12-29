@@ -445,6 +445,314 @@
         "createdAt",
         "updatedAt"
       ]
+    },
+    "UserPreferences": {
+      "title": "UserPreferences",
+      "description": "Synced user study preferences including enrolled subjects, per-subject boards, grade level, and theme pattern.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "gradeLevel": {
+          "type": "string",
+          "enum": ["9", "10", "11"]
+        },
+        "bgPattern": {
+          "type": "string",
+          "enum": ["dots", "grid", "aura", "clean"]
+        },
+        "activeSubject": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[a-z_]+$"
+        },
+        "enrolledSubjectsCsv": {
+          "type": "string",
+          "maxLength": 400,
+          "pattern": "^[a-z_]+(,[a-z_]+)*$"
+        },
+        "subjectBoardsJson": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "onboardingComplete": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "gradeLevel",
+        "bgPattern",
+        "activeSubject",
+        "enrolledSubjectsCsv",
+        "subjectBoardsJson",
+        "onboardingComplete",
+        "updatedAt"
+      ]
+    },
+    "PlannerTaskEntry": {
+      "title": "PlannerTaskEntry",
+      "description": "Owner-only study planner revision task synced across devices.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectKey": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[a-z_]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^(\\d{4}-\\d{2}-\\d{2})?$"
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["high", "normal"]
+        },
+        "completed": {
+          "type": "boolean"
+        },
+        "createdAtMs": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "id",
+        "subjectKey",
+        "title",
+        "dueDate",
+        "priority",
+        "completed",
+        "createdAtMs",
+        "updatedAt"
+      ]
+    },
+    "PlannerExamEntry": {
+      "title": "PlannerExamEntry",
+      "description": "Owner-only upcoming exam countdown entry synced across devices.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "subjectKey": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[a-z_]+$"
+        },
+        "paperLabel": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "examDate": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "id",
+        "subjectKey",
+        "paperLabel",
+        "examDate",
+        "updatedAt"
+      ]
+    },
+    "FlashcardReview": {
+      "title": "FlashcardReview",
+      "description": "Owner-only SM-2 spaced repetition review state and mastery flag for a flashcard.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "cardId": {
+          "type": "string",
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "topicId": {
+          "type": "string",
+          "maxLength": 48,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "ease": {
+          "type": "integer",
+          "description": "Ease factor multiplied by 100 (130 to 350)."
+        },
+        "intervalDays": {
+          "type": "integer"
+        },
+        "reps": {
+          "type": "integer"
+        },
+        "lapses": {
+          "type": "integer"
+        },
+        "dueDate": {
+          "type": "string",
+          "maxLength": 20,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "lastRating": {
+          "type": "string",
+          "enum": ["again", "hard", "good", "easy"]
+        },
+        "mastered": {
+          "type": "boolean"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "cardId",
+        "topicId",
+        "ease",
+        "intervalDays",
+        "reps",
+        "lapses",
+        "dueDate",
+        "lastRating",
+        "mastered",
+        "updatedAt"
+      ]
+    },
+    "PaperAttempt": {
+      "title": "PaperAttempt",
+      "description": "Owner-only completed or in-progress past paper log with marks and estimated IGCSE grade.",
+      "type": "object",
+      "properties": {
+        "userId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "id": {
+          "type": "string",
+          "maxLength": 96,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "board": {
+          "type": "string",
+          "enum": ["CAIE", "EDX"]
+        },
+        "subjectKey": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^[a-z_]+$"
+        },
+        "subjectCode": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12
+        },
+        "paper": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "year": {
+          "type": "integer"
+        },
+        "series": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "variant": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 16
+        },
+        "status": {
+          "type": "string",
+          "enum": ["completed", "in_progress"]
+        },
+        "score": {
+          "type": "integer"
+        },
+        "maxScore": {
+          "type": "integer"
+        },
+        "grade": {
+          "type": "string",
+          "maxLength": 4
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 400
+        },
+        "completedAtMs": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "userId",
+        "id",
+        "board",
+        "subjectKey",
+        "subjectCode",
+        "paper",
+        "year",
+        "series",
+        "variant",
+        "status",
+        "score",
+        "maxScore",
+        "grade",
+        "notes",
+        "completedAtMs",
+        "updatedAt"
+      ]
     }
   },
   "firestore": {
@@ -459,6 +767,26 @@
     "/users/{userId}/mistakes/{mistakeId}": {
       "schema": { "$ref": "#/entities/MistakeEntry" },
       "description": "Owner-only mistake notebook entries."
+    },
+    "/users/{userId}/preferences/{prefId}": {
+      "schema": { "$ref": "#/entities/UserPreferences" },
+      "description": "Owner-only synced study preferences singleton (settings)."
+    },
+    "/users/{userId}/plannerTasks/{taskId}": {
+      "schema": { "$ref": "#/entities/PlannerTaskEntry" },
+      "description": "Owner-only study planner tasks synced across devices."
+    },
+    "/users/{userId}/plannerExams/{examId}": {
+      "schema": { "$ref": "#/entities/PlannerExamEntry" },
+      "description": "Owner-only exam countdown dates synced across devices."
+    },
+    "/users/{userId}/flashcardReviews/{cardId}": {
+      "schema": { "$ref": "#/entities/FlashcardReview" },
+      "description": "Owner-only spaced repetition flashcard review state and mastery flag."
+    },
+    "/users/{userId}/paperAttempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/PaperAttempt" },
+      "description": "Owner-only past paper completion tracker, scores, and grade estimates."
     },
     "/leaderboard/{userId}": {
       "schema": { "$ref": "#/entities/LeaderboardEntry" },

@@ -1,0 +1,99 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470">
+  <rect width="860" height="470" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="458" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header ribbon -->
+  <rect x="24" y="18" width="356" height="32" rx="10" fill="#10b981" stroke="#065f46" stroke-width="2"/>
+  <text x="202" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.4">ALVEOLUS &amp; BREATHING MECHANISM</text>
+  <text x="832" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">IGCSE BIOLOGY</text>
+
+  <!-- Left: Alveolus Gas Exchange -->
+  <g transform="translate(26, 68)">
+    <rect x="0" y="0" width="424" height="338" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <text x="212" y="24" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">GAS EXCHANGE IN ONE ALVEOLUS</text>
+
+    <!-- Bronchiole stem + Alveolus air sac -->
+    <path d="M174,44 L174,98 C98,108 92,226 174,242 C256,258 312,188 286,126 C272,96 240,94 226,98 L226,44 Z" fill="#fef3c7" stroke="#1e293b" stroke-width="3"/>
+    <text x="200" y="66" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#92400e" text-anchor="middle">AIR IN/OUT</text>
+    <text x="200" y="156" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#78350f" text-anchor="middle">ALVEOLUS</text>
+    <text x="200" y="172" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#92400e" text-anchor="middle">(high O₂, low CO₂)</text>
+
+    <!-- Curved Capillary wrapped underneath -->
+    <path d="M36,246 C86,296 290,308 378,236" fill="none" stroke="#1e293b" stroke-width="38" stroke-linecap="round"/>
+    <path d="M36,246 C86,296 290,308 378,236" fill="none" stroke="#dc2626" stroke-width="32" stroke-linecap="round"/>
+    <!-- Left half deoxygenated blue fade -->
+    <path d="M36,246 C72,282 130,296 198,292" fill="none" stroke="#2563eb" stroke-width="32" stroke-linecap="round"/>
+
+    <!-- Red Blood Cells inside capillary -->
+    <ellipse cx="86" cy="272" rx="11" ry="7" fill="#60a5fa" stroke="#1e3a8a" stroke-width="1.5" transform="rotate(24 86 272)"/>
+    <ellipse cx="144" cy="288" rx="11" ry="7" fill="#60a5fa" stroke="#1e3a8a" stroke-width="1.5" transform="rotate(8 144 288)"/>
+    <ellipse cx="262" cy="284" rx="11" ry="7" fill="#fca5a5" stroke="#7f1d1d" stroke-width="1.5" transform="rotate(-12 262 284)"/>
+    <ellipse cx="328" cy="264" rx="11" ry="7" fill="#fca5a5" stroke="#7f1d1d" stroke-width="1.5" transform="rotate(-28 328 264)"/>
+
+    <!-- O2 arrow IN to blood -->
+    <path d="M222,198 L244,256" stroke="#16a34a" stroke-width="3.5" stroke-linecap="round"/>
+    <polygon points="247,263 237,252 250,247" fill="#16a34a"/>
+    <rect x="242" y="198" width="60" height="22" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="272" y="213" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">O₂ IN</text>
+
+    <!-- CO2 arrow OUT of blood -->
+    <path d="M168,262 L176,204" stroke="#7c3aed" stroke-width="3.5" stroke-linecap="round"/>
+    <polygon points="177,196 170,208 183,209" fill="#7c3aed"/>
+    <rect x="92" y="198" width="68" height="22" rx="6" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.5"/>
+    <text x="126" y="213" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#5b21b6" text-anchor="middle">CO₂ OUT</text>
+
+    <text x="58" y="218" font-family="system-ui, sans-serif" font-size="8.6" font-weight="800" fill="#1e40af" text-anchor="middle">Low O₂</text>
+    <text x="366" y="202" font-family="system-ui, sans-serif" font-size="8.6" font-weight="800" fill="#991b1b" text-anchor="middle">High O₂</text>
+
+    <!-- Bottom pill -->
+    <rect x="18" y="302" width="388" height="26" rx="8" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="212" y="319" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#1e3a8a" text-anchor="middle">Huge SA · Moist lining · 1-cell thick walls · Steep diffusion gradient</text>
+  </g>
+
+  <!-- Right: Inhalation vs Exhalation cards -->
+  <g transform="translate(466, 68)">
+    <rect x="0" y="0" width="368" height="162" rx="16" fill="#dcfce7" stroke="#86efac" stroke-width="2"/>
+    <rect x="16" y="12" width="132" height="24" rx="7" fill="#16a34a"/>
+    <text x="82" y="28" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">INHALATION (BREATHE IN)</text>
+
+    <!-- Expanding chest icon -->
+    <ellipse cx="64" cy="96" rx="36" ry="42" fill="#bbf7d0" stroke="#15803d" stroke-width="2.2" stroke-dasharray="4 3"/>
+    <path d="M64,54 L64,42 M26,96 L14,96 M102,96 L114,96 M64,138 L64,150" stroke="#15803d" stroke-width="2.2"/>
+    <text x="64" y="94" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#14532d" text-anchor="middle">VOLUME</text>
+    <text x="64" y="106" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#15803d" text-anchor="middle">UP ↑</text>
+
+    <g transform="translate(126, 46)">
+      <text x="0" y="16" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#14532d">• External intercostals CONTRACT</text>
+      <text x="0" y="34" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#14532d">• Ribs move UP and OUT</text>
+      <text x="0" y="52" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#14532d">• Diaphragm CONTRACTS &amp; FLATTENS</text>
+      <text x="0" y="70" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#14532d">• Thorax pressure FALLS below air</text>
+      <text x="0" y="88" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#15803d">→ Air rushes INTO lungs!</text>
+    </g>
+  </g>
+
+  <g transform="translate(466, 244)">
+    <rect x="0" y="0" width="368" height="162" rx="16" fill="#ffedd5" stroke="#fdba74" stroke-width="2"/>
+    <rect x="16" y="12" width="142" height="24" rx="7" fill="#ea580c"/>
+    <text x="87" y="28" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">EXHALATION (BREATHE OUT)</text>
+
+    <!-- Shrinking chest icon -->
+    <ellipse cx="64" cy="96" rx="28" ry="34" fill="#fed7aa" stroke="#c2410c" stroke-width="2.2"/>
+    <path d="M64,46 L64,58 M16,96 L30,96 M112,96 L98,96 M64,146 L64,134" stroke="#c2410c" stroke-width="2.2"/>
+    <text x="64" y="94" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#7c2d12" text-anchor="middle">VOLUME</text>
+    <text x="64" y="106" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#c2410c" text-anchor="middle">DOWN ↓</text>
+
+    <g transform="translate(126, 46)">
+      <text x="0" y="16" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#7c2d12">• External intercostals RELAX</text>
+      <text x="0" y="34" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#7c2d12">• Ribs drop DOWN and IN</text>
+      <text x="0" y="52" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#7c2d12">• Diaphragm RELAXES (domes UP)</text>
+      <text x="0" y="70" font-family="system-ui, sans-serif" font-size="10" font-weight="700" fill="#7c2d12">• Thorax pressure RISES above air</text>
+      <text x="0" y="88" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#c2410c">→ Air pushed OUT of lungs!</text>
+    </g>
+  </g>
+
+  <!-- KEY TIP -->
+  <rect x="24" y="418" width="812" height="34" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="34" y="424" width="66" height="22" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <text x="67" y="439" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">KEY TIP</text>
+  <text x="112" y="439" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Exhaled air still has ~16% O₂ (vs 21% inhaled), ~4% CO₂ (vs 0.04%), and is warmer &amp; saturated with water vapour!</text>
+</svg>

@@ -1,0 +1,146 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470">
+  <rect width="860" height="470" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="458" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header ribbon -->
+  <rect x="24" y="18" width="386" height="32" rx="10" fill="#10b981" stroke="#065f46" stroke-width="2"/>
+  <text x="217" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.4">REFLEX ARC, EYE &amp; HOMEOSTASIS</text>
+  <text x="832" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">IGCSE BIOLOGY</text>
+
+  <!-- Top Strip: Reflex Arc Pathway -->
+  <g transform="translate(26, 68)">
+    <rect x="0" y="0" width="808" height="128" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <text x="18" y="23" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#1e3a8a">REFLEX ARC (AUTOMATIC, FAST, PROTECTS THE BODY — BYPASSES BRAIN)</text>
+
+    <g transform="translate(16, 36)">
+      <rect x="0" y="0" width="94" height="74" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+      <text x="47" y="24" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#991b1b" text-anchor="middle">STIMULUS</text>
+      <text x="47" y="42" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#7f1d1d" text-anchor="middle">Hot pan /</text>
+      <text x="47" y="54" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#7f1d1d" text-anchor="middle">sharp pin</text>
+
+      <path d="M96,37 L110,37" stroke="#334155" stroke-width="2.5"/>
+      <polygon points="114,37 106,32 106,42" fill="#334155"/>
+
+      <rect x="116" y="0" width="94" height="74" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
+      <text x="163" y="24" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#9a3412" text-anchor="middle">RECEPTOR</text>
+      <text x="163" y="42" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#7c2d12" text-anchor="middle">Detects &amp;</text>
+      <text x="163" y="54" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#7c2d12" text-anchor="middle">fires impulse</text>
+
+      <path d="M212,37 L226,37" stroke="#334155" stroke-width="2.5"/>
+      <polygon points="230,37 222,32 222,42" fill="#334155"/>
+
+      <rect x="232" y="0" width="98" height="74" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+      <text x="281" y="24" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#92400e" text-anchor="middle">SENSORY</text>
+      <text x="281" y="36" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#92400e" text-anchor="middle">NEURONE</text>
+      <text x="281" y="54" font-family="system-ui, sans-serif" font-size="7.8" font-weight="600" fill="#78350f" text-anchor="middle">→ Spinal cord</text>
+
+      <path d="M332,37 L346,37" stroke="#334155" stroke-width="2.5"/>
+      <polygon points="350,37 342,32 342,42" fill="#334155"/>
+
+      <rect x="352" y="0" width="98" height="74" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.8"/>
+      <text x="401" y="24" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#5b21b6" text-anchor="middle">RELAY</text>
+      <text x="401" y="36" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#5b21b6" text-anchor="middle">NEURONE</text>
+      <text x="401" y="54" font-family="system-ui, sans-serif" font-size="7.8" font-weight="600" fill="#4c1d95" text-anchor="middle">Inside CNS</text>
+
+      <path d="M452,37 L466,37" stroke="#334155" stroke-width="2.5"/>
+      <polygon points="470,37 462,32 462,42" fill="#334155"/>
+
+      <rect x="472" y="0" width="98" height="74" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="521" y="24" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#1e40af" text-anchor="middle">MOTOR</text>
+      <text x="521" y="36" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#1e40af" text-anchor="middle">NEURONE</text>
+      <text x="521" y="54" font-family="system-ui, sans-serif" font-size="7.8" font-weight="600" fill="#1e3a8a" text-anchor="middle">Away from CNS</text>
+
+      <path d="M572,37 L586,37" stroke="#334155" stroke-width="2.5"/>
+      <polygon points="590,37 582,32 582,42" fill="#334155"/>
+
+      <rect x="592" y="0" width="90" height="74" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+      <text x="637" y="24" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#166534" text-anchor="middle">EFFECTOR</text>
+      <text x="637" y="42" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#14532d" text-anchor="middle">Muscle or</text>
+      <text x="637" y="54" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#14532d" text-anchor="middle">gland</text>
+
+      <path d="M684,37 L696,37" stroke="#334155" stroke-width="2.5"/>
+      <polygon points="700,37 692,32 692,42" fill="#334155"/>
+
+      <rect x="702" y="0" width="74" height="74" rx="10" fill="#10b981" stroke="#065f46" stroke-width="1.8"/>
+      <text x="739" y="34" font-family="system-ui, sans-serif" font-size="8.6" font-weight="800" fill="#ffffff" text-anchor="middle">PULL</text>
+      <text x="739" y="48" font-family="system-ui, sans-serif" font-size="8.6" font-weight="800" fill="#ffffff" text-anchor="middle">AWAY!</text>
+    </g>
+  </g>
+
+  <!-- Bottom Left: Eye Structure Cartoon -->
+  <g transform="translate(26, 212)">
+    <rect x="0" y="0" width="424" height="194" rx="16" fill="#fefce8" stroke="#fde047" stroke-width="2"/>
+    <text x="18" y="23" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#854d0e">THE HUMAN EYE (LIGHT FOCUSING)</text>
+
+    <!-- Eyeball circle -->
+    <circle cx="192" cy="110" r="68" fill="#ffffff" stroke="#1e293b" stroke-width="3"/>
+    <!-- Cornea bulge -->
+    <path d="M128,84 C112,96 112,124 128,136" fill="#e0f2fe" stroke="#0284c7" stroke-width="3"/>
+    <!-- Iris -->
+    <line x1="138" y1="68" x2="138" y2="95" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>
+    <line x1="138" y1="125" x2="138" y2="152" stroke="#10b981" stroke-width="6" stroke-linecap="round"/>
+    <!-- Lens -->
+    <ellipse cx="156" cy="110" rx="12" ry="26" fill="#bae6fd" stroke="#0369a1" stroke-width="2.2"/>
+    <!-- Retina back arc -->
+    <path d="M242,68 A68,68 0 0,1 242,152" fill="none" stroke="#f59e0b" stroke-width="5"/>
+    <!-- Optic nerve -->
+    <path d="M258,104 L288,104 L288,118 L258,118" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+    <!-- Light rays converging onto retina -->
+    <path d="M88,92 L156,98 L254,110" fill="none" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="4 3"/>
+    <path d="M88,128 L156,122 L254,110" fill="none" stroke="#ef4444" stroke-width="1.8" stroke-dasharray="4 3"/>
+
+    <!-- Labels -->
+    <text x="16" y="64" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#0369a1">CORNEA</text>
+    <text x="16" y="76" font-family="system-ui, sans-serif" font-size="7.8" font-weight="600" fill="#475569">Bends light in</text>
+    <line x1="76" y1="68" x2="116" y2="96" stroke="#0284c7" stroke-width="1.5"/>
+
+    <text x="16" y="150" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#047857">IRIS / PUPIL</text>
+    <text x="16" y="162" font-family="system-ui, sans-serif" font-size="7.8" font-weight="600" fill="#475569">Controls light</text>
+    <line x1="88" y1="146" x2="134" y2="138" stroke="#10b981" stroke-width="1.5"/>
+
+    <rect x="296" y="42" width="114" height="44" rx="8" fill="#fef3c7" stroke="#d97706" stroke-width="1.5"/>
+    <text x="353" y="59" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#92400e" text-anchor="middle">RETINA (RODS/CONES)</text>
+    <text x="353" y="73" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#78350f" text-anchor="middle">Light → impulses</text>
+
+    <rect x="296" y="96" width="114" height="36" rx="8" fill="#ffffff" stroke="#64748b" stroke-width="1.5"/>
+    <text x="353" y="112" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#334155" text-anchor="middle">OPTIC NERVE</text>
+    <text x="353" y="124" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#475569" text-anchor="middle">To the brain</text>
+
+    <rect x="296" y="142" width="114" height="38" rx="8" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="353" y="158" font-family="system-ui, sans-serif" font-size="8.6" font-weight="800" fill="#1e40af" text-anchor="middle">NEAR = FAT LENS</text>
+    <text x="353" y="170" font-family="system-ui, sans-serif" font-size="8.6" font-weight="800" fill="#1e40af" text-anchor="middle">FAR = THIN LENS</text>
+  </g>
+
+  <!-- Bottom Right: Blood Glucose Homeostasis -->
+  <g transform="translate(466, 212)">
+    <rect x="0" y="0" width="368" height="194" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+    <text x="184" y="23" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#166534" text-anchor="middle">BLOOD GLUCOSE NEGATIVE FEEDBACK</text>
+
+    <!-- High Glucose path -->
+    <rect x="18" y="38" width="154" height="62" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="95" y="56" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#991b1b" text-anchor="middle">TOO HIGH (after meal)</text>
+    <text x="95" y="72" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="#7f1d1d" text-anchor="middle">Pancreas → INSULIN</text>
+    <text x="95" y="86" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#7f1d1d" text-anchor="middle">Glucose → glycogen (liver)</text>
+
+    <!-- Low Glucose path -->
+    <rect x="196" y="38" width="154" height="62" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+    <text x="273" y="56" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#1e40af" text-anchor="middle">TOO LOW (fasting)</text>
+    <text x="273" y="72" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="#1e3a8a" text-anchor="middle">Pancreas → GLUCAGON</text>
+    <text x="273" y="86" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#1e3a8a" text-anchor="middle">Glycogen → glucose (blood)</text>
+
+    <!-- Normal pill -->
+    <rect x="86" y="114" width="196" height="30" rx="15" fill="#10b981" stroke="#065f46" stroke-width="2"/>
+    <text x="184" y="133" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">✓ NORMAL SET POINT</text>
+
+    <path d="M95,100 L122,114 M273,100 L246,114" stroke="#16a34a" stroke-width="2.2"/>
+
+    <rect x="18" y="152" width="332" height="30" rx="8" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+    <text x="184" y="171" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="#166534" text-anchor="middle">Hot skin: Vasodilation + Sweat  |  Cold skin: Vasoconstriction + Shiver</text>
+  </g>
+
+  <!-- KEY TIP -->
+  <rect x="24" y="418" width="812" height="34" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="34" y="424" width="66" height="22" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <text x="67" y="439" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">KEY TIP</text>
+  <text x="112" y="439" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Nervous signals = FAST electrical impulses (short-lived). Hormones = SLOWER chemicals in blood plasma (longer-lasting).</text>
+</svg>

@@ -4,7 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#0e5a50" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="OpenRevise" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/pwa-192x192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
     <title>OpenRevise – Free IGCSE &amp; Edexcel Study Platform</title>
     <meta
       name="description"
@@ -18,25 +24,40 @@
       property="og:description"
       content="Free revision notes, flashcards, quizzes, inline past papers, and community study sheets for Cambridge IGCSE/O Level and Pearson Edexcel students."
     />
+    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="OpenRevise – Free IGCSE &amp; Edexcel notes, flashcards, and past papers" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="OpenRevise – Free IGCSE &amp; Edexcel Study Platform" />
     <meta
       name="twitter:description"
       content="Free revision notes, flashcards, quizzes, inline past papers, and community study sheets for Cambridge IGCSE/O Level and Pearson Edexcel students."
     />
+    <meta name="twitter:image" content="/og-image.jpg" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "OpenRevise",
-        "applicationCategory": "EducationalApplication",
-        "operatingSystem": "All",
-        "description": "Free revision notes, flashcards, quizzes, inline past papers, and community study sheets for Cambridge IGCSE/O Level and Pearson Edexcel students.",
-        "offers": {
-          "@type": "Offer",
-          "price": "0",
-          "priceCurrency": "USD"
-        }
+        "@graph": [
+          {
+            "@type": "WebApplication",
+            "name": "OpenRevise",
+            "applicationCategory": "EducationalApplication",
+            "operatingSystem": "All",
+            "description": "Free revision notes, spaced-repetition flashcards, quizzes, inline past papers, and community study sheets for Cambridge IGCSE/O Level and Pearson Edexcel students.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "USD"
+            }
+          },
+          {
+            "@type": "EducationalOrganization",
+            "name": "OpenRevise",
+            "description": "Independent free revision platform for Cambridge CAIE and Pearson Edexcel IGCSE/O Level students."
+          }
+        ]
       }
     </script>
     <script>
@@ -52,6 +73,16 @@
           ogUrl.setAttribute('property', 'og:url');
           ogUrl.content = url;
           document.head.appendChild(ogUrl);
+
+          var absImg = window.location.origin + '/og-image.jpg';
+          var ogImg = document.querySelector('meta[property="og:image"]');
+          if (ogImg) ogImg.setAttribute('content', absImg);
+          var twImg = document.querySelector('meta[name="twitter:image"]');
+          if (twImg) twImg.setAttribute('content', absImg);
+
+          if (localStorage.getItem('openrevise_dark_mode_v1') === 'true') {
+            document.documentElement.classList.add('dark');
+          }
         } catch (e) {
           // ignore
         }

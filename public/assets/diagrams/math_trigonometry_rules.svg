@@ -1,0 +1,55 @@
+<svg width="960" height="440" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif">
+  <rect width="960" height="440" fill="#ffffff"/>
+  <text x="48" y="42" font-size="20" font-weight="800" fill="#0b221e">Trigonometry Formula Reference</text>
+  <text x="48" y="64" font-size="12" fill="#475569">IGCSE Mathematics · SOH CAH TOA, Pythagoras, Sine Rule &amp; Cosine Rule</text>
+
+  <!-- LEFT: RIGHT-ANGLED TRIANGLE -->
+  <text x="256" y="102" text-anchor="middle" font-size="15.5" font-weight="800" fill="#0e5a50">Right-Angled Triangle</text>
+  <polygon points="108,274 378,274 108,128" fill="#f0fdfa" stroke="#0e5a50" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Right angle mark -->
+  <polyline points="108,252 130,252 130,274" fill="none" stroke="#0b221e" stroke-width="2"/>
+  <!-- Angle theta arc at bottom right (378, 274) -->
+  <path d="M332,274 A46,46 0 0 1 338,252" fill="none" stroke="#d97706" stroke-width="2.4"/>
+  <text x="322" y="266" text-anchor="end" font-size="15" font-weight="800" fill="#b45309">θ</text>
+
+  <!-- Exact side labels relative to θ -->
+  <text x="94" y="206" text-anchor="end" font-size="13" font-weight="700" fill="#0f766e">Opposite (O)</text>
+  <text x="243" y="295" text-anchor="middle" font-size="13" font-weight="700" fill="#334155">Adjacent (A)</text>
+  <text x="262" y="188" text-anchor="middle" font-size="13" font-weight="800" fill="#0e5a50" transform="rotate(28.4 262 188)">Hypotenuse (H)</text>
+
+  <!-- Formula card -->
+  <rect x="64" y="316" width="384" height="96" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="132" y="352" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0e5a50">sin θ = O / H</text>
+  <text x="256" y="352" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0e5a50">cos θ = A / H</text>
+  <text x="380" y="352" text-anchor="middle" font-size="13.5" font-weight="800" fill="#0e5a50">tan θ = O / A</text>
+  <line x1="88" y1="368" x2="424" y2="368" stroke="#e2e8f0" stroke-width="1.4"/>
+  <text x="256" y="394" text-anchor="middle" font-size="13.5" font-weight="700" fill="#1e293b">Pythagoras:  a² + b² = c²   (c = Hypotenuse)</text>
+
+  <!-- Divider -->
+  <line x1="480" y1="90" x2="480" y2="412" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- RIGHT: NON-RIGHT TRIANGLE (STRICTLY OPPOSITE A↔a, B↔b, C↔c!) -->
+  <text x="710" y="102" text-anchor="middle" font-size="15.5" font-weight="800" fill="#0e5a50">Non-Right Triangle (Any Triangle)</text>
+  <!-- Vertices: A=(554,274), B=(864,274), C=(688,128) -->
+  <polygon points="554,274 864,274 688,128" fill="#f0fdfa" stroke="#0e5a50" stroke-width="3" stroke-linejoin="round"/>
+  <!-- Angle arcs -->
+  <path d="M582,274 A28,28 0 0 0 573,253" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <path d="M834,274 A30,30 0 0 1 841,255" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <path d="M672,141 A21,21 0 0 0 704,141" fill="none" stroke="#0f766e" stroke-width="2"/>
+
+  <!-- Vertex labels -->
+  <text x="536" y="282" text-anchor="end" font-size="16" font-weight="800" fill="#0b221e">A</text>
+  <text x="882" y="282" text-anchor="start" font-size="16" font-weight="800" fill="#0b221e">B</text>
+  <text x="688" y="118" text-anchor="middle" font-size="16" font-weight="800" fill="#0b221e">C</text>
+
+  <!-- STRICT opposite side labels: a is opposite A (side BC), b is opposite B (side AC), c is opposite C (side AB) -->
+  <text x="790" y="192" text-anchor="start" font-size="15" font-weight="800" fill="#d97706">a</text>
+  <text x="606" y="192" text-anchor="end" font-size="15" font-weight="800" fill="#d97706">b</text>
+  <text x="709" y="297" text-anchor="middle" font-size="15" font-weight="800" fill="#d97706">c</text>
+
+  <!-- Formula card -->
+  <rect x="514" y="316" width="392" height="96" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="710" y="344" text-anchor="middle" font-size="13" font-weight="800" fill="#0e5a50">Sine Rule:   a / sin A  =  b / sin B  =  c / sin C</text>
+  <text x="710" y="371" text-anchor="middle" font-size="13" font-weight="800" fill="#0e5a50">Cosine Rule:   a² = b² + c² - 2bc cos A</text>
+  <text x="710" y="397" text-anchor="middle" font-size="13" font-weight="700" fill="#1e293b">Area = ½ a b sin C   (angle C between a &amp; b)</text>
+</svg>

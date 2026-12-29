@@ -1,0 +1,87 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470">
+  <rect width="860" height="470" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="458" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="24" y="18" width="386" height="32" rx="10" fill="#0284c7" stroke="#075985" stroke-width="2"/>
+  <text x="217" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.4">LIFE CYCLE OF A STAR &amp; REDSHIFT</text>
+  <text x="832" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">IGCSE PHYSICS</text>
+
+  <!-- Top: Star Life Cycle Flow -->
+  <g transform="translate(26, 68)">
+    <rect x="0" y="0" width="808" height="208" rx="16" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+    <text x="18" y="24" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#38bdf8">LIFE CYCLE OF STARS (DEPENDS ON INITIAL MASS!)</text>
+
+    <!-- Nebula -> Protostar -> Main Sequence -->
+    <g transform="translate(18, 58)">
+      <ellipse cx="48" cy="48" rx="44" ry="30" fill="#6d28d9" stroke="#c4b5fd" stroke-width="2"/>
+      <text x="48" y="52" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">NEBULA</text>
+      <path d="M94,48 L112,48" stroke="#94a3b8" stroke-width="2.5"/>
+      <polygon points="116,48 108,43 108,53" fill="#94a3b8"/>
+
+      <circle cx="154" cy="48" r="28" fill="#ea580c" stroke="#fed7aa" stroke-width="2"/>
+      <text x="154" y="51" font-family="system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#ffffff" text-anchor="middle">PROTOSTAR</text>
+      <path d="M184,48 L202,48" stroke="#94a3b8" stroke-width="2.5"/>
+      <polygon points="206,48 198,43 198,53" fill="#94a3b8"/>
+
+      <circle cx="252" cy="48" r="36" fill="#facc15" stroke="#fef08a" stroke-width="3"/>
+      <text x="252" y="45" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800" fill="#78350f" text-anchor="middle">MAIN</text>
+      <text x="252" y="56" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800" fill="#78350f" text-anchor="middle">SEQUENCE</text>
+      <text x="252" y="100" font-family="system-ui, sans-serif" font-size="7.8" font-weight="700" fill="#fde047" text-anchor="middle">(like our Sun)</text>
+
+      <!-- Branch Up: Sun-like star -->
+      <path d="M292,34 L344,12" stroke="#fde047" stroke-width="2.5"/>
+      <rect x="348" y="-12" width="110" height="44" rx="10" fill="#dc2626" stroke="#fca5a5" stroke-width="2"/>
+      <text x="403" y="14" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#ffffff" text-anchor="middle">RED GIANT</text>
+      <path d="M460,10 L482,10" stroke="#94a3b8" stroke-width="2.2"/>
+      <rect x="486" y="-12" width="128" height="44" rx="10" fill="#0284c7" stroke="#bae6fd" stroke-width="2"/>
+      <text x="550" y="14" font-family="system-ui, sans-serif" font-size="8.4" font-weight="800" fill="#ffffff" text-anchor="middle">PLANETARY NEBULA</text>
+      <path d="M616,10 L638,10" stroke="#94a3b8" stroke-width="2.2"/>
+      <rect x="642" y="-12" width="124" height="44" rx="10" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
+      <text x="704" y="14" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#0f172a" text-anchor="middle">WHITE DWARF</text>
+
+      <!-- Branch Down: Massive star -->
+      <path d="M292,64 L344,88" stroke="#38bdf8" stroke-width="2.5"/>
+      <rect x="348" y="68" width="110" height="44" rx="10" fill="#9a3412" stroke="#fdba74" stroke-width="2"/>
+      <text x="403" y="88" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800" fill="#ffffff" text-anchor="middle">RED</text>
+      <text x="403" y="100" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800" fill="#ffffff" text-anchor="middle">SUPERGIANT</text>
+      <path d="M460,90 L482,90" stroke="#94a3b8" stroke-width="2.2"/>
+      <rect x="486" y="68" width="128" height="44" rx="10" fill="#f59e0b" stroke="#fef3c7" stroke-width="2"/>
+      <text x="550" y="94" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#0f172a" text-anchor="middle">SUPERNOVA 💥</text>
+      <path d="M616,90 L638,90" stroke="#94a3b8" stroke-width="2.2"/>
+      <rect x="642" y="68" width="124" height="44" rx="10" fill="#334155" stroke="#38bdf8" stroke-width="2"/>
+      <text x="704" y="88" font-family="system-ui, sans-serif" font-size="8" font-weight="800" fill="#e0f2fe" text-anchor="middle">NEUTRON STAR</text>
+      <text x="704" y="101" font-family="system-ui, sans-serif" font-size="8" font-weight="800" fill="#94a3b8" text-anchor="middle">or BLACK HOLE</text>
+    </g>
+    <text x="404" y="196" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="#cbd5e1" text-anchor="middle">Main sequence = stable balance: outward radiation pressure (H → He fusion) = inward gravity!</text>
+  </g>
+
+  <!-- Bottom: Redshift & Big Bang -->
+  <g transform="translate(26, 290)">
+    <rect x="0" y="0" width="394" height="116" rx="16" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+    <text x="18" y="23" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#991b1b">REDSHIFT (GALAXIES MOVING AWAY)</text>
+    <!-- Spectrum shift -->
+    <rect x="24" y="38" width="346" height="22" rx="4" fill="#dbeafe" stroke="#64748b" stroke-width="1.2"/>
+    <line x1="92" y1="38" x2="92" y2="60" stroke="#0f172a" stroke-width="4"/>
+    <line x1="176" y1="38" x2="176" y2="60" stroke="#0f172a" stroke-width="4"/>
+    <text x="356" y="53" font-family="system-ui, sans-serif" font-size="8" font-weight="800" fill="#334155" text-anchor="end">Lab</text>
+
+    <rect x="24" y="68" width="346" height="22" rx="4" fill="#fecaca" stroke="#64748b" stroke-width="1.2"/>
+    <line x1="126" y1="68" x2="126" y2="90" stroke="#0f172a" stroke-width="4"/>
+    <line x1="210" y1="68" x2="210" y2="90" stroke="#0f172a" stroke-width="4"/>
+    <text x="356" y="83" font-family="system-ui, sans-serif" font-size="8" font-weight="800" fill="#991b1b" text-anchor="end">Distant →</text>
+    <text x="197" y="106" font-family="system-ui, sans-serif" font-size="8.4" font-weight="700" fill="#991b1b" text-anchor="middle">Wavelength STRETCHES → shifts to RED end!</text>
+  </g>
+
+  <g transform="translate(440, 290)">
+    <rect x="0" y="0" width="394" height="116" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <text x="18" y="23" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#1e3a8a">2 EVIDENCES FOR THE BIG BANG</text>
+    <text x="18" y="48" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#1e40af">1. Cosmological Redshift (Hubble’s Law)</text>
+    <text x="28" y="64" font-family="system-ui, sans-serif" font-size="8.6" font-weight="600" fill="#334155">Further galaxies recede FASTER → v = H₀ × d</text>
+    <text x="18" y="86" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#5b21b6">2. CMBR (Cosmic Microwave Background)</text>
+    <text x="28" y="102" font-family="system-ui, sans-serif" font-size="8.6" font-weight="600" fill="#334155">Stretched echo of early hot universe (all directions)</text>
+  </g>
+
+  <rect x="24" y="418" width="812" height="34" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="34" y="424" width="66" height="22" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <text x="67" y="439" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">KEY TIP</text>
+  <text x="112" y="439" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Orbital speed formula: v = 2πr ÷ T (circumference divided by time period). Light travels 1 light-year ≈ 9.5 × 10¹⁵ m in 1 year!</text>
+</svg>

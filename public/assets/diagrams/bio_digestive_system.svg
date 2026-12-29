@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470">
+  <rect width="860" height="470" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="458" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header ribbon -->
+  <rect x="24" y="18" width="356" height="32" rx="10" fill="#10b981" stroke="#065f46" stroke-width="2"/>
+  <text x="202" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.4">ALIMENTARY CANAL &amp; VILLUS</text>
+  <text x="832" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">IGCSE BIOLOGY</text>
+
+  <!-- Left: Alimentary Canal Pipeline -->
+  <g transform="translate(26, 68)">
+    <rect x="0" y="0" width="496" height="338" rx="16" fill="#fefce8" stroke="#fde68a" stroke-width="2"/>
+    <text x="18" y="24" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#854d0e">JOURNEY OF FOOD &amp; DIGESTIVE ENZYMES</text>
+
+    <!-- Organ flow rows -->
+    <g transform="translate(18, 40)">
+      <!-- Mouth -->
+      <rect x="0" y="0" width="142" height="62" rx="12" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+      <text x="71" y="20" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#991b1b" text-anchor="middle">1. MOUTH</text>
+      <text x="71" y="35" font-family="system-ui, sans-serif" font-size="8.8" font-weight="600" fill="#7f1d1d" text-anchor="middle">Teeth chew (mechanical)</text>
+      <text x="71" y="48" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="#991b1b" text-anchor="middle">Amylase: starch → maltose</text>
+
+      <path d="M144,31 L166,31" stroke="#334155" stroke-width="2.5"/>
+      <polygon points="169,31 161,26 161,36" fill="#334155"/>
+
+      <!-- Oesophagus -->
+      <rect x="171" y="0" width="128" height="62" rx="12" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+      <text x="235" y="20" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#9a3412" text-anchor="middle">2. OESOPHAGUS</text>
+      <text x="235" y="35" font-family="system-ui, sans-serif" font-size="8.8" font-weight="600" fill="#7c2d12" text-anchor="middle">Peristalsis squeezes</text>
+      <text x="235" y="48" font-family="system-ui, sans-serif" font-size="8.8" font-weight="600" fill="#7c2d12" text-anchor="middle">bolus down to stomach</text>
+
+      <path d="M301,31 L323,31" stroke="#334155" stroke-width="2.5"/>
+      <polygon points="326,31 318,26 318,36" fill="#334155"/>
+
+      <!-- Stomach -->
+      <rect x="328" y="0" width="132" height="62" rx="12" fill="#fce7f3" stroke="#db2777" stroke-width="2"/>
+      <text x="394" y="20" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#9d174d" text-anchor="middle">3. STOMACH</text>
+      <text x="394" y="35" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="#831843" text-anchor="middle">HCl (pH 2) kills bacteria</text>
+      <text x="394" y="48" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="#9d174d" text-anchor="middle">Pepsin: protein → peptides</text>
+    </g>
+
+    <!-- Connector down -->
+    <path d="M412,104 L412,126" stroke="#334155" stroke-width="2.5"/>
+    <polygon points="412,130 407,122 417,122" fill="#334155"/>
+
+    <!-- Middle row: Liver/Gall bladder + Pancreas -> Duodenum -->
+    <g transform="translate(18, 132)">
+      <rect x="0" y="0" width="144" height="72" rx="12" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+      <text x="72" y="19" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#92400e" text-anchor="middle">LIVER &amp; GALL BLADDER</text>
+      <text x="72" y="34" font-family="system-ui, sans-serif" font-size="8.6" font-weight="700" fill="#78350f" text-anchor="middle">Makes/stores BILE</text>
+      <text x="72" y="47" font-family="system-ui, sans-serif" font-size="8.4" font-weight="600" fill="#78350f" text-anchor="middle">1. Neutralises HCl</text>
+      <text x="72" y="60" font-family="system-ui, sans-serif" font-size="8.4" font-weight="600" fill="#78350f" text-anchor="middle">2. Emulsifies fats</text>
+
+      <rect x="156" y="0" width="140" height="72" rx="12" fill="#ede9fe" stroke="#7c3aed" stroke-width="2"/>
+      <text x="226" y="19" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#5b21b6" text-anchor="middle">PANCREAS</text>
+      <text x="226" y="34" font-family="system-ui, sans-serif" font-size="8.6" font-weight="600" fill="#4c1d95" text-anchor="middle">Alkaline juice (pH 8):</text>
+      <text x="226" y="47" font-family="system-ui, sans-serif" font-size="8.6" font-weight="700" fill="#5b21b6" text-anchor="middle">Amylase · Trypsin</text>
+      <text x="226" y="60" font-family="system-ui, sans-serif" font-size="8.6" font-weight="700" fill="#5b21b6" text-anchor="middle">Lipase (fats → FA + glycerol)</text>
+
+      <path d="M298,36 L320,36" stroke="#7c3aed" stroke-width="2.5" stroke-dasharray="4 3"/>
+      <polygon points="324,36 316,31 316,41" fill="#7c3aed"/>
+
+      <rect x="326" y="0" width="134" height="72" rx="12" fill="#dcfce7" stroke="#16a34a" stroke-width="2"/>
+      <text x="393" y="19" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#166534" text-anchor="middle">4. SMALL INTESTINE</text>
+      <text x="393" y="34" font-family="system-ui, sans-serif" font-size="8.5" font-weight="600" fill="#14532d" text-anchor="middle">Duodenum: finishes</text>
+      <text x="393" y="46" font-family="system-ui, sans-serif" font-size="8.5" font-weight="600" fill="#14532d" text-anchor="middle">digestion · Ileum:</text>
+      <text x="393" y="59" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#166534" text-anchor="middle">ABSORBS via villi!</text>
+    </g>
+
+    <!-- Arrow down from small intestine to large intestine -->
+    <path d="M412,206 L412,226" stroke="#334155" stroke-width="2.5"/>
+    <polygon points="412,230 407,222 417,222" fill="#334155"/>
+
+    <!-- Bottom row: Large intestine + Rectum/Anus -->
+    <g transform="translate(18, 232)">
+      <rect x="260" y="0" width="200" height="58" rx="12" fill="#dbeafe" stroke="#2563eb" stroke-width="2"/>
+      <text x="360" y="20" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#1e40af" text-anchor="middle">5. LARGE INTESTINE</text>
+      <text x="360" y="36" font-family="system-ui, sans-serif" font-size="8.8" font-weight="600" fill="#1e3a8a" text-anchor="middle">Absorbs remaining WATER</text>
+      <text x="360" y="49" font-family="system-ui, sans-serif" font-size="8.5" font-weight="600" fill="#1e3a8a" text-anchor="middle">from undigested waste</text>
+
+      <path d="M258,29 L226,29" stroke="#334155" stroke-width="2.5"/>
+      <polygon points="222,29 230,24 230,34" fill="#334155"/>
+
+      <rect x="0" y="0" width="218" height="58" rx="12" fill="#f1f5f9" stroke="#475569" stroke-width="2"/>
+      <text x="109" y="20" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#334155" text-anchor="middle">6. RECTUM &amp; ANUS</text>
+      <text x="109" y="36" font-family="system-ui, sans-serif" font-size="8.8" font-weight="600" fill="#475569" text-anchor="middle">Stores faeces → EGESTION</text>
+      <text x="109" y="49" font-family="system-ui, sans-serif" font-size="8.5" font-weight="700" fill="#b91c1c" text-anchor="middle">(NOT excretion!)</text>
+    </g>
+
+    <!-- Summary pill strip -->
+    <rect x="18" y="300" width="460" height="26" rx="8" fill="#ffffff" stroke="#fde047" stroke-width="1.5"/>
+    <text x="248" y="317" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#854d0e" text-anchor="middle">Carbohydrase → sugars  ·  Protease → amino acids  ·  Lipase → fatty acids + glycerol</text>
+  </g>
+
+  <!-- Right: Zoom-in Villus Cartoon -->
+  <g transform="translate(536, 68)">
+    <rect x="0" y="0" width="298" height="338" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+    <text x="149" y="24" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">INSIDE ONE VILLUS (ILEUM)</text>
+
+    <!-- Villus shape -->
+    <path d="M72,268 L72,118 C72,56 176,56 176,118 L176,268 Z" fill="#fed7aa" stroke="#1e293b" stroke-width="3"/>
+    <!-- Brush border microvilli hints -->
+    <path d="M78,108 Q82,92 88,82 M100,72 Q124,62 148,72 M162,82 Q168,94 170,108" fill="none" stroke="#ea580c" stroke-width="2.2" stroke-dasharray="3 3"/>
+
+    <!-- Capillary loop (red/blue) -->
+    <path d="M98,268 L98,118 C98,92 150,92 150,118 L150,268" fill="none" stroke="#ef4444" stroke-width="7" stroke-linecap="round"/>
+    <path d="M98,268 L98,118" fill="none" stroke="#f87171" stroke-width="3"/>
+    <path d="M150,118 L150,268" fill="none" stroke="#2563eb" stroke-width="7" stroke-linecap="round"/>
+
+    <!-- Central Lacteal (yellow/green) -->
+    <rect x="115" y="114" width="18" height="154" rx="9" fill="#facc15" stroke="#a16207" stroke-width="2.2"/>
+
+    <!-- Callout labels -->
+    <rect x="16" y="46" width="122" height="24" rx="6" fill="#ffedd5" stroke="#ea580c" stroke-width="1.5"/>
+    <text x="77" y="62" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#9a3412" text-anchor="middle">MICROVILLI = HUGE SA</text>
+
+    <rect x="186" y="112" width="100" height="36" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.6"/>
+    <text x="236" y="128" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#854d0e" text-anchor="middle">LACTEAL</text>
+    <text x="236" y="140" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#713f12" text-anchor="middle">Absorbs fats</text>
+    <line x1="186" y1="130" x2="133" y2="152" stroke="#ca8a04" stroke-width="1.8"/>
+
+    <rect x="186" y="162" width="100" height="44" rx="8" fill="#fee2e2" stroke="#dc2626" stroke-width="1.6"/>
+    <text x="236" y="177" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#991b1b" text-anchor="middle">CAPILLARIES</text>
+    <text x="236" y="190" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#7f1d1d" text-anchor="middle">Glucose &amp;</text>
+    <text x="236" y="200" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#7f1d1d" text-anchor="middle">amino acids</text>
+    <line x1="186" y1="184" x2="153" y2="184" stroke="#dc2626" stroke-width="1.8"/>
+
+    <rect x="186" y="220" width="100" height="36" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="236" y="236" font-family="system-ui, sans-serif" font-size="8.6" font-weight="800" fill="#166534" text-anchor="middle">1-CELL THICK</text>
+    <text x="236" y="248" font-family="system-ui, sans-serif" font-size="7.8" font-weight="600" fill="#14532d" text-anchor="middle">Short diffusion</text>
+
+    <rect x="16" y="278" width="266" height="48" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.6"/>
+    <text x="149" y="296" font-family="system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#166534" text-anchor="middle">4 VILLUS ADAPTATIONS</text>
+    <text x="149" y="310" font-family="system-ui, sans-serif" font-size="8.5" font-weight="600" fill="#334155" text-anchor="middle">Large SA · Thin wall · Dense blood supply</text>
+    <text x="149" y="321" font-family="system-ui, sans-serif" font-size="8.5" font-weight="600" fill="#334155" text-anchor="middle">Many mitochondria (active transport)</text>
+  </g>
+
+  <!-- KEY TIP -->
+  <rect x="24" y="418" width="812" height="34" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="34" y="424" width="66" height="22" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <text x="67" y="439" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">KEY TIP</text>
+  <text x="112" y="439" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Bile is NOT an enzyme! It neutralises stomach acid and emulsifies fats (breaks large drops into small droplets to raise SA for lipase).</text>
+</svg>

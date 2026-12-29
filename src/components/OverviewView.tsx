@@ -1,8 +1,9 @@
-import { useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
   ChevronRight,
+  Clock,
   Flame,
   Info,
   MessageSquareHeart,
@@ -11,10 +12,17 @@ import {
   Search,
   Sparkles,
   Star,
+  Target,
   Trophy,
   Users,
   X,
 } from 'lucide-react';
+import {
+  DAILY_ACTIVITY_EVENT,
+  readDailyActivity,
+  readDailyGoalXp,
+  writeDailyGoalXp,
+} from '../lib/dailyGoal';
 import {
   ALL_TOPICS,
   getSubjectForTopicId,
@@ -53,6 +61,7 @@ export function OverviewView({
   onOpenSubject,
 }: OverviewViewProps) {
   const {
+    user,
     profile,
     activeBoard,
     getSubjectBoard,
@@ -64,11 +73,30 @@ export function OverviewView({
     masteredCardIds,
   } = useStudy();
 
+  const isReturningUser = Boolean(user);
+
   const [searchQuery, setSearchQuery] = useState('');
   const [practiceSelection, setPracticeSelection] = useState<SubjectKey | 'all'>('all');
   const [manageModalOpen, setManageModalOpen] = useState(false);
   const [streakModalOpen, setStreakModalOpen] = useState(false);
+  const [dailyActivity, setDailyActivity] = useState(() => readDailyActivity());
+  const [dailyGoalXp, setDailyGoalXp] = useState<number>(() => readDailyGoalXp());
   const searchInputRef = useRef<HTMLInputElement | null>(null);
+
+  useEffect(() => {
+    const sync = () => {
+      setDailyActivity(readDailyActivity());
+      setDailyGoalXp(readDailyGoalXp());
+    };
+    window.addEventListener(DAILY_ACTIVITY_EVENT, sync);
+    return () => window.removeEventListener(DAILY_ACTIVITY_EVENT, sync);
+  }, []);
+
+  const dailyGoalPct = Math.min(
+    100,
+    Math.round((dailyActivity.xpEarned / Math.max(1, dailyGoalXp)) * 100)
+  );
+  const dailyGoalMet = dailyActivity.xpEarned >= dailyGoalXp;
 
   const mySubjects = useMemo(
     () => SUBJECTS_CATALOG.filter((s) => enrolledSubjects.includes(s.key)),
@@ -189,36 +217,56 @@ export function OverviewView({
   };
 
   return (
-    <div className="w-full">
+    <div className="w-full dark:bg-[#2b2f31]">
       {/* Full-bleed Emerald-Teal Grid Hero */}
-      <section className="hero-grid-surface relative overflow-hidden pt-10 sm:pt-14 pb-0">
+      <section
+        className={`hero-grid-surface relative overflow-hidden ${
+          isReturningUser
+            ? 'min-h-[calc(100vh-4rem)] flex flex-col justify-center py-12 sm:py-16'
+            : 'pt-10 sm:pt-14 pb-0'
+        }`}
+      >
         <div aria-hidden="true" className="hidden lg:block pointer-events-none select-none">
           <LightbulbSticker
-            className="sticker-float absolute left-[5%] top-[10%] w-20 xl:w-24 opacity-95"
+            className={`sticker-float absolute left-[5%] w-20 xl:w-24 opacity-95 ${
+              isReturningUser ? 'top-[14%]' : 'top-[10%]'
+            }`}
             style={{ '--sticker-rot': '-11deg', '--sticker-dur': '6.8s', '--sticker-delay': '0.2s' } as React.CSSProperties}
           />
           <StopwatchSticker
-            className="sticker-float absolute left-[10%] top-[34%] w-16 xl:w-20 opacity-95"
+            className={`sticker-float absolute left-[10%] w-16 xl:w-20 opacity-95 ${
+              isReturningUser ? 'top-[42%]' : 'top-[34%]'
+            }`}
             style={{ '--sticker-rot': '10deg', '--sticker-dur': '7.4s', '--sticker-delay': '0.9s' } as React.CSSProperties}
           />
           <RocketSticker
-            className="sticker-float absolute left-[4%] top-[53%] w-20 xl:w-24 opacity-95"
+            className={`sticker-float absolute left-[4%] w-20 xl:w-24 opacity-95 ${
+              isReturningUser ? 'top-[68%]' : 'top-[53%]'
+            }`}
             style={{ '--sticker-rot': '-14deg', '--sticker-dur': '6.2s', '--sticker-delay': '0.5s' } as React.CSSProperties}
           />
           <GlobeSticker
-            className="sticker-float absolute right-[5%] top-[8%] w-24 xl:w-28 opacity-95"
+            className={`sticker-float absolute right-[5%] w-24 xl:w-28 opacity-95 ${
+              isReturningUser ? 'top-[12%]' : 'top-[8%]'
+            }`}
             style={{ '--sticker-rot': '8deg', '--sticker-dur': '8s', '--sticker-delay': '0.1s' } as React.CSSProperties}
           />
           <FlaskSticker
-            className="sticker-float absolute right-[11%] top-[31%] w-16 xl:w-20 opacity-95"
+            className={`sticker-float absolute right-[11%] w-16 xl:w-20 opacity-95 ${
+              isReturningUser ? 'top-[40%]' : 'top-[31%]'
+            }`}
             style={{ '--sticker-rot': '-10deg', '--sticker-dur': '6.5s', '--sticker-delay': '0.7s' } as React.CSSProperties}
           />
           <BooksSticker
-            className="sticker-float absolute right-[2%] top-[28%] w-20 xl:w-24 opacity-95"
+            className={`sticker-float absolute right-[2%] w-20 xl:w-24 opacity-95 ${
+              isReturningUser ? 'top-[35%]' : 'top-[28%]'
+            }`}
             style={{ '--sticker-rot': '12deg', '--sticker-dur': '7.8s', '--sticker-delay': '0.4s' } as React.CSSProperties}
           />
           <AbacusSticker
-            className="sticker-float absolute right-[7%] top-[53%] w-20 xl:w-24 opacity-95"
+            className={`sticker-float absolute right-[7%] w-20 xl:w-24 opacity-95 ${
+              isReturningUser ? 'top-[67%]' : 'top-[53%]'
+            }`}
             style={{ '--sticker-rot': '-8deg', '--sticker-dur': '7.1s', '--sticker-delay': '1.1s' } as React.CSSProperties}
           />
         </div>
@@ -255,29 +303,32 @@ export function OverviewView({
               onClick={() => onNavigate('revision')}
               className="sticker-cta inline-flex items-center gap-2.5 px-7 py-3.5 rounded-lg text-sm sm:text-[15px] font-bold cursor-pointer"
             >
-              <span>Get started – it&apos;s FREE!</span>
+              <span>
+                {isReturningUser ? 'Continue revising!' : "Get started – it's FREE!"}
+              </span>
               <ArrowRight className="w-4 h-4" />
             </button>
           </div>
         </div>
 
-        {/* Bottom Peeking 3-Card App Preview */}
+        {/* Bottom Peeking 3-Card App Preview (shown for new / signed-out users only) */}
+        {!isReturningUser && (
         <div className="relative z-10 max-w-[1060px] mx-auto px-4 sm:px-6 mt-12 sm:mt-16">
           <div className="relative flex items-end justify-center gap-0">
-            <div className="hidden md:block w-[270px] -mr-8 bg-white text-[#0b221e] rounded-t-2xl border border-[#0b221e]/15 p-5 pb-7 shadow-lg text-left shrink-0 translate-y-4">
-              <div className="flex items-center gap-1.5 text-xs font-bold text-[#0b221e] mb-3">
+            <div className="hidden md:block w-[270px] -mr-8 bg-white dark:bg-[#141817] text-[#0b221e] dark:text-emerald-50 rounded-t-2xl border border-[#0b221e]/15 dark:border-[#3c4b46] p-5 pb-7 shadow-lg text-left shrink-0 translate-y-4">
+              <div className="flex items-center gap-1.5 text-xs font-bold text-[#0b221e] dark:text-emerald-50 mb-3">
                 <ArrowLeft className="w-3.5 h-3.5" />
                 <span>{activeBoard === 'EDX' ? 'EDEXCEL' : 'IGCSE'}</span>
               </div>
               <button
                 type="button"
                 onClick={focusSearch}
-                className="w-full flex items-center gap-2 px-3 py-2 rounded-lg border border-[#e4dfd1] bg-[#faf8f2] text-xs text-[#5d7570] hover:border-[#0e5a50] transition-colors cursor-pointer mb-3"
+                className="w-full flex items-center gap-2 px-3 py-2 rounded-lg border border-[#e4dfd1] dark:border-[#3c4b46] bg-[#faf8f2] dark:bg-[#202624] text-xs text-[#5d7570] dark:text-[#98b0a8] hover:border-[#0e5a50] dark:hover:border-emerald-400 transition-colors cursor-pointer mb-3"
               >
                 <Search className="w-3.5 h-3.5" />
                 <span>Search subjects</span>
               </button>
-              <p className="text-[10px] font-bold tracking-wider uppercase text-teal-800 mb-2">
+              <p className="text-[10px] font-bold tracking-wider uppercase text-teal-800 dark:text-emerald-400 mb-2">
                 Your subjects
               </p>
               <div className="space-y-1.5">
@@ -286,10 +337,10 @@ export function OverviewView({
                     key={sub.key}
                     type="button"
                     onClick={() => onOpenSubject(sub.key)}
-                    className="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md bg-teal-50/70 hover:bg-teal-100/80 text-xs font-semibold text-[#0b221e] transition-colors cursor-pointer"
+                    className="w-full flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-md bg-teal-50/70 dark:bg-emerald-950/70 hover:bg-teal-100/80 dark:hover:bg-emerald-900/70 border border-transparent dark:border-emerald-800/50 text-xs font-semibold text-[#0b221e] dark:text-emerald-50 transition-colors cursor-pointer"
                   >
                     <span className="truncate">{sub.name}</span>
-                    <span className="font-mono text-[10px] text-teal-800">
+                    <span className="font-mono text-[10px] text-teal-800 dark:text-emerald-300">
                       {getSubjectCode(sub.key, getSubjectBoard(sub.key))}
                     </span>
                   </button>
@@ -297,18 +348,18 @@ export function OverviewView({
               </div>
             </div>
 
-            <div className="relative z-20 w-full max-w-[600px] bg-[#fffef9] text-[#0b221e] rounded-t-2xl border-2 border-b-0 border-[#0b221e]/15 px-5 sm:px-7 pt-5 pb-6 shadow-2xl text-left">
+            <div className="relative z-20 w-full max-w-[600px] bg-[#fffef9] dark:bg-[#141817] text-[#0b221e] dark:text-emerald-50 rounded-t-2xl border-2 border-b-0 border-[#0b221e]/15 dark:border-[#3c4b46] px-5 sm:px-7 pt-5 pb-6 shadow-2xl text-left">
               <div className="flex items-center justify-between gap-4 mb-5">
                 <button
                   type="button"
                   onClick={() => onNavigate('quizzes')}
-                  className="text-[#0b221e]/70 hover:text-[#0b221e] cursor-pointer"
+                  className="text-[#0b221e]/70 dark:text-emerald-100/70 hover:text-[#0b221e] dark:hover:text-emerald-50 cursor-pointer"
                   aria-label="Open quizzes"
                 >
                   <ArrowLeft className="w-4 h-4" />
                 </button>
 
-                <div className="flex-1 h-2.5 rounded-full bg-[#e6ecea] overflow-hidden max-w-[260px]">
+                <div className="flex-1 h-2.5 rounded-full bg-[#e6ecea] dark:bg-[#2a3230] overflow-hidden max-w-[260px]">
                   <div
                     className="h-full rounded-full transition-all duration-300"
                     style={{
@@ -319,8 +370,8 @@ export function OverviewView({
                 </div>
 
                 <div className="flex items-center gap-2.5 text-xs font-bold tabular-nums shrink-0">
-                  <span className="text-teal-700">+{profile.points} pts</span>
-                  <span className="inline-flex items-center gap-0.5 text-amber-600">
+                  <span className="text-teal-700 dark:text-emerald-400">+{profile.points} pts</span>
+                  <span className="inline-flex items-center gap-0.5 text-amber-600 dark:text-amber-400">
                     <Flame className="w-3.5 h-3.5 fill-amber-400 text-amber-500" />
                     {profile.streak}
                   </span>
@@ -330,37 +381,37 @@ export function OverviewView({
               <button
                 type="button"
                 onClick={() => handlePracticeClick('all')}
-                className="w-full text-left rounded-xl border-2 border-[#f59e0b]/60 bg-white p-4 sm:p-5 space-y-3 hover:border-[#0e5a50] transition-colors cursor-pointer"
+                className="w-full text-left rounded-xl border-2 border-[#f59e0b]/60 bg-white dark:bg-[#202624] p-4 sm:p-5 space-y-3 hover:border-[#0e5a50] dark:hover:border-emerald-400 transition-colors cursor-pointer"
               >
-                <p className="text-sm sm:text-[15px] font-bold text-[#0b221e]">
+                <p className="text-sm sm:text-[15px] font-bold text-[#0b221e] dark:text-emerald-50">
                   Why are stomata larger during the day?
                 </p>
-                <div className="rounded-lg border border-[#e4dfd1] bg-[#faf8f2] px-3.5 py-2.5 text-xs sm:text-[13px] text-[#3f5853]">
+                <div className="rounded-lg border border-[#e4dfd1] dark:border-[#3c4b46] bg-[#faf8f2] dark:bg-[#141817] px-3.5 py-2.5 text-xs sm:text-[13px] text-[#3f5853] dark:text-[#c0d1cc]">
                   Guard cells take in water by osmosis and become turgid in light intensity, opening the pore for CO₂ diffusion into the leaf.
                 </div>
-                <div className="flex items-center justify-between text-xs font-semibold text-teal-700 pt-0.5">
+                <div className="flex items-center justify-between text-xs font-semibold text-teal-700 dark:text-emerald-400 pt-0.5">
                   <span>Tap to launch a mixed practice quiz</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </div>
               </button>
             </div>
 
-            <div className="hidden md:block w-[270px] -ml-8 bg-white text-[#0b221e] rounded-t-2xl border border-[#0b221e]/15 p-5 pb-7 shadow-lg text-left shrink-0 translate-y-4">
-              <div className="flex items-center justify-between text-xs font-bold text-teal-800 mb-3 tabular-nums">
+            <div className="hidden md:block w-[270px] -ml-8 bg-white dark:bg-[#141817] text-[#0b221e] dark:text-emerald-50 rounded-t-2xl border border-[#0b221e]/15 dark:border-[#3c4b46] p-5 pb-7 shadow-lg text-left shrink-0 translate-y-4">
+              <div className="flex items-center justify-between text-xs font-bold text-teal-800 dark:text-emerald-400 mb-3 tabular-nums">
                 <span>Progress</span>
                 <span>{averageBestScore}% avg</span>
               </div>
               <div className="space-y-2.5">
-                <div className="rounded-lg bg-[#faf8f2] border border-[#e4dfd1] p-3">
-                  <p className="font-display text-xl font-extrabold text-[#0b221e] tabular-nums leading-none">
+                <div className="rounded-lg bg-[#faf8f2] dark:bg-[#202624] border border-[#e4dfd1] dark:border-[#3c4b46] p-3">
+                  <p className="font-display text-xl font-extrabold text-[#0b221e] dark:text-emerald-50 tabular-nums leading-none">
                     {completedTopicsCount}/{enrolledTopics.length}
                   </p>
-                  <p className="text-[11px] text-[#5d7570] mt-1">topics revised</p>
+                  <p className="text-[11px] text-[#5d7570] dark:text-[#98b0a8] mt-1">topics revised</p>
                 </div>
                 <button
                   type="button"
                   onClick={() => onNavigate('weaknesses')}
-                  className="w-full py-2 px-3 rounded-lg bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-xs font-bold text-teal-800 transition-colors cursor-pointer"
+                  className="w-full py-2 px-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/70 hover:bg-emerald-100 dark:hover:bg-emerald-900/70 border border-emerald-200 dark:border-emerald-700/70 text-xs font-bold text-teal-800 dark:text-emerald-300 transition-colors cursor-pointer"
                 >
                   Open Weakness Detector
                 </button>
@@ -368,6 +419,7 @@ export function OverviewView({
             </div>
           </div>
         </div>
+        )}
       </section>
 
       {/* Warm Cream Dashboard Hub directly inspired by Image 6 */}
@@ -500,6 +552,52 @@ export function OverviewView({
                 </p>
               </button>
             </div>
+
+            {/* Daily Study Goal Bar */}
+            <div className="pt-4 border-t border-hairline flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex-1 space-y-1.5 min-w-0">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+                  <span className="inline-flex items-center gap-1.5 font-bold text-ink">
+                    <Target className={`w-3.5 h-3.5 ${dailyGoalMet ? 'text-emerald-600' : 'text-accent'}`} />
+                    {dailyGoalMet ? 'Daily goal hit — streak protected!' : 'Daily study goal'}
+                  </span>
+                  <span className="inline-flex items-center gap-3 text-[11px] font-semibold text-ink-2 tabular-nums">
+                    <span>
+                      {dailyActivity.xpEarned}/{dailyGoalXp} XP
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-ink-muted">
+                      <Clock className="w-3 h-3" />
+                      {dailyActivity.focusMinutes}m focused
+                    </span>
+                  </span>
+                </div>
+                <div className="h-2 rounded-full bg-subtle overflow-hidden border border-hairline">
+                  <div
+                    className={`h-full rounded-full transition-all duration-300 ${
+                      dailyGoalMet ? 'bg-emerald-500' : 'bg-[#0e5a50]'
+                    }`}
+                    style={{ width: `${Math.max(dailyActivity.xpEarned > 0 ? 4 : 0, dailyGoalPct)}%` }}
+                  />
+                </div>
+              </div>
+
+              <div className="flex items-center gap-1 shrink-0" role="group" aria-label="Daily XP target">
+                {([30, 60, 120] as const).map((goal) => (
+                  <button
+                    key={goal}
+                    type="button"
+                    onClick={() => writeDailyGoalXp(goal)}
+                    className={`px-2 py-1 rounded-md text-[10px] font-bold border cursor-pointer transition-colors tabular-nums ${
+                      dailyGoalXp === goal
+                        ? 'btn-accent'
+                        : 'bg-surface border-hairline text-ink-muted hover:text-ink hover-bg-subtle'
+                    }`}
+                  >
+                    {goal}
+                  </button>
+                ))}
+              </div>
+            </div>
           </div>
         </section>
 
@@ -586,49 +684,6 @@ export function OverviewView({
                 );
               })}
             </div>
-          </div>
-        </section>
-
-        {/* All Subjects Grid — pick any subject directly from the homepage to start revising */}
-        <section className="space-y-4">
-          <div className="flex items-center gap-4">
-            <span className="sticker-tag-light shrink-0">
-              All {SUBJECTS_CATALOG.length} subjects
-            </span>
-            <div className="flex-1 border-t-2 border-dashed border-hairline" />
-            <span className="text-[11px] font-semibold text-ink-muted shrink-0">
-              Pick a subject to start revising
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {SUBJECTS_CATALOG.map((sub) => {
-              const subBoard = getSubjectBoard(sub.key);
-              const code = getSubjectCode(sub.key, subBoard);
-              const isEnrolled = enrolledSubjects.includes(sub.key);
-              return (
-                <button
-                  key={`all-${sub.key}`}
-                  type="button"
-                  onClick={() => onOpenSubject(sub.key)}
-                  className="sticker-row px-4 py-3.5 flex items-center justify-between gap-3 text-left cursor-pointer group"
-                >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <SubjectStickerBadge subjectKey={sub.key} size={36} />
-                    <div className="min-w-0">
-                      <p className="text-sm font-bold text-ink truncate group-hover:text-accent transition-colors">
-                        {sub.name}
-                      </p>
-                      <p className="text-[11px] text-ink-muted tabular-nums">
-                        {subBoard === 'EDX' ? 'Edexcel' : 'CIE'} · {code}
-                        {isEnrolled ? ' · Enrolled' : ''}
-                      </p>
-                    </div>
-                  </div>
-                  <ChevronRight className="w-4 h-4 text-ink-muted group-hover:text-accent shrink-0 transition-colors" />
-                </button>
-              );
-            })}
           </div>
         </section>
 
@@ -1079,7 +1134,7 @@ export function OverviewView({
 
             <div className="space-y-3.5 text-sm">
               <div className="flex items-start gap-3">
-                <span className="w-9 h-9 rounded-lg bg-amber-50 border border-amber-200 flex items-center justify-center shrink-0">
+                <span className="w-9 h-9 rounded-lg bg-amber-50 dark:bg-amber-950/50 border border-amber-200 dark:border-amber-700/60 flex items-center justify-center shrink-0">
                   <Flame className="w-4 h-4 fill-amber-400 text-orange-500" />
                 </span>
                 <div>
@@ -1093,8 +1148,8 @@ export function OverviewView({
               </div>
 
               <div className="flex items-start gap-3">
-                <span className="w-9 h-9 rounded-lg bg-emerald-50 border border-emerald-200 flex items-center justify-center shrink-0">
-                  <Sparkles className="w-4 h-4 text-emerald-700" />
+                <span className="w-9 h-9 rounded-lg bg-emerald-50 dark:bg-emerald-950/50 border border-emerald-200 dark:border-emerald-700/60 flex items-center justify-center shrink-0">
+                  <Sparkles className="w-4 h-4 text-emerald-700 dark:text-emerald-400" />
                 </span>
                 <div>
                   <p className="text-xs font-bold text-[color:var(--ink-strong)]">
@@ -1107,8 +1162,8 @@ export function OverviewView({
               </div>
 
               <div className="flex items-start gap-3">
-                <span className="w-9 h-9 rounded-lg bg-[#e6f4f0] border border-[#8ecfc2] flex items-center justify-center shrink-0">
-                  <Trophy className="w-4 h-4 text-[#0e5a50]" />
+                <span className="w-9 h-9 rounded-lg bg-[#e6f4f0] dark:bg-emerald-950/60 border border-[#8ecfc2] dark:border-emerald-700/60 flex items-center justify-center shrink-0">
+                  <Trophy className="w-4 h-4 text-[#0e5a50] dark:text-emerald-400" />
                 </span>
                 <div>
                   <p className="text-xs font-bold text-[color:var(--ink-strong)]">

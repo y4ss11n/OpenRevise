@@ -1,0 +1,117 @@
+<svg width="960" height="440" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif">
+  <rect width="960" height="440" fill="#ffffff"/>
+  <text x="48" y="42" font-size="20" font-weight="800" fill="#0b221e">Chemical Bonding Comparison</text>
+  <text x="48" y="64" font-size="12" fill="#475569">IGCSE Chemistry · Electron Transfer vs Sharing vs Delocalised Sea</text>
+
+  <defs>
+    <marker id="arrAmber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#d97706"/>
+    </marker>
+  </defs>
+
+  <!-- COLUMN 1: IONIC -->
+  <rect x="44" y="88" width="276" height="320" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="182" y="118" text-anchor="middle" font-size="16" font-weight="800" fill="#0e5a50">1. Ionic Bonding</text>
+  <text x="182" y="136" text-anchor="middle" font-size="11" fill="#475569">Metal + Non-metal (transfer of e⁻)</text>
+
+  <!-- Na atom outer shell (1 e-) -> Cl atom outer shell (7 e-) -->
+  <circle cx="116" cy="202" r="34" fill="none" stroke="#0e5a50" stroke-width="2"/>
+  <text x="116" y="207" text-anchor="middle" font-size="13" font-weight="800" fill="#0b221e">Na</text>
+  <circle cx="150" cy="202" r="5.5" fill="#d97706"/>
+
+  <circle cx="246" cy="202" r="34" fill="none" stroke="#0f766e" stroke-width="2"/>
+  <text x="246" y="207" text-anchor="middle" font-size="13" font-weight="800" fill="#0b221e">Cl</text>
+  <!-- 7 outer electrons on Cl -->
+  <g fill="#0f766e">
+    <circle cx="240" cy="168" r="4"/><circle cx="252" cy="168" r="4"/>
+    <circle cx="280" cy="196" r="4"/><circle cx="280" cy="208" r="4"/>
+    <circle cx="240" cy="236" r="4"/><circle cx="252" cy="236" r="4"/>
+    <circle cx="212" cy="196" r="4"/>
+  </g>
+  <!-- Transfer arrow -->
+  <path d="M153,195 Q182,158 210,204" fill="none" stroke="#d97706" stroke-width="2.2" marker-end="url(#arrAmber)"/>
+
+  <!-- Resulting ions -->
+  <g transform="translate(0 92)">
+    <text x="116" y="207" text-anchor="middle" font-size="13" font-weight="800" fill="#0e5a50">Na⁺</text>
+    <circle cx="116" cy="202" r="24" fill="#ecfdf5" stroke="#0e5a50" stroke-width="2"/>
+    <text x="116" y="207" text-anchor="middle" font-size="13" font-weight="800" fill="#0e5a50">Na⁺</text>
+
+    <line x1="146" y1="202" x2="206" y2="202" stroke="#d97706" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="176" y="191" text-anchor="middle" font-size="9.5" font-weight="700" fill="#b45309">Attraction</text>
+
+    <circle cx="246" cy="202" r="30" fill="#f0fdfa" stroke="#0f766e" stroke-width="2"/>
+    <text x="246" y="207" text-anchor="middle" font-size="13" font-weight="800" fill="#0f766e">Cl⁻</text>
+    <!-- 8 full octet (7 teal + 1 amber transferred) -->
+    <g fill="#0f766e">
+      <circle cx="240" cy="172" r="3.8"/><circle cx="252" cy="172" r="3.8"/>
+      <circle cx="276" cy="196" r="3.8"/><circle cx="276" cy="208" r="3.8"/>
+      <circle cx="240" cy="232" r="3.8"/><circle cx="252" cy="232" r="3.8"/>
+      <circle cx="216" cy="196" r="3.8"/>
+    </g>
+    <circle cx="216" cy="208" r="4.2" fill="#d97706"/>
+  </g>
+  <text x="182" y="362" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Giant ionic lattice · high m.p./b.p.</text>
+  <text x="182" y="379" text-anchor="middle" font-size="10.5" fill="#475569">Conducts ONLY when molten or aqueous</text>
+
+  <!-- COLUMN 2: COVALENT -->
+  <rect x="342" y="88" width="276" height="320" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="480" y="118" text-anchor="middle" font-size="16" font-weight="800" fill="#0e5a50">2. Covalent Bonding</text>
+  <text x="480" y="136" text-anchor="middle" font-size="11" fill="#475569">Non-metal + Non-metal (sharing pairs)</text>
+
+  <!-- Oxygen double bond O=O: 2 shared pairs (4 e-) + 2 lone pairs on each O -->
+  <text x="480" y="168" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Double Bond: O=O (2 shared pairs)</text>
+  <circle cx="446" cy="222" r="42" fill="none" stroke="#0e5a50" stroke-width="2"/>
+  <circle cx="514" cy="222" r="42" fill="none" stroke="#0e5a50" stroke-width="2"/>
+  <text x="434" y="227" text-anchor="middle" font-size="15" font-weight="800" fill="#0b221e">O</text>
+  <text x="526" y="227" text-anchor="middle" font-size="15" font-weight="800" fill="#0b221e">O</text>
+  <!-- 4 shared electrons in overlap -->
+  <g fill="#d97706">
+    <circle cx="474" cy="208" r="4.3"/><circle cx="486" cy="208" r="4.3"/>
+    <circle cx="474" cy="236" r="4.3"/><circle cx="486" cy="236" r="4.3"/>
+  </g>
+  <!-- Lone pairs on left O (4 e-) -->
+  <g fill="#0e5a50">
+    <circle cx="436" cy="180" r="4"/><circle cx="448" cy="180" r="4"/>
+    <circle cx="436" cy="264" r="4"/><circle cx="448" cy="264" r="4"/>
+  </g>
+  <!-- Lone pairs on right O (4 e-) -->
+  <g fill="#0e5a50">
+    <circle cx="512" cy="180" r="4"/><circle cx="524" cy="180" r="4"/>
+    <circle cx="512" cy="264" r="4"/><circle cx="524" cy="264" r="4"/>
+  </g>
+  <text x="480" y="294" text-anchor="middle" font-size="10.5" fill="#475569">Each O has 8 outer electrons (full shell)</text>
+
+  <!-- Methane CH4 note -->
+  <rect x="372" y="308" width="216" height="32" rx="7" fill="#ecfdf5"/>
+  <text x="480" y="328" text-anchor="middle" font-size="11" font-weight="700" fill="#065f46">Examples: H₂, Cl₂, H₂O, CO₂, CH₄</text>
+  <text x="480" y="362" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Simple molecules: low m.p./b.p.</text>
+  <text x="480" y="379" text-anchor="middle" font-size="10.5" fill="#475569">No free ions/electrons → poor conductor</text>
+
+  <!-- COLUMN 3: METALLIC -->
+  <rect x="640" y="88" width="276" height="320" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="778" y="118" text-anchor="middle" font-size="16" font-weight="800" fill="#0e5a50">3. Metallic Bonding</text>
+  <text x="778" y="136" text-anchor="middle" font-size="11" fill="#475569">Lattice of cations + delocalised e⁻</text>
+
+  <!-- 3x3 positive ion lattice -->
+  <g fill="#ecfdf5" stroke="#0e5a50" stroke-width="2">
+    <circle cx="714" cy="186" r="18"/><circle cx="778" cy="186" r="18"/><circle cx="842" cy="186" r="18"/>
+    <circle cx="714" cy="240" r="18"/><circle cx="778" cy="240" r="18"/><circle cx="842" cy="240" r="18"/>
+    <circle cx="714" cy="294" r="18"/><circle cx="778" cy="294" r="18"/><circle cx="842" cy="294" r="18"/>
+  </g>
+  <g font-size="14" font-weight="800" fill="#0e5a50" text-anchor="middle">
+    <text x="714" y="191">+</text><text x="778" y="191">+</text><text x="842" y="191">+</text>
+    <text x="714" y="245">+</text><text x="778" y="245">+</text><text x="842" y="245">+</text>
+    <text x="714" y="299">+</text><text x="778" y="299">+</text><text x="842" y="299">+</text>
+  </g>
+  <!-- Sea of delocalised electrons -->
+  <g fill="#d97706">
+    <circle cx="688" cy="166" r="4.5"/><circle cx="746" cy="162" r="4.5"/><circle cx="810" cy="166" r="4.5"/><circle cx="868" cy="168" r="4.5"/>
+    <circle cx="746" cy="213" r="4.5"/><circle cx="810" cy="213" r="4.5"/><circle cx="684" cy="218" r="4.5"/><circle cx="870" cy="220" r="4.5"/>
+    <circle cx="746" cy="267" r="4.5"/><circle cx="810" cy="267" r="4.5"/><circle cx="688" cy="272" r="4.5"/><circle cx="868" cy="270" r="4.5"/>
+    <circle cx="746" cy="318" r="4.5"/><circle cx="810" cy="318" r="4.5"/>
+  </g>
+  <text x="778" y="341" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b45309">●  Delocalised sea of electrons</text>
+  <text x="778" y="362" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Malleable layers can slide</text>
+  <text x="778" y="379" text-anchor="middle" font-size="10.5" fill="#475569">Conducts electricity when solid &amp; molten</text>
+</svg>

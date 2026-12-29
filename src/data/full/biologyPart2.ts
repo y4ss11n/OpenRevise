@@ -78,6 +78,11 @@ export const BIOLOGY_PART2_UNITS: SyllabusUnit[] = [
               'Extra oxygen taken in during deep fast recovery breathing is used by liver cells to aerobically respire part of the lactic acid and convert the rest back into glucose/glycogen.',
               'Soil decomposers & germinating seeds (CIE MS 1.1 Q5 & 1.2 Q1): Germinating seeds respire rapidly using warm moisture and oxygen; soil bacteria and fungi respire dead matter releasing CO₂ into the atmosphere.',
             ],
+            diagram: {
+              src: '/assets/diagrams/bio_respiration_oxygen_debt.svg',
+              alt: 'Comparison of aerobic respiration in mitochondria versus anaerobic respiration in human muscle and yeast, with a 4-step oxygen debt recovery strip',
+              caption: 'Respiration & Oxygen Debt: equations, ATP release, yeast fermentation, and how the liver repays lactic acid.',
+            },
             examinerTip:
               'Never write that respiration "produces energy" or "creates energy"—say it RELEASES energy (from glucose) for cellular processes.',
           },
@@ -193,10 +198,10 @@ export const BIOLOGY_PART2_UNITS: SyllabusUnit[] = [
             question:
               'In dough making, why does yeast cause bread dough to rise before baking, and why does alcohol disappear during baking?',
             options: [
-              'Lactic acid expands dough; baking turns ethanol into starch',
-              'Anaerobic CO₂ bubbles inflate dough; ethanol evaporates at oven baking temperatures',
-              'Aerobic oxygen bubbles inflate dough; yeast freezes',
-              'Water turns into ethanol in the oven',
+              'Lactic acid gas expands the dough; baking condenses ethanol back into glucose',
+              'Anaerobic CO₂ bubbles inflate dough; ethanol evaporates at oven temperatures',
+              'Aerobic O₂ bubbles inflate dough; baking turns ethanol into carbon dioxide',
+              'Water vapour bubbles inflate dough; yeast converts ethanol back into starch',
             ],
             correctIndex: 1,
             explanation: 'Trapped CO₂ gas makes bread rise while oven heat evaporates ethanol and kills yeast.',
@@ -259,6 +264,11 @@ export const BIOLOGY_PART2_UNITS: SyllabusUnit[] = [
               'Proximal convoluted tubule: 100% of glucose is reabsorbed into blood by active transport (so healthy urine contains zero glucose).',
               'Loop of Henle & Collecting Duct: water and salts are reabsorbed according to blood water potential (controlled by ADH) leaving concentrated urea, excess salts, and water as urine.',
             ],
+            diagram: {
+              src: '/assets/diagrams/bio_kidney_nephron.svg',
+              alt: 'Illustrated kidney nephron showing ultrafiltration, selective reabsorption, loop of Henle, collecting duct, liver deamination, and ADH osmoregulation',
+              caption: 'Kidney Nephron & Excretion: blood filtering, total glucose reabsorption, liver urea production, and ADH water control.',
+            },
             examinerTip:
               'CIE MS 2.3 Q4 rules: Write "hepatic portal vein" in full (REJECT "HPV"). Define deamination as removal of the amino group / –NH₂ / nitrogen-containing part (REJECT "nitrogen" unqualified) → ammonia → urea. Never confuse excretion with egestion (faeces).',
           },
@@ -454,6 +464,11 @@ export const BIOLOGY_PART2_UNITS: SyllabusUnit[] = [
                   'Rods: sensitive in dim light for black-and-white vision (animals with NO colour vision have rods only, no cones)',
                 ],
               ],
+            },
+            diagram: {
+              src: '/assets/diagrams/bio_reflex_arc_eye.svg',
+              alt: 'Illustrated reflex arc pathway, cutaway of the human eye showing cornea/lens/retina light focusing, and negative feedback blood glucose control',
+              caption: 'Reflex Arc, Eye & Homeostasis: fast automatic nerve pathways, eye focusing, and insulin/glucagon feedback.',
             },
             examinerTip:
               'CIE Mark Scheme rule (MS 1.3 Q5): In accommodation, NEVER say "the lens contracts" or "suspensory ligaments relax". State: ciliary muscles relax → suspensory ligaments pull taut/tight → lens stretches thinner → refracts light less.',
@@ -661,6 +676,11 @@ export const BIOLOGY_PART2_UNITS: SyllabusUnit[] = [
                 ['Stigma & Anthers', 'Small sticky stigma inside flower; firm enclosed anthers', 'Large FEATHERY / hairy stigma hanging outside flower to catch airborne pollen; dangling loose anthers'],
                 ['Pollen grains', 'Large, sticky/spiky, produced in smaller numbers', 'Light, smooth, small, produced in vast quantities'],
               ],
+            },
+            diagram: {
+              src: '/assets/diagrams/bio_flower_reproduction.svg',
+              alt: 'Labelled insect-pollinated flower cross-section, 28-day menstrual cycle hormone graph, and fertilisation to placenta exchange summary',
+              caption: 'Plant & Human Reproduction: flower parts, menstrual cycle hormones (oestrogen, LH, progesterone), and placenta exchange.',
             },
             examinerTip:
               'CIE Mark Scheme rules: Describe wind-pollinated stigmas as "feathery/hairy and hanging outside flower" (REJECT "branched" in MS 1.5 Q2!). In fertilisation (MS 1.2 Q5), state the pollen tube grows down the style into the ovule via the micropyle and the male nucleus fuses with the EGG NUCLEUS.',
@@ -897,6 +917,11 @@ export const BIOLOGY_PART2_UNITS: SyllabusUnit[] = [
               '2) mRNA leaves through nuclear pores into the cytoplasm and binds to a ribosome.',
               '3) Ribosome assembles amino acids in the exact order specified by the mRNA base sequence → polypeptide folds into a specific 3D protein (e.g. an enzyme active site, receptor, or antibody).',
             ],
+            diagram: {
+              src: '/assets/diagrams/bio_dna_structure.svg',
+              alt: 'Cartoon diagram of DNA double helix, complementary A-T and C-G base pairing, and protein synthesis steps',
+              caption: 'Base sequence along DNA (A–T, C–G) dictates mRNA codons and the amino acid order of each protein.',
+            },
             examinerTip:
               'When asked why meiosis is essential in lizards or plants (MS 1.1 Q4), give TWO clear marks: (1) reduction division halves chromosome number from diploid to haploid so fertilisation restores diploid number; (2) creates genetically different gametes producing variation for natural selection.',
           },
@@ -1077,6 +1102,11 @@ export const BIOLOGY_PART2_UNITS: SyllabusUnit[] = [
               'Males inherit their single X chromosome ONLY from their mother and pass Y to sons—so an affected father cannot pass an X-linked trait to his sons, only make daughters carriers.',
               'A single recessive allele (X^h Y) causes the condition in males because there is no second X allele to mask it.',
             ],
+            diagram: {
+              src: '/assets/diagrams/bio_punnett_inheritance.svg',
+              alt: 'Punnett square for monohybrid Bb x Bb cross showing 3:1 phenotype ratio, XX x XY sex determination grid, and ABO blood group codominance cards',
+              caption: 'Inheritance & Punnett Squares: monohybrid 3:1 ratios, sex determination (50:50), ABO codominance, and sex linkage.',
+            },
             examinerTip:
               'In sex-linkage questions, never write plain letters like "hh" or "Hh" without X and Y chromosomes—CIE reserves marks for showing X^H / X^h / Y notation.',
           },
@@ -1249,6 +1279,11 @@ export const BIOLOGY_PART2_UNITS: SyllabusUnit[] = [
                 ['Examples (CIE 1.2 / 1.4)', 'Crab body mass, claw/wing length, number of spines/hairs (measured with balance, ruler, calipers)', 'ABO blood group, sex, presence/absence of horns (count of walking legs in crabs is fixed, NOT continuous!)'],
                 ['Control & Graph', 'Polygenic + strong environmental influence → normal bell curve histogram', 'Single/few genes, little environment effect → distinct bar chart categories'],
               ],
+            },
+            diagram: {
+              src: '/assets/diagrams/bio_natural_selection.svg',
+              alt: 'Five-step natural selection cartoon using antibiotic resistance alongside continuous variation bell curve and discontinuous variation bar chart',
+              caption: 'Natural Selection & Variation: mutation → selection → survival → reproduction → evolution, plus bell curve vs bar chart.',
             },
             examinerTip:
               'CIE Mark Scheme trap (MS 1.2 Q2): Never give "number of crab legs" or unqualified "colour/shape" as examples of continuous variation! Give measurable continuous features like mass, carapace width, or wing length (1.4 Q4).',
@@ -1455,6 +1490,11 @@ export const BIOLOGY_PART2_UNITS: SyllabusUnit[] = [
               'Carbon cycle: Photosynthesis fixes atmospheric CO₂ into plant biomass; feeding transfers carbon; plant, animal, and SOIL BACTERIAL/FUNGAL DECOMPOSER RESPIRATION returns CO₂ to air; fossilisation & combustion release locked carbon.',
               'Nitrogen cycle: 1) Nitrogen-fixing bacteria (root nodules of legumes & free soil bacteria) + lightning convert N₂ → NH₄⁺/nitrates; 2) Decomposers break proteins/urea → ammonium; 3) Nitrifying bacteria oxidise NH₄⁺ → NO₃⁻ (needs aerated soil); 4) Denitrifying bacteria convert NO₃⁻ → N₂ gas in waterlogged anaerobic soils.',
             ],
+            diagram: {
+              src: '/assets/diagrams/bio_food_web_energy.svg',
+              alt: 'Illustrated 10 percent energy pyramid showing ~90 percent loss per trophic level, key nitrogen cycle bacteria, and three types of ecological pyramids',
+              caption: 'Energy Pyramid & Nitrogen Cycle: why energy drops ~90% per level, fixing/nitrifying/denitrifying bacteria, and pyramid types.',
+            },
             examinerTip:
               'In pyramids of biomass, the bottom producer bar is almost always widest even in oak forests where one giant tree supports thousands of caterpillars (inverted pyramid of numbers).',
           },
@@ -1565,10 +1605,10 @@ export const BIOLOGY_PART2_UNITS: SyllabusUnit[] = [
             question:
               'A shore crab lays 50,000 eggs per year yet the adult crab population on the rocky shore stays constant over 10 years. Why?',
             options: [
-              'Crabs stop reproducing after one year',
-              'High juvenile mortality from predators, starvation, and competition keeps birth rate equal to death rate',
-              'All eggs turn into molluscs',
-              'Water pressure destroys mitosis',
+              'Adult crabs lose the ability to reproduce after completing one breeding cycle',
+              'High juvenile mortality from predators and competition balances the birth rate',
+              'Tidal salinity changes prevent most fertilised eggs from forming zygotes',
+              'Migration of adult crabs off the rocky shore removes exactly half each year',
             ],
             correctIndex: 1,
             explanation:
@@ -1583,10 +1623,10 @@ export const BIOLOGY_PART2_UNITS: SyllabusUnit[] = [
             question:
               'Why is it more sustainable for humans to obtain calories directly from grain crops rather than beef fed on grain?',
             options: [
-              'Grain contains fewer vitamins',
-              'Eating plants uses a shorter food chain so ~90% of energy is not lost through cattle respiration and waste',
-              'Cattle photosynthesise slowly',
-              'Beef cannot be digested by pepsin',
+              'Grain contains fewer minerals so less energy is needed to digest starch',
+              'Shorter food chains avoid ~90% energy lost via cattle respiration and waste',
+              'Cattle convert more light energy directly into muscle tissue than plants do',
+              'Beef protein has a lower energy yield per gram than cellulose fibre',
             ],
             correctIndex: 1,
             explanation: 'Shorter food chains avoid large respiratory and heat energy losses at each extra step.',
@@ -1660,6 +1700,11 @@ export const BIOLOGY_PART2_UNITS: SyllabusUnit[] = [
               'Traditional biotechnology foods: yoghurt, cheese, sour milk, bread, alcohol, Quorn/mycoprotein, tofu, soya sauce, sauerkraut, vinegar, tempeh, and kimchee.',
               'Antibiotic resistance Reject rules (MS 2.3 Q5): REJECT "bacteria become immune" and REJECT "antibiotics cause mutation"! Random mutation gives stronger/less permeable cell wall or antibiotic-destroying enzyme; antibiotic acts as selective agent killing susceptible cells.',
             ],
+            diagram: {
+              src: '/assets/diagrams/bio_genetic_engineering.svg',
+              alt: 'Five-step cartoon of genetic engineering human insulin into bacteria using restriction enzymes and ligase, plus six-step eutrophication chain',
+              caption: 'Genetic Engineering & Eutrophication: making recombinant insulin in fermenters and why algal blooms suffocate fish.',
+            },
             examinerTip:
               'When asked why large flightless birds (cassowaries) or rare amphibians need large reserves (MS 1.2 Q1 / 1.5 Q3), mention maintaining large population sizes for genetic diversity and reducing inbreeding.',
           },

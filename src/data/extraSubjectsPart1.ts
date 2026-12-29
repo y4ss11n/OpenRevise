@@ -12,16 +12,16 @@ export const ADD_MATHS_UNITS: SyllabusUnit[] = [
         unitId: 'am_u1',
         code: 'AM1',
         title: 'Functions, Discriminants & Factor Theorem',
-        subtitle: 'One-to-one mappings, k-conditions on b²−4ac, and cubic factorisation',
+        subtitle: 'One-to-one mappings, k-conditions on b²-4ac, and cubic factorisation',
         estimatedMinutes: 16,
         learningObjectives: [
           'Find the domain and range of composite and inverse functions.',
-          'Use b² − 4ac > 0, = 0, and < 0 to solve parameter inequalities for tangent lines and roots.',
+          'Use b² - 4ac > 0, = 0, and < 0 to solve parameter inequalities for tangent lines and roots.',
           'Apply the Remainder and Factor Theorems to factorise cubic polynomials.',
         ],
         keyTerms: [
           { term: 'One-to-one Function', definition: 'A function where every output in the range corresponds to exactly one input, required for an inverse f⁻¹ to exist.' },
-          { term: 'Factor Theorem', definition: '(x − a) is a factor of polynomial P(x) if and only if P(a) = 0.' },
+          { term: 'Factor Theorem', definition: '(x - a) is a factor of polynomial P(x) if and only if P(a) = 0.' },
         ],
         notes: [
           {
@@ -29,28 +29,28 @@ export const ADD_MATHS_UNITS: SyllabusUnit[] = [
             summary: 'The domain of f⁻¹(x) equals the range of f(x), and graphically f⁻¹(x) is the reflection of f(x) across the line y = x.',
             formula: {
               label: 'Discriminant Inequality for Real Roots',
-              expression: 'b² − 4ac > 0 (2 distinct roots), = 0 (equal/tangent), < 0 (no real roots)',
-              example: 'Line y = kx intersects curve y = x² + 4 when x² − kx + 4 = 0 has k² − 16 ≥ 0 -> |k| ≥ 4.',
+              expression: 'b² - 4ac > 0 (2 distinct roots), = 0 (equal/tangent), < 0 (no real roots)',
+              example: 'Line y = kx intersects curve y = x² + 4 when x² - kx + 4 = 0 has k² - 16 ≥ 0 -> |k| ≥ 4.',
             },
             examinerTip: 'When sketching modulus graphs y = |f(x)|, reflect the portion below the x-axis cleanly upwards and label intercepts.',
           },
         ],
         flashcards: [
           { id: 'fc_am1_1', topicId: 'am_1_1', category: 'Definition', front: 'When does an inverse function f⁻¹(x) exist?', back: 'Only when f(x) is a one-to-one function over its restricted domain.' },
-          { id: 'fc_am1_2', topicId: 'am_1_1', category: 'Formula', front: 'If (2x − 1) is a factor of P(x), what must equal zero?', back: 'P(1/2) = 0.' },
+          { id: 'fc_am1_2', topicId: 'am_1_1', category: 'Formula', front: 'If (2x - 1) is a factor of P(x), what must equal zero?', back: 'P(1/2) = 0.' },
         ],
         questions: [
           {
             id: 'q_am1_1', topicId: 'am_1_1', unitId: 'am_u1', difficulty: 'Extended',
             question: 'For what values of k does x² + kx + 9 = 0 have no real roots?',
-            options: ['k < −6 or k > 6', '−6 < k < 6', 'k = ±6', 'k > 9'], correctIndex: 1,
-            explanation: 'No real roots requires b² − 4ac < 0 -> k² − 36 < 0 -> −6 < k < 6.', marks: 2,
+            options: ['k < -6 or k > 6', '-6 < k < 6', 'k = ±6', 'k > 9'], correctIndex: 1,
+            explanation: 'No real roots requires b² - 4ac < 0 -> k² - 36 < 0 -> -6 < k < 6.', marks: 2,
           },
           {
             id: 'q_am1_2', topicId: 'am_1_1', unitId: 'am_u1', difficulty: 'Extended',
-            question: 'What is the remainder when P(x) = 2x³ − 3x² + 4x − 5 is divided by (x − 2)?',
-            options: ['7', '11', '−1', '19'], correctIndex: 0,
-            explanation: 'P(2) = 2(8) − 3(4) + 4(2) − 5 = 16 − 12 + 8 − 5 = 7.', marks: 2,
+            question: 'What is the remainder when P(x) = 2x³ - 3x² + 4x - 5 is divided by (x - 2)?',
+            options: ['7', '11', '-1', '19'], correctIndex: 0,
+            explanation: 'P(2) = 2(8) - 3(4) + 4(2) - 5 = 16 - 12 + 8 - 5 = 7.', marks: 2,
           },
           {
             id: 'q_am1_3', topicId: 'am_1_1', unitId: 'am_u1', difficulty: 'Core',
@@ -97,7 +97,7 @@ export const ADD_MATHS_UNITS: SyllabusUnit[] = [
           },
         ],
         flashcards: [
-          { id: 'fc_am2_1', topicId: 'am_2_1', category: 'Formula', front: 'What is logₐ(x) + logₐ(y) − 2logₐ(z)?', back: 'logₐ(xy / z²).' },
+          { id: 'fc_am2_1', topicId: 'am_2_1', category: 'Formula', front: 'What is logₐ(x) + logₐ(y) - 2logₐ(z)?', back: 'logₐ(xy / z²).' },
           { id: 'fc_am2_2', topicId: 'am_2_1', category: 'Formula', front: 'Area of a triangle with sides a, b and included angle θ?', back: '½ab sin θ.' },
         ],
         questions: [
@@ -109,9 +109,9 @@ export const ADD_MATHS_UNITS: SyllabusUnit[] = [
           },
           {
             id: 'q_am2_2', topicId: 'am_2_1', unitId: 'am_u2', difficulty: 'Core',
-            question: 'Solve log₂(x − 1) = 4.',
+            question: 'Solve log₂(x - 1) = 4.',
             options: ['x = 9', 'x = 15', 'x = 17', 'x = 8'], correctIndex: 2,
-            explanation: 'x − 1 = 2⁴ = 16 -> x = 17.', marks: 2,
+            explanation: 'x - 1 = 2⁴ = 16 -> x = 17.', marks: 2,
           },
           {
             id: 'q_am2_3', topicId: 'am_2_1', unitId: 'am_u2', difficulty: 'Extended',
@@ -142,7 +142,7 @@ export const ADD_MATHS_UNITS: SyllabusUnit[] = [
           'Integrate to find areas and connect displacement, velocity, and acceleration.',
         ],
         keyTerms: [
-          { term: 'Normal Line', definition: 'Line perpendicular to the tangent at a point; gradient m_normal = −1 / m_tangent.' },
+          { term: 'Normal Line', definition: 'Line perpendicular to the tangent at a point; gradient m_normal = -1 / m_tangent.' },
           { term: 'Instantaneous Rest', definition: 'Moment when velocity v = ds/dt = 0.' },
         ],
         notes: [
@@ -152,7 +152,7 @@ export const ADD_MATHS_UNITS: SyllabusUnit[] = [
             formula: {
               label: 'Kinematics Calculus Chain',
               expression: 'v = ds/dt,   a = dv/dt = d²s/dt²',
-              example: 'If v = 6t − 2t², particle is at rest when 2t(3 − t) = 0 -> t = 0 or t = 3 s.',
+              example: 'If v = 6t - 2t², particle is at rest when 2t(3 - t) = 0 -> t = 0 or t = 3 s.',
             },
             examinerTip: 'Never forget "+ c" on indefinite integrals, especially when finding s(t) from v(t) with initial conditions.',
           },
@@ -165,20 +165,20 @@ export const ADD_MATHS_UNITS: SyllabusUnit[] = [
           {
             id: 'q_am3_1', topicId: 'am_3_1', unitId: 'am_u3', difficulty: 'Extended',
             question: 'What is dy/dx for y = sin(5x)?',
-            options: ['5 cos(5x)', 'cos(5x)', '−5 cos(5x)', '⅕ cos(5x)'], correctIndex: 0,
+            options: ['5 cos(5x)', 'cos(5x)', '-5 cos(5x)', '⅕ cos(5x)'], correctIndex: 0,
             explanation: 'By the chain rule, d/dx[sin(5x)] = cos(5x) × 5 = 5 cos(5x).', marks: 2,
           },
           {
             id: 'q_am3_2', topicId: 'am_3_1', unitId: 'am_u3', difficulty: 'Extended',
             question: 'A curve has dy/dx = 4 at (2, 3). What is the gradient of the normal at that point?',
-            options: ['4', '−4', '1/4', '−1/4'], correctIndex: 3,
-            explanation: 'Perpendicular gradients multiply to −1: m_normal = −1/4.', marks: 2,
+            options: ['4', '-4', '1/4', '-1/4'], correctIndex: 3,
+            explanation: 'Perpendicular gradients multiply to -1: m_normal = -1/4.', marks: 2,
           },
           {
             id: 'q_am3_3', topicId: 'am_3_1', unitId: 'am_u3', difficulty: 'Extended',
             question: 'Evaluate ∫₁³ 2x dx.',
             options: ['4', '8', '9', '6'], correctIndex: 1,
-            explanation: '[x²]₁³ = 3² − 1² = 9 − 1 = 8.', marks: 2,
+            explanation: '[x²]₁³ = 3² - 1² = 9 - 1 = 8.', marks: 2,
           },
         ],
       },
@@ -910,7 +910,7 @@ export const ACCOUNTING_UNITS: SyllabusUnit[] = [
             summary: 'Update the Cash Book first for items shown on the bank statement (bank charges, dishonoured cheques, standing orders). Then reconcile using unpresented cheques and uncredited lodgements.',
             formula: {
               label: 'Straight-Line & Reducing Balance',
-              expression: 'SL = (Cost − Residual) / Life   |   RB = Rate% × Net Book Value',
+              expression: 'SL = (Cost - Residual) / Life   |   RB = Rate% × Net Book Value',
               example: '$10,000 van depreciated at 20% reducing balance: Year 1 = $2,000, Year 2 = 20% × $8,000 = $1,600.',
             },
           },
@@ -930,7 +930,7 @@ export const ACCOUNTING_UNITS: SyllabusUnit[] = [
             id: 'q_acc2_2', topicId: 'acc_2_1', unitId: 'acc_u2', difficulty: 'Core',
             question: 'Insurance paid in the year is $1,400, including $200 prepaid for next year. What expense goes to the Income Statement?',
             options: ['$1,600', '$1,400', '$1,200', '$200'], correctIndex: 2,
-            explanation: 'Subtract closing prepayments: $1,400 − $200 = $1,200 matched to the current year.', marks: 2,
+            explanation: 'Subtract closing prepayments: $1,400 - $200 = $1,200 matched to the current year.', marks: 2,
           },
           {
             id: 'q_acc2_3', topicId: 'acc_2_1', unitId: 'acc_u2', difficulty: 'Extended',
@@ -968,7 +968,7 @@ export const ACCOUNTING_UNITS: SyllabusUnit[] = [
         ],
         keyTerms: [
           { term: 'Net Realisable Value (NRV)', definition: 'Estimated selling price minus any further completion or selling costs.' },
-          { term: 'Liquid (Acid-Test) Ratio', definition: '(Current Assets − Inventory) : Current Liabilities.' },
+          { term: 'Liquid (Acid-Test) Ratio', definition: '(Current Assets - Inventory) : Current Liabilities.' },
         ],
         notes: [
           {
@@ -976,8 +976,8 @@ export const ACCOUNTING_UNITS: SyllabusUnit[] = [
             summary: 'Gross Profit Margin divides Gross Profit by Revenue, whereas Mark-up divides Gross Profit by Cost of Sales.',
             formula: {
               label: 'Cost of Sales & Ratios',
-              expression: 'Cost of Sales = Opening Inv + Purchases + Carriage In − Purchase Returns − Closing Inv',
-              example: 'Opening $3k + Purchases $18k − Closing $5k = Cost of Sales $16k.',
+              expression: 'Cost of Sales = Opening Inv + Purchases + Carriage In - Purchase Returns - Closing Inv',
+              example: 'Opening $3k + Purchases $18k - Closing $5k = Cost of Sales $16k.',
             },
             examinerTip: 'Carriage Inwards increases Cost of Sales; Carriage Outwards is an operating expense below Gross Profit.',
           },
@@ -991,13 +991,13 @@ export const ACCOUNTING_UNITS: SyllabusUnit[] = [
             id: 'q_acc3_1', topicId: 'acc_3_1', unitId: 'acc_u3', difficulty: 'Extended',
             question: 'Goods cost $800, but require $150 repair before selling for $880. At what value should inventory appear?',
             options: ['$880', '$800', '$730', '$650'], correctIndex: 2,
-            explanation: 'NRV = $880 − $150 = $730. Lower of cost ($800) and NRV ($730) is $730.', marks: 2,
+            explanation: 'NRV = $880 - $150 = $730. Lower of cost ($800) and NRV ($730) is $730.', marks: 2,
           },
           {
             id: 'q_acc3_2', topicId: 'acc_3_1', unitId: 'acc_u3', difficulty: 'Core',
             question: 'Current Assets = $42,000 (including $12,000 inventory) and Current Liabilities = $15,000. What is the Liquid Ratio?',
             options: ['2.8 : 1', '2.0 : 1', '0.8 : 1', '1.5 : 1'], correctIndex: 1,
-            explanation: '(42,000 − 12,000) : 15,000 = 30,000 : 15,000 = 2.0 : 1.', marks: 2,
+            explanation: '(42,000 - 12,000) : 15,000 = 30,000 : 15,000 = 2.0 : 1.', marks: 2,
           },
           {
             id: 'q_acc3_3', topicId: 'acc_3_1', unitId: 'acc_u3', difficulty: 'Core',

@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470">
+  <rect width="860" height="470" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="458" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header ribbon -->
+  <rect x="24" y="18" width="376" height="32" rx="10" fill="#10b981" stroke="#065f46" stroke-width="2"/>
+  <text x="212" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.4">PLANT TRANSPORT: XYLEM VS PHLOEM</text>
+  <text x="832" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">IGCSE BIOLOGY</text>
+
+  <!-- Left: Xylem Tube -->
+  <g transform="translate(26, 68)">
+    <rect x="0" y="0" width="236" height="338" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <rect x="16" y="14" width="204" height="26" rx="8" fill="#0284c7"/>
+    <text x="118" y="31" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">XYLEM (TRANSPIRATION)</text>
+
+    <!-- Hollow lignified vessel -->
+    <rect x="78" y="60" width="80" height="176" rx="8" fill="#dbeafe" stroke="#1e293b" stroke-width="3"/>
+    <!-- Thick lignin rings -->
+    <line x1="78" y1="86" x2="158" y2="86" stroke="#b45309" stroke-width="5"/>
+    <line x1="78" y1="126" x2="158" y2="126" stroke="#b45309" stroke-width="5"/>
+    <line x1="78" y1="166" x2="158" y2="166" stroke="#b45309" stroke-width="5"/>
+    <line x1="78" y1="206" x2="158" y2="206" stroke="#b45309" stroke-width="5"/>
+    <!-- One-way upward water arrows -->
+    <path d="M118,220 L118,74" stroke="#0284c7" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="118,68 110,82 126,82" fill="#0284c7"/>
+    <text x="118" y="54" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#0369a1" text-anchor="middle">ONE WAY ONLY ↑</text>
+
+    <rect x="16" y="248" width="204" height="76" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.6"/>
+    <text x="118" y="266" font-family="system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#075985" text-anchor="middle">WATER + MINERAL IONS</text>
+    <text x="118" y="282" font-family="system-ui, sans-serif" font-size="8.6" font-weight="600" fill="#334155" text-anchor="middle">• Dead, hollow cells (no end walls)</text>
+    <text x="118" y="296" font-family="system-ui, sans-serif" font-size="8.6" font-weight="600" fill="#334155" text-anchor="middle">• Thick lignin walls = strength</text>
+    <text x="118" y="310" font-family="system-ui, sans-serif" font-size="8.6" font-weight="600" fill="#334155" text-anchor="middle">• Driven by evaporation pull</text>
+  </g>
+
+  <!-- Centre: Phloem Tube -->
+  <g transform="translate(276, 68)">
+    <rect x="0" y="0" width="236" height="338" rx="16" fill="#fefce8" stroke="#fde047" stroke-width="2"/>
+    <rect x="16" y="14" width="204" height="26" rx="8" fill="#d97706"/>
+    <text x="118" y="31" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">PHLOEM (TRANSLOCATION)</text>
+
+    <!-- Sieve tube with sieve plates -->
+    <rect x="78" y="60" width="80" height="176" rx="8" fill="#fef3c7" stroke="#1e293b" stroke-width="3"/>
+    <!-- Sieve plates (dashed perforations) -->
+    <line x1="78" y1="118" x2="158" y2="118" stroke="#92400e" stroke-width="4" stroke-dasharray="6 5"/>
+    <line x1="78" y1="176" x2="158" y2="176" stroke="#92400e" stroke-width="4" stroke-dasharray="6 5"/>
+
+    <!-- Companion cell on side -->
+    <rect x="160" y="96" width="28" height="106" rx="8" fill="#fde68a" stroke="#1e293b" stroke-width="2"/>
+    <circle cx="174" cy="148" r="6" fill="#a855f7" stroke="#1e293b" stroke-width="1.5"/>
+    <text x="174" y="216" font-family="system-ui, sans-serif" font-size="7.5" font-weight="800" fill="#92400e" text-anchor="middle">COMP.</text>
+
+    <!-- Two-way arrows -->
+    <path d="M104,220 L104,76" stroke="#ea580c" stroke-width="3.2" stroke-linecap="round"/>
+    <polygon points="104,69 98,81 110,81" fill="#ea580c"/>
+    <path d="M132,76 L132,220" stroke="#ea580c" stroke-width="3.2" stroke-linecap="round"/>
+    <polygon points="132,227 126,215 138,215" fill="#ea580c"/>
+    <text x="118" y="54" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#b45309" text-anchor="middle">TWO WAYS ↑ ↓</text>
+
+    <rect x="16" y="248" width="204" height="76" rx="10" fill="#ffffff" stroke="#fbbf24" stroke-width="1.6"/>
+    <text x="118" y="266" font-family="system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#92400e" text-anchor="middle">SUCROSE + AMINO ACIDS</text>
+    <text x="118" y="282" font-family="system-ui, sans-serif" font-size="8.6" font-weight="600" fill="#334155" text-anchor="middle">• Living cells + sieve plates</text>
+    <text x="118" y="296" font-family="system-ui, sans-serif" font-size="8.6" font-weight="600" fill="#334155" text-anchor="middle">• From SOURCE (leaf) to SINK (root)</text>
+    <text x="118" y="310" font-family="system-ui, sans-serif" font-size="8.6" font-weight="600" fill="#334155" text-anchor="middle">• Active process (needs ATP)</text>
+  </g>
+
+  <!-- Right: Transpiration Factors + Vascular Bundle -->
+  <g transform="translate(526, 68)">
+    <rect x="0" y="0" width="308" height="338" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+    <text x="154" y="24" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#166534" text-anchor="middle">4 FACTORS AFFECTING TRANSPIRATION</text>
+
+    <g transform="translate(16, 38)">
+      <rect x="0" y="0" width="132" height="62" rx="10" fill="#fee2e2" stroke="#ef4444" stroke-width="1.6"/>
+      <text x="66" y="20" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#991b1b" text-anchor="middle">↑ TEMPERATURE</text>
+      <text x="66" y="36" font-family="system-ui, sans-serif" font-size="8.4" font-weight="600" fill="#7f1d1d" text-anchor="middle">Faster evaporation</text>
+      <text x="66" y="49" font-family="system-ui, sans-serif" font-size="8.4" font-weight="800" fill="#dc2626" text-anchor="middle">→ Rate INCREASES ↑</text>
+
+      <rect x="144" y="0" width="132" height="62" rx="10" fill="#fef3c7" stroke="#f59e0b" stroke-width="1.6"/>
+      <text x="210" y="20" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">↑ LIGHT INTENSITY</text>
+      <text x="210" y="36" font-family="system-ui, sans-serif" font-size="8.4" font-weight="600" fill="#78350f" text-anchor="middle">Stomata open wider</text>
+      <text x="210" y="49" font-family="system-ui, sans-serif" font-size="8.4" font-weight="800" fill="#d97706" text-anchor="middle">→ Rate INCREASES ↑</text>
+
+      <rect x="0" y="72" width="132" height="62" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="66" y="92" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#1e40af" text-anchor="middle">↑ WIND SPEED</text>
+      <text x="66" y="108" font-family="system-ui, sans-serif" font-size="8.4" font-weight="600" fill="#1e3a8a" text-anchor="middle">Steeper gradient</text>
+      <text x="66" y="121" font-family="system-ui, sans-serif" font-size="8.4" font-weight="800" fill="#2563eb" text-anchor="middle">→ Rate INCREASES ↑</text>
+
+      <rect x="144" y="72" width="132" height="62" rx="10" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.6"/>
+      <text x="210" y="92" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#5b21b6" text-anchor="middle">↑ HUMIDITY</text>
+      <text x="210" y="108" font-family="system-ui, sans-serif" font-size="8.4" font-weight="600" fill="#4c1d95" text-anchor="middle">Smaller gradient</text>
+      <text x="210" y="121" font-family="system-ui, sans-serif" font-size="8.4" font-weight="800" fill="#dc2626" text-anchor="middle">→ Rate DECREASES ↓</text>
+    </g>
+
+    <!-- Stem vs Root cross section -->
+    <g transform="translate(16, 190)">
+      <rect x="0" y="0" width="276" height="132" rx="12" fill="#ffffff" stroke="#86efac" stroke-width="1.8"/>
+      <text x="138" y="20" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">WHERE ARE XYLEM &amp; PHLOEM?</text>
+
+      <!-- Root circle (X in centre) -->
+      <circle cx="72" cy="70" r="36" fill="#dcfce7" stroke="#1e293b" stroke-width="2.2"/>
+      <path d="M58,70 L86,70 M72,56 L72,84" stroke="#0284c7" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="60" cy="58" r="5" fill="#f59e0b"/>
+      <circle cx="84" cy="58" r="5" fill="#f59e0b"/>
+      <circle cx="60" cy="82" r="5" fill="#f59e0b"/>
+      <circle cx="84" cy="82" r="5" fill="#f59e0b"/>
+      <text x="72" y="120" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#0f172a" text-anchor="middle">ROOT: Xylem “X”</text>
+
+      <!-- Stem circle (ring of bundles) -->
+      <circle cx="204" cy="70" r="36" fill="#dcfce7" stroke="#1e293b" stroke-width="2.2"/>
+      <circle cx="204" cy="48" r="7" fill="#f59e0b" stroke="#0284c7" stroke-width="3"/>
+      <circle cx="226" cy="70" r="7" fill="#f59e0b" stroke="#0284c7" stroke-width="3"/>
+      <circle cx="204" cy="92" r="7" fill="#f59e0b" stroke="#0284c7" stroke-width="3"/>
+      <circle cx="182" cy="70" r="7" fill="#f59e0b" stroke="#0284c7" stroke-width="3"/>
+      <text x="204" y="120" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#0f172a" text-anchor="middle">STEM: Outer Ring</text>
+    </g>
+  </g>
+
+  <!-- KEY TIP -->
+  <rect x="24" y="418" width="812" height="34" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="34" y="424" width="66" height="22" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <text x="67" y="439" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">KEY TIP</text>
+  <text x="112" y="439" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#334155">In a stem vascular bundle, XYLEM is on the INSIDE and PHLOEM is on the OUTSIDE (remember: “X” sits inside a root too!).</text>
+</svg>

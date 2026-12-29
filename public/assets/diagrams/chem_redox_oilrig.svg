@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470">
+  <rect width="860" height="470" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="458" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="24" y="18" width="386" height="32" rx="10" fill="#7c3aed" stroke="#4c1d95" stroke-width="2"/>
+  <text x="217" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.4">REDOX: OIL RIG &amp; OXIDATION NUMBERS</text>
+  <text x="832" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">IGCSE CHEMISTRY</text>
+
+  <!-- Big OIL RIG Banner Cards -->
+  <g transform="translate(26, 68)">
+    <rect x="0" y="0" width="394" height="196" rx="16" fill="#fee2e2" stroke="#dc2626" stroke-width="2.5"/>
+    <rect x="18" y="14" width="164" height="30" rx="8" fill="#dc2626"/>
+    <text x="100" y="34" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">OXIDATION (OIL)</text>
+    <text x="197" y="74" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#991b1b" text-anchor="middle">Oxidation Is LOSS of electrons</text>
+    <rect x="20" y="90" width="354" height="88" rx="11" fill="#ffffff" stroke="#fca5a5" stroke-width="1.6"/>
+    <text x="36" y="114" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#0f172a">• GAIN of oxygen</text>
+    <text x="36" y="134" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#dc2626">• LOSS of electrons  (e.g. Mg → Mg²⁺ + 2e⁻)</text>
+    <text x="36" y="154" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#991b1b">• Oxidation number INCREASES (0 → +2 ↑)</text>
+    <text x="36" y="170" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#64748b">Happens at the ANODE (+) in electrolysis!</text>
+
+    <rect x="414" y="0" width="394" height="196" rx="16" fill="#dbeafe" stroke="#2563eb" stroke-width="2.5"/>
+    <rect x="432" y="14" width="164" height="30" rx="8" fill="#2563eb"/>
+    <text x="514" y="34" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#ffffff" text-anchor="middle">REDUCTION (RIG)</text>
+    <text x="611" y="74" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#1e40af" text-anchor="middle">Reduction Is GAIN of electrons</text>
+    <rect x="434" y="90" width="354" height="88" rx="11" fill="#ffffff" stroke="#93c5fd" stroke-width="1.6"/>
+    <text x="450" y="114" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#0f172a">• LOSS of oxygen</text>
+    <text x="450" y="134" font-family="system-ui, sans-serif" font-size="9.5" font-weight="700" fill="#2563eb">• GAIN of electrons  (e.g. Cu²⁺ + 2e⁻ → Cu)</text>
+    <text x="450" y="154" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#1e40af">• Oxidation number DECREASES (+2 → 0 ↓)</text>
+    <text x="450" y="170" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#64748b">Happens at the CATHODE (−) in electrolysis!</text>
+  </g>
+
+  <!-- Bottom: Classic Redox Tests -->
+  <g transform="translate(26, 280)">
+    <rect x="0" y="0" width="808" height="126" rx="16" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+    <text x="18" y="24" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#5b21b6">OXIDISING vs REDUCING AGENTS &amp; CLASSIC COLOUR TESTS</text>
+
+    <g transform="translate(18, 38)">
+      <rect x="0" y="0" width="376" height="72" rx="11" fill="#fce7f3" stroke="#db2777" stroke-width="1.8"/>
+      <text x="188" y="22" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#9d174d" text-anchor="middle">TEST FOR REDUCING AGENT: Acidified KMnO₄</text>
+      <text x="188" y="42" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#7e22ce" text-anchor="middle">PURPLE  →  COLOURLESS</text>
+      <text x="188" y="60" font-family="system-ui, sans-serif" font-size="8.4" font-weight="600" fill="#831843" text-anchor="middle">KMnO₄ is a strong OXIDISING agent (gets reduced itself!)</text>
+
+      <rect x="396" y="0" width="376" height="72" rx="11" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+      <text x="584" y="22" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">TEST FOR OXIDISING AGENT: Aqueous KI</text>
+      <text x="584" y="42" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#92400e" text-anchor="middle">COLOURLESS  →  BROWN (I₂)</text>
+      <text x="584" y="60" font-family="system-ui, sans-serif" font-size="8.4" font-weight="600" fill="#78350f" text-anchor="middle">KI is a strong REDUCING agent (gets oxidised: 2I⁻ → I₂ + 2e⁻)</text>
+    </g>
+  </g>
+
+  <rect x="24" y="418" width="812" height="34" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="34" y="424" width="66" height="22" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <text x="67" y="439" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">KEY TIP</text>
+  <text x="112" y="439" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Oxidation &amp; reduction happen at the SAME time! The species oxidised IS the reducing agent (donates electrons).</text>
+</svg>

@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <!-- Outer card -->
+  <rect x="6" y="6" width="848" height="458" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="16" y="16" width="828" height="438" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header ribbon -->
+  <rect x="28" y="26" width="460" height="40" rx="10" fill="#4f46e5" stroke="#312e81" stroke-width="2"/>
+  <text x="48" y="52" font-size="16" font-weight="800" fill="#ffffff" letter-spacing="0.6">POLYGONS, SIMILARITY &amp; SCALE FACTORS</text>
+  <text x="826" y="51" font-size="12" font-weight="700" fill="#64748b" text-anchor="end" letter-spacing="1.2">IGCSE MATHEMATICS</text>
+
+  <!-- Left Card: Polygon Angles -->
+  <g filter="url(#cardShadow)">
+    <rect x="28" y="80" width="390" height="314" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+  </g>
+  <rect x="44" y="94" width="210" height="26" rx="6" fill="#4f46e5"/>
+  <text x="149" y="112" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">1. POLYGON ANGLES (n SIDES)</text>
+
+  <!-- Regular Pentagon with exterior angle -->
+  <polygon points="155,148 212,188 190,254 120,254 98,188" fill="#ffffff" stroke="#312e81" stroke-width="2.5"/>
+  <!-- Extended base for exterior angle -->
+  <line x1="190" y1="254" x2="255" y2="254" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5,4"/>
+  <!-- Interior angle arc -->
+  <path d="M 172,254 A 18,18 0 0,1 196,237" fill="#c7d2fe" fill-opacity="0.7" stroke="#4f46e5" stroke-width="2"/>
+  <text x="161" y="241" font-size="11" font-weight="800" fill="#312e81">108°</text>
+  <!-- Exterior angle arc -->
+  <path d="M 196,237 A 18,18 0 0,1 208,254" fill="#fecaca" fill-opacity="0.8" stroke="#dc2626" stroke-width="2"/>
+  <text x="218" y="245" font-size="11" font-weight="800" fill="#b91c1c">ext 72°</text>
+  <!-- Triangles split -->
+  <line x1="155" y1="148" x2="120" y2="254" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <line x1="155" y1="148" x2="190" y2="254" stroke="#6366f1" stroke-width="1.5" stroke-dasharray="4,3"/>
+  <text x="155" y="205" font-size="10" font-weight="700" fill="#4f46e5" text-anchor="middle">n - 2 = 3</text>
+  <text x="155" y="218" font-size="10" font-weight="700" fill="#4f46e5" text-anchor="middle">triangles</text>
+
+  <!-- Right mini table: Regular pentagon facts -->
+  <rect x="266" y="136" width="136" height="114" rx="10" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+  <text x="334" y="156" font-size="11" font-weight="800" fill="#312e81" text-anchor="middle">Example: n = 5</text>
+  <line x1="278" y1="164" x2="390" y2="164" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="278" y="182" font-size="10.5" font-weight="700" fill="#475569">Sum int:</text>
+  <text x="390" y="182" font-size="10.5" font-weight="800" fill="#312e81" text-anchor="end">540°</text>
+  <text x="278" y="202" font-size="10.5" font-weight="700" fill="#475569">Each ext:</text>
+  <text x="390" y="202" font-size="10.5" font-weight="800" fill="#b91c1c" text-anchor="end">360° ÷ 5 = 72°</text>
+  <text x="278" y="222" font-size="10.5" font-weight="700" fill="#475569">Each int:</text>
+  <text x="390" y="222" font-size="10.5" font-weight="800" fill="#4f46e5" text-anchor="end">180° - 72°</text>
+  <text x="390" y="238" font-size="10.5" font-weight="800" fill="#4f46e5" text-anchor="end">= 108°</text>
+
+  <!-- Formula boxes inside Left Card -->
+  <rect x="44" y="274" width="174" height="50" rx="8" fill="#ffffff" stroke="#818cf8" stroke-width="1.5"/>
+  <text x="131" y="294" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle">Sum of Interior Angles</text>
+  <text x="131" y="314" font-size="14" font-weight="800" fill="#312e81" text-anchor="middle">(n - 2) × 180°</text>
+
+  <rect x="228" y="274" width="174" height="50" rx="8" fill="#ffffff" stroke="#f87171" stroke-width="1.5"/>
+  <text x="315" y="294" font-size="10.5" font-weight="700" fill="#64748b" text-anchor="middle">Exterior Angle (Regular)</text>
+  <text x="315" y="314" font-size="14" font-weight="800" fill="#b91c1c" text-anchor="middle">360° ÷ n</text>
+
+  <rect x="44" y="334" width="358" height="44" rx="8" fill="#e0e7ff" stroke="#6366f1" stroke-width="1.5"/>
+  <text x="223" y="353" font-size="11.5" font-weight="800" fill="#312e81" text-anchor="middle">Interior + Exterior = 180° (angles on a straight line)</text>
+  <text x="223" y="369" font-size="10.5" font-weight="700" fill="#4338ca" text-anchor="middle">Sum of ALL exterior angles of any polygon = 360°</text>
+
+  <!-- Right Card: Similar Shapes & Scale Factors -->
+  <g filter="url(#cardShadow)">
+    <rect x="434" y="80" width="398" height="314" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+  </g>
+  <rect x="450" y="94" width="250" height="26" rx="6" fill="#15803d"/>
+  <text x="575" y="112" font-size="12" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.5">2. SIMILARITY &amp; SCALE FACTORS</text>
+
+  <!-- Small cube vs Large cube -->
+  <g transform="translate(465, 168)">
+    <!-- small cube -->
+    <polygon points="10,20 45,20 45,55 10,55" fill="#bbf7d0" stroke="#14532d" stroke-width="2"/>
+    <polygon points="10,20 24,8 59,8 45,20" fill="#dcfce7" stroke="#14532d" stroke-width="2"/>
+    <polygon points="45,20 59,8 59,43 45,55" fill="#86efac" stroke="#14532d" stroke-width="2"/>
+    <text x="27" y="72" font-size="11" font-weight="800" fill="#14532d" text-anchor="middle">L = 2 cm</text>
+    <text x="27" y="86" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">V = 8 cm³</text>
+  </g>
+
+  <!-- Arrow with k = 2 -->
+  <line x1="540" y1="205" x2="612" y2="205" stroke="#15803d" stroke-width="3"/>
+  <polygon points="612,199 624,205 612,211" fill="#15803d"/>
+  <rect x="550" y="177" width="60" height="22" rx="11" fill="#15803d"/>
+  <text x="580" y="192" font-size="11" font-weight="800" fill="#ffffff" text-anchor="middle">k = 2</text>
+
+  <g transform="translate(632, 130)">
+    <!-- large cube -->
+    <polygon points="10,36 78,36 78,104 10,104" fill="#bbf7d0" stroke="#14532d" stroke-width="2"/>
+    <polygon points="10,36 36,12 104,12 78,36" fill="#dcfce7" stroke="#14532d" stroke-width="2"/>
+    <polygon points="78,36 104,12 104,80 78,104" fill="#86efac" stroke="#14532d" stroke-width="2"/>
+    <text x="44" y="122" font-size="11" font-weight="800" fill="#14532d" text-anchor="middle">L = 4 cm (×2)</text>
+    <text x="44" y="136" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">V = 64 cm³ (×8)</text>
+  </g>
+
+  <!-- Scale Factor Power Strip -->
+  <rect x="450" y="274" width="114" height="58" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="2"/>
+  <text x="507" y="294" font-size="10.5" font-weight="800" fill="#166534" text-anchor="middle">LENGTH (1D)</text>
+  <text x="507" y="319" font-size="20" font-weight="900" fill="#14532d" text-anchor="middle">k</text>
+
+  <rect x="576" y="274" width="114" height="58" rx="10" fill="#fefce8" stroke="#ca8a04" stroke-width="2"/>
+  <text x="633" y="294" font-size="10.5" font-weight="800" fill="#a16207" text-anchor="middle">AREA (2D)</text>
+  <text x="633" y="319" font-size="20" font-weight="900" fill="#854d0e" text-anchor="middle">k²</text>
+
+  <rect x="702" y="274" width="114" height="58" rx="10" fill="#eff6ff" stroke="#2563eb" stroke-width="2"/>
+  <text x="759" y="294" font-size="10.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">VOLUME (3D)</text>
+  <text x="759" y="319" font-size="20" font-weight="900" fill="#1e3a8a" text-anchor="middle">k³</text>
+
+  <rect x="450" y="342" width="366" height="36" rx="8" fill="#dcfce7" stroke="#22c55e" stroke-width="1.5"/>
+  <text x="633" y="364" font-size="11" font-weight="800" fill="#14532d" text-anchor="middle">Volume → Area?  First ∛ to find k, then square (k²)!</text>
+
+  <!-- Key Tip bar -->
+  <rect x="28" y="406" width="804" height="36" rx="10" fill="#fefce8" stroke="#b45309" stroke-width="1.8"/>
+  <rect x="38" y="413" width="68" height="22" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <text x="72" y="428" font-size="10.5" font-weight="900" fill="#78350f" text-anchor="middle">KEY TIP</text>
+  <text x="120" y="429" font-size="12" font-weight="700" fill="#78350f">Angles in similar shapes stay EQUAL — only sides (×k), areas (×k²) and volumes (×k³) scale. For polygons, use exterior = 360° ÷ n first!</text>
+</svg>

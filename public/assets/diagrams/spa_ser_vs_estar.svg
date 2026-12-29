@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 400" width="860" height="400">
+  <rect width="860" height="400" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="388" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="24" y="18" width="330" height="32" rx="10" fill="#ef4444" stroke="#991b1b" stroke-width="2"/>
+  <text x="189" y="39" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">SPANISH: SER vs ESTAR ("TO BE")</text>
+
+  <!-- LEFT: SER (DOCTOR) -->
+  <g transform="translate(36, 74)">
+    <rect width="380" height="256" rx="18" fill="#dbeafe" stroke="#1e293b" stroke-width="2.8"/>
+    <rect x="20" y="18" width="340" height="38" rx="10" fill="#2563eb" stroke="#1e40af" stroke-width="1.8"/>
+    <text x="190" y="42" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">SER = D · O · C · T · O · R</text>
+    <text x="190" y="76" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">(Permanent identity &amp; time)</text>
+
+    <g font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">
+      <text x="34" y="106"><tspan font-weight="800" fill="#1d4ed8">D</tspan> — Date (Hoy es lunes)</text>
+      <text x="34" y="132"><tspan font-weight="800" fill="#1d4ed8">O</tspan> — Occupation (Es profesora)</text>
+      <text x="34" y="158"><tspan font-weight="800" fill="#1d4ed8">C</tspan> — Characteristic (Soy alto y amable)</text>
+      <text x="34" y="184"><tspan font-weight="800" fill="#1d4ed8">T</tspan> — Time (Son las tres)</text>
+      <text x="34" y="210"><tspan font-weight="800" fill="#1d4ed8">O</tspan> — Origin (Somos de España)</text>
+      <text x="34" y="236"><tspan font-weight="800" fill="#1d4ed8">R</tspan> — Relation (Es mi hermano)</text>
+    </g>
+  </g>
+
+  <!-- RIGHT: ESTAR (PLACE) -->
+  <g transform="translate(444, 74)">
+    <rect width="380" height="256" rx="18" fill="#fef3c7" stroke="#1e293b" stroke-width="2.8"/>
+    <rect x="20" y="18" width="340" height="38" rx="10" fill="#f59e0b" stroke="#b45309" stroke-width="1.8"/>
+    <text x="190" y="42" font-family="system-ui, sans-serif" font-size="16" font-weight="800" fill="#ffffff" text-anchor="middle">ESTAR = P · L · A · C · E</text>
+    <text x="190" y="76" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#92400e" text-anchor="middle">(Location &amp; temporary states)</text>
+
+    <g font-family="system-ui, sans-serif" font-size="12.5" font-weight="700" fill="#0f172a">
+      <text x="34" y="110"><tspan font-weight="800" fill="#d97706">P</tspan> — Position (Está sentado)</text>
+      <text x="34" y="140"><tspan font-weight="800" fill="#d97706">L</tspan> — Location (Madrid está en España)</text>
+      <text x="34" y="170"><tspan font-weight="800" fill="#d97706">A</tspan> — Action (Estoy estudiando)</text>
+      <text x="34" y="200"><tspan font-weight="800" fill="#d97706">C</tspan> — Condition (La sopa está fría)</text>
+      <text x="34" y="230"><tspan font-weight="800" fill="#d97706">E</tspan> — Emotion (Estamos muy contentos)</text>
+    </g>
+  </g>
+
+  <!-- Fun rhyme banner -->
+  <rect x="36" y="346" width="788" height="34" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="367" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#334155" text-anchor="middle">"For how you feel and where you are, ALWAYS use the verb ESTAR!"  ·  soy/eres/es/somos/son vs estoy/estás/está/estamos/están</text>
+</svg>

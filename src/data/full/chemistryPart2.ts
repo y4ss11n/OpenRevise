@@ -65,6 +65,11 @@ export const CHEMISTRY_PART2_UNITS: SyllabusUnit[] = [
                 ['Neutral Oxides', 'Neither acids nor bases', 'CO, NO, H₂O'],
               ],
             },
+            diagram: {
+              src: '/assets/diagrams/chem_ph_scale.svg',
+              alt: 'Cartoon rainbow pH 0 to 14 scale showing Universal Indicator colours, everyday examples, and neutralisation equation',
+              caption: 'Universal Indicator shifts red (strong acid) → green (pH 7 neutral) → purple (strong alkali); each pH step is ×10 H⁺.',
+            },
           },
           {
             heading: '7.2 Preparation of Salts & Solubility Rules',
@@ -370,6 +375,11 @@ export const CHEMISTRY_PART2_UNITS: SyllabusUnit[] = [
                 ],
               ],
             },
+            diagram: {
+              src: '/assets/diagrams/chem_periodic_groups.svg',
+              alt: 'Four comparison cards covering Group I alkali metals, Group VII halogens, transition elements, and Group VIII noble gases trends',
+              caption: 'Periodic Table Trends: alkali metals get more reactive down the group, halogens less reactive, plus transition & noble gases.',
+            },
             examinerTip:
               'When comparing Group I or Group VII reactivity down a group, always mention all three atomic factors: (1) more electron shells / greater atomic radius, (2) greater inner-shell shielding, and (3) weaker electrostatic attraction between nucleus and outer/incoming electron.',
           },
@@ -650,6 +660,11 @@ export const CHEMISTRY_PART2_UNITS: SyllabusUnit[] = [
                 ],
               ],
             },
+            diagram: {
+              src: '/assets/diagrams/chem_reactivity_series.svg',
+              alt: 'Metals reactivity series ladder mapped to electrolysis, carbon reduction, and native extraction beside iron rusting prevention and alloy layer distortion',
+              caption: 'Reactivity Series & Extraction: carbon/hydrogen benchmarks, sacrificial galvanising, and why alloys are harder.',
+            },
             examinerTip:
               'Never write that limestone "reacts directly with iron impurities." Always write the two-step sequence: first CaCO₃ thermally decomposes to CaO + CO₂, then basic CaO reacts with acidic SiO₂ to form CaSiO₃ slag.',
           },
@@ -925,6 +940,11 @@ export const CHEMISTRY_PART2_UNITS: SyllabusUnit[] = [
                 ['Sulfur Dioxide (SO₂)', 'Burning sulfur-containing fossil fuels', 'Dissolves in rain to form acid rain; removed by flue gas desulfurisation using CaO / CaCO₃.'],
               ],
             },
+            diagram: {
+              src: '/assets/diagrams/chem_air_greenhouse.svg',
+              alt: 'Clean dry air stacked composition bar, enhanced greenhouse effect infrared trapping cartoon, and major air pollutants plus water treatment cards',
+              caption: 'Clean Air, Water & Greenhouse: 78% N₂ / 21% O₂ composition, IR absorption by CO₂/CH₄, and pollutant impacts.',
+            },
             examinerTip:
               'In greenhouse effect 3-mark questions, never say "ozone traps heat" or "heat bounces off the CO₂ layer." Write: short-wavelength solar radiation enters → Earth emits longer-wavelength thermal (infrared) radiation → CO₂/CH₄ absorb and re-emit IR in all directions.',
           },
@@ -1168,6 +1188,11 @@ export const CHEMISTRY_PART2_UNITS: SyllabusUnit[] = [
               'Fractions (Top → Bottom): Refinery gas (bottled heating/cooking) → Gasoline/petrol (cars) → Naphtha (chemical feedstock) → Kerosene/paraffin (jet fuel) → Diesel/gas oil (diesel engines) → Fuel oil (ships/heating) → Lubricating oil (waxes/polishes) → Bitumen (road surfacing).',
               'Structural Isomers: Butane (CH₃CH₂CH₂CH₃) and 2-methylpropane (CH₃CH(CH₃)CH₃) share molecular formula C₄H₁₀.',
             ],
+            diagram: {
+              src: '/assets/diagrams/chem_fractional_distillation.svg',
+              alt: 'Cartoon fractionating column showing temperature gradient from 350°C at bottom to 25°C at top and crude oil fractions',
+              caption: 'Fractional distillation separates hydrocarbons by boiling point: short runny chains rise high; long viscous chains stay low.',
+            },
           },
           {
             heading: '11.2a Alkanes vs Alkenes',
@@ -1468,6 +1493,11 @@ export const CHEMISTRY_PART2_UNITS: SyllabusUnit[] = [
               'Proteins: Natural polyamides made from amino acid monomers (containing both −NH₂ and −COOH), joined by amide/peptide bonds (−CONH−).',
               'Environmental Challenges: Non-biodegradable plastics fill landfills, create visual pollution, harm marine/terrestrial wildlife, and emit toxic gases (e.g. HCl from PVC, CO) when burned.',
             ],
+            diagram: {
+              src: '/assets/diagrams/chem_organic_polymers.svg',
+              alt: 'Functional group cards for alcohols, carboxylic acids, and esters above addition versus condensation polymerisation comparison',
+              caption: 'Alcohols, Esters & Polymers: –OH, –COOH, –COO– functional groups and addition vs condensation polymers.',
+            },
             examinerTip:
               'When drawing a condensation polymer repeat unit, ALWAYS include the open continuation bonds sticking out through both ends of the unit (e.g. −OC−...−NH−) and show the full −CONH− or −COO− linkage!',
           },
@@ -1739,6 +1769,11 @@ export const CHEMISTRY_PART2_UNITS: SyllabusUnit[] = [
               expression: 'Rf = Distance travelled by spot ÷ Distance travelled by solvent front',
               example: 'Blue spot = 5.2 cm, solvent front = 8.0 cm → Rf = 5.2 ÷ 8.0 = 0.65 (no units).',
             },
+            diagram: {
+              src: '/assets/diagrams/chem_separation_titration.svg',
+              alt: 'Illustrated paper chromatogram with pencil baseline and Rf formula beside four separation method cards and pipette vs burette titration precision',
+              caption: 'Separation, Chromatography & Titration: pencil baseline, R_f ratio, choosing separation methods, and indicators.',
+            },
             examinerTip:
               'If a chromatogram spot stays on the pencil baseline without moving, the mark-scheme answer is simply: "The substance is insoluble in that solvent" (try changing the solvent!).',
           },
@@ -2001,6 +2036,11 @@ export const CHEMISTRY_PART2_UNITS: SyllabusUnit[] = [
               'Gas Tests: NH₃ (turns damp red litmus blue); CO₂ (turns limewater milky); Cl₂ (bleaches damp litmus white); H₂ (squeaky pop with lighted splint); O₂ (relights glowing splint); SO₂ (turns acidified KMnO₄ purple → colourless).',
               'Flame Tests: Li⁺ = Red | Na⁺ = Yellow | K⁺ = Lilac | Ca²⁺ = Orange-red | Ba²⁺ = Light green | Cu²⁺ = Blue-green.',
             ],
+            diagram: {
+              src: '/assets/diagrams/chem_ion_flame_tests.svg',
+              alt: 'Colour-swatch flame test guide above anion precipitate tests, NaOH cation precipitate colours, and five gas identification tests',
+              caption: 'Qualitative Analysis: flame test colours, halide/sulfate/carbonate tests, NaOH precipitates, and 5 gas tests.',
+            },
             examinerTip:
               'In unknown salt questions like "Test 1: NaOH gives white ppt soluble in excess; Test 2: NH₃ gives white ppt insoluble in excess; Test 3: HNO₃ + Ba(NO₃)₂ gives white ppt" → deduce Al³⁺ and SO₄²⁻, and double-check the ionic formula is Al₂(SO₄)₃!',
           },

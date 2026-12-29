@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470">
+  <rect width="860" height="470" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="458" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="24" y="18" width="386" height="32" rx="10" fill="#7c3aed" stroke="#4c1d95" stroke-width="2"/>
+  <text x="217" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.4">ALCOHOLS, ESTERS &amp; POLYMERS</text>
+  <text x="832" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">IGCSE CHEMISTRY</text>
+
+  <!-- Top Row: 3 Functional Groups -->
+  <g transform="translate(26, 68)">
+    <rect x="0" y="0" width="256" height="162" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <rect x="16" y="12" width="224" height="24" rx="7" fill="#2563eb"/>
+    <text x="128" y="28" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">ALCOHOLS (–OH)</text>
+    <text x="128" y="60" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#1e3a8a" text-anchor="middle">CₙH₂ₙ₊₁OH</text>
+    <text x="128" y="82" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#334155" text-anchor="middle">Ethanol: C₂H₅OH</text>
+    <text x="128" y="106" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#1e40af" text-anchor="middle">Made by: ① Fermentation (yeast, 30°C)</text>
+    <text x="128" y="122" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#1e40af" text-anchor="middle">② Steam + ethene (300°C, H₃PO₄)</text>
+    <text x="128" y="142" font-family="system-ui, sans-serif" font-size="8.2" font-weight="700" fill="#0f172a" text-anchor="middle">Uses: biofuel &amp; solvent</text>
+
+    <rect x="276" y="0" width="256" height="162" rx="16" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+    <rect x="292" y="12" width="224" height="24" rx="7" fill="#dc2626"/>
+    <text x="404" y="28" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">CARBOXYLIC ACIDS (–COOH)</text>
+    <text x="404" y="60" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#991b1b" text-anchor="middle">CH₃COOH</text>
+    <text x="404" y="82" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#334155" text-anchor="middle">Ethanoic acid (vinegar)</text>
+    <text x="404" y="106" font-family="system-ui, sans-serif" font-size="8.4" font-weight="700" fill="#991b1b" text-anchor="middle">WEAK acid (partially ionised)</text>
+    <text x="404" y="124" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#7f1d1d" text-anchor="middle">Oxidation of ethanol → ethanoic acid</text>
+    <text x="404" y="142" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#7f1d1d" text-anchor="middle">(using acidified KMnO₄ or bacteria)</text>
+
+    <rect x="552" y="0" width="256" height="162" rx="16" fill="#fefce8" stroke="#fde047" stroke-width="2"/>
+    <rect x="568" y="12" width="224" height="24" rx="7" fill="#d97706"/>
+    <text x="680" y="28" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">ESTERS (–COO–)</text>
+    <text x="680" y="60" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#92400e" text-anchor="middle">Alcohol + Acid ⇌ Ester + H₂O</text>
+    <text x="680" y="84" font-family="system-ui, sans-serif" font-size="8.6" font-weight="700" fill="#78350f" text-anchor="middle">e.g. Ethyl ethanoate (fruity smell!)</text>
+    <text x="680" y="108" font-family="system-ui, sans-serif" font-size="8.4" font-weight="600" fill="#78350f" text-anchor="middle">Needs conc. H₂SO₄ catalyst</text>
+    <text x="680" y="126" font-family="system-ui, sans-serif" font-size="8.4" font-weight="700" fill="#b45309" text-anchor="middle">Name = [alcohol]-yl [acid]-oate</text>
+    <text x="680" y="142" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#475569" text-anchor="middle">Uses: perfumes &amp; flavourings</text>
+  </g>
+
+  <!-- Bottom: Addition vs Condensation Polymerisation -->
+  <g transform="translate(26, 246)">
+    <rect x="0" y="0" width="394" height="160" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+    <text x="197" y="24" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#166534" text-anchor="middle">ADDITION POLYMERISATION (ONE MONOMER)</text>
+    <rect x="18" y="40" width="358" height="48" rx="9" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="197" y="61" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#0f172a" text-anchor="middle">n (CH₂=CH₂)  →  –[–CH₂–CH₂–]ₙ–</text>
+    <text x="197" y="78" font-family="system-ui, sans-serif" font-size="8.4" font-weight="700" fill="#15803d" text-anchor="middle">Ethene (C=C double bond opens!) → Poly(ethene)</text>
+    <text x="197" y="108" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="#14532d" text-anchor="middle">✓ NO small molecule lost (100% atom economy)</text>
+    <text x="197" y="128" font-family="system-ui, sans-serif" font-size="8.4" font-weight="600" fill="#dc2626" text-anchor="middle">✗ Non-biodegradable → landfill &amp; plastic pollution</text>
+    <text x="197" y="144" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#475569" text-anchor="middle">e.g. poly(ethene), poly(propene), PVC</text>
+
+    <rect x="414" y="0" width="394" height="160" rx="16" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+    <text x="611" y="24" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#5b21b6" text-anchor="middle">CONDENSATION POLYMERISATION</text>
+    <rect x="432" y="40" width="358" height="48" rx="9" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+    <text x="611" y="61" font-family="system-ui, sans-serif" font-size="10.2" font-weight="800" fill="#0f172a" text-anchor="middle">2 functional-group monomers → Polymer + H₂O</text>
+    <text x="611" y="78" font-family="system-ui, sans-serif" font-size="8.4" font-weight="700" fill="#6d28d9" text-anchor="middle">Releases a SMALL molecule (usually WATER)!</text>
+    <text x="611" y="108" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="#5b21b6" text-anchor="middle">• Polyamide (NYLON / proteins): –CONH– link</text>
+    <text x="611" y="128" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="#5b21b6" text-anchor="middle">• Polyester (PET): –COO– link</text>
+    <text x="611" y="144" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#475569" text-anchor="middle">Also natural polymers: proteins (amino acids)</text>
+  </g>
+
+  <rect x="24" y="418" width="812" height="34" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="34" y="424" width="66" height="22" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <text x="67" y="439" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">KEY TIP</text>
+  <text x="112" y="439" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#334155">To draw a repeat unit from an alkene monomer: turn the C=C double bond into a single C–C bond and draw extension bonds through brackets!</text>
+</svg>

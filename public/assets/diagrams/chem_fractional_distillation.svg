@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470">
+  <defs>
+    <linearGradient id="colGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#bae6fd"/>
+      <stop offset="30%" stop-color="#fde047"/>
+      <stop offset="65%" stop-color="#fb923c"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+  </defs>
+  <rect width="860" height="470" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="458" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header ribbon -->
+  <rect x="24" y="18" width="356" height="32" rx="10" fill="#ea580c" stroke="#7c2d12" stroke-width="2"/>
+  <text x="202" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.4">FRACTIONAL DISTILLATION OF CRUDE OIL</text>
+  <text x="832" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">IGCSE CHEMISTRY</text>
+
+  <!-- LEFT: Crude oil furnace -->
+  <g transform="translate(36, 266)">
+    <rect x="0" y="20" width="124" height="90" rx="14" fill="#fed7aa" stroke="#1e293b" stroke-width="2.5"/>
+    <text x="62" y="48" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#7c2d12" text-anchor="middle">HEATER /</text>
+    <text x="62" y="62" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#7c2d12" text-anchor="middle">FURNACE</text>
+    <!-- Little flames -->
+    <path d="M36,96 C32,80 46,78 46,70 C54,82 60,86 56,96 Z" fill="#f97316" stroke="#9a3412" stroke-width="1.5"/>
+    <path d="M64,96 C60,80 74,78 74,70 C82,82 88,86 84,96 Z" fill="#ef4444" stroke="#7f1d1d" stroke-width="1.5"/>
+    <!-- Pipe into column -->
+    <path d="M124,64 L204,64" stroke="#1e293b" stroke-width="20" stroke-linecap="round"/>
+    <path d="M124,64 L204,64" stroke="#fb923c" stroke-width="14" stroke-linecap="round"/>
+    <polygon points="200,64 188,58 188,70" fill="#7c2d12"/>
+    <text x="62" y="128" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#1e293b" text-anchor="middle">Crude oil in</text>
+    <text x="62" y="141" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#475569" text-anchor="middle">(vaporised ~350°C)</text>
+  </g>
+
+  <!-- Temperature labels along column left -->
+  <g font-family="system-ui, sans-serif" text-anchor="end">
+    <rect x="130" y="84" width="90" height="24" rx="6" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.5"/>
+    <text x="175" y="100" font-size="10" font-weight="800" fill="#075985" text-anchor="middle">COOL ~25°C</text>
+
+    <path d="M196,122 L196,248" stroke="#64748b" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="184" y="182" font-size="9.5" font-weight="700" fill="#475569">Short chains</text>
+    <text x="184" y="195" font-size="9.5" font-weight="700" fill="#475569">Low boiling pt</text>
+    <text x="184" y="208" font-size="9.5" font-weight="700" fill="#475569">Runny &amp; flammable</text>
+  </g>
+
+  <!-- CENTER: Tall Fractionating Column -->
+  <g transform="translate(242, 74)">
+    <rect x="0" y="0" width="136" height="320" rx="28" fill="url(#colGrad)" stroke="#1e293b" stroke-width="3.5"/>
+    <!-- Bubble trays inside -->
+    <line x1="12" y1="54" x2="108" y2="54" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="28" y1="106" x2="124" y2="106" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="12" y1="158" x2="108" y2="158" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="28" y1="210" x2="124" y2="210" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+    <line x1="12" y1="262" x2="108" y2="262" stroke="#1e293b" stroke-width="2.5" stroke-linecap="round"/>
+
+    <!-- Rising vapour bubbles -->
+    <g fill="#ffffff" opacity="0.75">
+      <circle cx="48" cy="238" r="5"/><circle cx="72" cy="186" r="4.5"/><circle cx="88" cy="134" r="5"/>
+      <circle cx="56" cy="82" r="4"/><circle cx="68" cy="34" r="4.5"/>
+    </g>
+
+    <text x="68" y="302" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">HOT ~350°C</text>
+  </g>
+
+  <!-- RIGHT: 6 Colorful Fraction Exit Pipes & Cards -->
+  <g font-family="system-ui, sans-serif">
+    <!-- 1. Refinery Gas -->
+    <line x1="378" y1="100" x2="432" y2="100" stroke="#1e293b" stroke-width="3"/>
+    <polygon points="436,100 427,95 427,105" fill="#1e293b"/>
+    <rect x="440" y="78" width="394" height="42" rx="10" fill="#e0f2fe" stroke="#0284c7" stroke-width="2"/>
+    <text x="458" y="96" font-size="11.5" font-weight="800" fill="#075985">1. Refinery Gas (C1–C4)</text>
+    <text x="458" y="111" font-size="9.5" font-weight="600" fill="#0369a1">Bottled gas for heating &amp; cooking</text>
+    <rect x="742" y="88" width="76" height="22" rx="6" fill="#0284c7"/>
+    <text x="780" y="103" font-size="9" font-weight="800" fill="#ffffff" text-anchor="middle">LOW B.P.</text>
+
+    <!-- 2. Petrol / Gasoline -->
+    <line x1="378" y1="152" x2="432" y2="152" stroke="#1e293b" stroke-width="3"/>
+    <polygon points="436,152 427,147 427,157" fill="#1e293b"/>
+    <rect x="440" y="130" width="394" height="42" rx="10" fill="#fef9c3" stroke="#ca8a04" stroke-width="2"/>
+    <text x="458" y="148" font-size="11.5" font-weight="800" fill="#854d0e">2. Petrol / Gasoline (C5–C10)</text>
+    <text x="458" y="163" font-size="9.5" font-weight="600" fill="#a16207">Car engine fuel (volatile, easy to ignite)</text>
+
+    <!-- 3. Naphtha / Kerosene -->
+    <line x1="378" y1="204" x2="432" y2="204" stroke="#1e293b" stroke-width="3"/>
+    <polygon points="436,204 427,199 427,209" fill="#1e293b"/>
+    <rect x="440" y="182" width="394" height="42" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
+    <text x="458" y="200" font-size="11.5" font-weight="800" fill="#92400e">3. Kerosene (C10–C16)</text>
+    <text x="458" y="215" font-size="9.5" font-weight="600" fill="#b45309">Jet aircraft fuel &amp; camping stoves</text>
+
+    <!-- 4. Diesel Oil -->
+    <line x1="378" y1="256" x2="432" y2="256" stroke="#1e293b" stroke-width="3"/>
+    <polygon points="436,256 427,251 427,261" fill="#1e293b"/>
+    <rect x="440" y="234" width="394" height="42" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="2"/>
+    <text x="458" y="252" font-size="11.5" font-weight="800" fill="#9a3412">4. Diesel Oil (C14–C20)</text>
+    <text x="458" y="267" font-size="9.5" font-weight="600" fill="#c2410c">Trucks, buses, trains &amp; generators</text>
+
+    <!-- 5. Fuel Oil -->
+    <line x1="378" y1="308" x2="432" y2="308" stroke="#1e293b" stroke-width="3"/>
+    <polygon points="436,308 427,303 427,313" fill="#1e293b"/>
+    <rect x="440" y="286" width="394" height="42" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="2"/>
+    <text x="458" y="304" font-size="11.5" font-weight="800" fill="#991b1b">5. Fuel Oil (C20–C35)</text>
+    <text x="458" y="319" font-size="9.5" font-weight="600" fill="#b91c1c">Ships &amp; power station boilers</text>
+
+    <!-- 6. Bitumen -->
+    <line x1="378" y1="362" x2="432" y2="362" stroke="#1e293b" stroke-width="3"/>
+    <polygon points="436,362 427,357 427,367" fill="#1e293b"/>
+    <rect x="440" y="340" width="394" height="46" rx="10" fill="#e2e8f0" stroke="#334155" stroke-width="2"/>
+    <text x="458" y="360" font-size="11.5" font-weight="800" fill="#0f172a">6. Bitumen (C35+)</text>
+    <text x="458" y="375" font-size="9.5" font-weight="600" fill="#334155">Road surfacing &amp; flat roofs (thick &amp; sticky)</text>
+    <rect x="742" y="352" width="76" height="22" rx="6" fill="#334155"/>
+    <text x="780" y="367" font-size="9" font-weight="800" fill="#ffffff" text-anchor="middle">HIGH B.P.</text>
+  </g>
+
+  <!-- Bottom tip strip -->
+  <rect x="24" y="418" width="812" height="34" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="34" y="424" width="66" height="22" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <text x="67" y="439" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">KEY TIP</text>
+  <text x="112" y="439" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Longer hydrocarbon chains = stronger intermolecular forces = higher boiling point = more viscous (thicker) = darker colour.</text>
+</svg>

@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect x="6" y="6" width="848" height="458" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="16" y="16" width="828" height="438" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header ribbon -->
+  <rect x="28" y="26" width="490" height="40" rx="10" fill="#4f46e5" stroke="#312e81" stroke-width="2"/>
+  <text x="48" y="52" font-size="16" font-weight="800" fill="#ffffff" letter-spacing="0.6">AVERAGES, SPREAD &amp; CUMULATIVE FREQUENCY</text>
+  <text x="826" y="51" font-size="12" font-weight="700" fill="#64748b" text-anchor="end" letter-spacing="1.2">IGCSE MATHEMATICS</text>
+
+  <!-- Left Card: Cumulative Frequency S-Curve -->
+  <g filter="url(#cardShadow)">
+    <rect x="28" y="80" width="452" height="314" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+  </g>
+  <rect x="44" y="94" width="268" height="24" rx="6" fill="#4f46e5"/>
+  <text x="178" y="110" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">1. CUMULATIVE FREQUENCY S-CURVE</text>
+
+  <!-- Chart area -->
+  <rect x="44" y="128" width="420" height="252" rx="10" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+  <!-- Light grid lines -->
+  <line x1="94" y1="150" x2="438" y2="150" stroke="#f1f5f9" stroke-width="1.2"/>
+  <line x1="94" y1="196" x2="438" y2="196" stroke="#f1f5f9" stroke-width="1.2"/>
+  <line x1="94" y1="242" x2="438" y2="242" stroke="#f1f5f9" stroke-width="1.2"/>
+  <line x1="94" y1="288" x2="438" y2="288" stroke="#f1f5f9" stroke-width="1.2"/>
+
+  <!-- Axes -->
+  <line x1="94" y1="334" x2="440" y2="334" stroke="#334155" stroke-width="2.2"/>
+  <line x1="94" y1="146" x2="94" y2="334" stroke="#334155" stroke-width="2.2"/>
+
+  <!-- Y labels (0 to 80) -->
+  <text x="86" y="338" font-size="10" font-weight="700" fill="#475569" text-anchor="end">0</text>
+  <text x="86" y="292" font-size="10" font-weight="800" fill="#16a34a" text-anchor="end">20 (Q₁)</text>
+  <text x="86" y="246" font-size="10" font-weight="800" fill="#dc2626" text-anchor="end">40 (M)</text>
+  <text x="86" y="200" font-size="10" font-weight="800" fill="#2563eb" text-anchor="end">60 (Q₃)</text>
+  <text x="86" y="154" font-size="10" font-weight="700" fill="#475569" text-anchor="end">80 (n)</text>
+
+  <!-- S-Curve -->
+  <path d="M 94,334 C 156,332 198,318 228,288 C 254,262 270,242 292,222 C 318,198 352,162 434,150" fill="none" stroke="#4f46e5" stroke-width="3.6" stroke-linecap="round"/>
+
+  <!-- Drop lines for Q1 (20), Median (40), Q3 (60) -->
+  <!-- Q1 -->
+  <line x1="94" y1="288" x2="228" y2="288" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <line x1="228" y1="288" x2="228" y2="334" stroke="#16a34a" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <circle cx="228" cy="288" r="4.5" fill="#16a34a"/>
+  <text x="228" y="349" font-size="10" font-weight="800" fill="#15803d" text-anchor="middle">Q₁ = 34</text>
+
+  <!-- Median -->
+  <line x1="94" y1="242" x2="270" y2="242" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
+  <line x1="270" y1="242" x2="270" y2="334" stroke="#dc2626" stroke-width="2" stroke-dasharray="4,3"/>
+  <circle cx="270" cy="242" r="4.5" fill="#dc2626"/>
+  <text x="270" y="349" font-size="10" font-weight="800" fill="#b91c1c" text-anchor="middle">Med = 46</text>
+
+  <!-- Q3 -->
+  <line x1="94" y1="196" x2="322" y2="196" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <line x1="322" y1="196" x2="322" y2="334" stroke="#2563eb" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <circle cx="322" cy="196" r="4.5" fill="#2563eb"/>
+  <text x="322" y="349" font-size="10" font-weight="800" fill="#1d4ed8" text-anchor="middle">Q₃ = 58</text>
+
+  <!-- Plot reminder badge -->
+  <rect x="112" y="140" width="186" height="22" rx="6" fill="#fef08a" stroke="#ca8a04" stroke-width="1"/>
+  <text x="205" y="155" font-size="9.8" font-weight="800" fill="#854d0e" text-anchor="middle">Plot at UPPER class boundaries!</text>
+  <text x="268" y="369" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">Data Value (e.g. Time / Score)</text>
+
+  <!-- Right Card: Box Plot & Averages -->
+  <g filter="url(#cardShadow)">
+    <rect x="496" y="80" width="336" height="314" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+  </g>
+  <rect x="512" y="94" width="212" height="24" rx="6" fill="#15803d"/>
+  <text x="618" y="110" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">2. BOX PLOT &amp; IQR</text>
+
+  <!-- Box & Whisker diagram -->
+  <rect x="512" y="128" width="304" height="114" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+  <!-- Whiskers -->
+  <line x1="542" y1="184" x2="604" y2="184" stroke="#1e293b" stroke-width="2.5"/>
+  <line x1="542" y1="170" x2="542" y2="198" stroke="#1e293b" stroke-width="2.5"/>
+  <line x1="726" y1="184" x2="786" y2="184" stroke="#1e293b" stroke-width="2.5"/>
+  <line x1="786" y1="170" x2="786" y2="198" stroke="#1e293b" stroke-width="2.5"/>
+  <!-- Box (Q1 to Q3) -->
+  <rect x="604" y="158" width="122" height="52" fill="#bbf7d0" stroke="#14532d" stroke-width="2.5"/>
+  <!-- Median line -->
+  <line x1="658" y1="158" x2="658" y2="210" stroke="#dc2626" stroke-width="3.5"/>
+  <!-- Labels -->
+  <text x="542" y="220" font-size="10" font-weight="800" fill="#475569" text-anchor="middle">Min</text>
+  <text x="604" y="220" font-size="10" font-weight="800" fill="#15803d" text-anchor="middle">Q₁</text>
+  <text x="658" y="220" font-size="10" font-weight="800" fill="#b91c1c" text-anchor="middle">Med</text>
+  <text x="726" y="220" font-size="10" font-weight="800" fill="#1d4ed8" text-anchor="middle">Q₃</text>
+  <text x="786" y="220" font-size="10" font-weight="800" fill="#475569" text-anchor="middle">Max</text>
+  <!-- IQR bracket -->
+  <path d="M 604,150 L 604,142 L 726,142 L 726,150" fill="none" stroke="#4f46e5" stroke-width="2"/>
+  <text x="665" y="138" font-size="10" font-weight="800" fill="#4338ca" text-anchor="middle">IQR = Q₃ - Q₁ (middle 50%)</text>
+
+  <!-- Mean / Spread summary boxes -->
+  <rect x="512" y="252" width="304" height="44" rx="8" fill="#ffffff" stroke="#16a34a" stroke-width="1.5"/>
+  <text x="664" y="270" font-size="10.5" font-weight="800" fill="#14532d" text-anchor="middle">Estimated Mean (Grouped Data)</text>
+  <text x="664" y="287" font-size="12.5" font-weight="800" fill="#1e293b" text-anchor="middle">Mean ≈ Σ(f × midpoint) ÷ Σf</text>
+
+  <rect x="512" y="304" width="146" height="74" rx="8" fill="#eff6ff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="585" y="324" font-size="10.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">Compare Average</text>
+  <text x="585" y="344" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">Higher median =</text>
+  <text x="585" y="359" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">higher scores</text>
+  <text x="585" y="372" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle">“on average”</text>
+
+  <rect x="670" y="304" width="146" height="74" rx="8" fill="#fefce8" stroke="#eab308" stroke-width="1.5"/>
+  <text x="743" y="324" font-size="10.5" font-weight="800" fill="#854d0e" text-anchor="middle">Compare Spread</text>
+  <text x="743" y="344" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">Smaller IQR =</text>
+  <text x="743" y="359" font-size="10.5" font-weight="700" fill="#334155" text-anchor="middle">more consistent</text>
+  <text x="743" y="372" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle">(ignores outliers!)</text>
+
+  <!-- Key Tip bar -->
+  <rect x="28" y="406" width="804" height="36" rx="10" fill="#fefce8" stroke="#b45309" stroke-width="1.8"/>
+  <rect x="38" y="413" width="68" height="22" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <text x="72" y="428" font-size="10.5" font-weight="900" fill="#78350f" text-anchor="middle">KEY TIP</text>
+  <text x="120" y="429" font-size="12" font-weight="700" fill="#78350f">Always plot cumulative frequency at the UPPER boundary of each class, and join points with a smooth curve. Read Q₁ at ¼n, Median at ½n, Q₃ at ¾n!</text>
+</svg>

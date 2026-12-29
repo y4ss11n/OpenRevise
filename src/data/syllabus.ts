@@ -1418,6 +1418,13 @@ export const UNITS_1_TO_3: SyllabusUnit[] = [
                 ['Pricing Power', 'Lower prices / thinner margins', 'Higher prices for specialised features'],
               ],
             },
+            diagram: {
+              src: '/assets/diagrams/bus_marketing_mix.svg',
+              alt: 'Illustrated 4Ps Marketing Mix diagram showing Product, Price, Place, and Promotion around the Target Customer',
+              caption: 'The 4Ps Marketing Mix: all four elements must match the target customer segment.',
+            },
+            examinerTip:
+              'For 6-mark and 12-mark marketing questions, link every recommendation across at least TWO Ps (e.g. a niche luxury brand needs prestige packaging AND boutique retail Place, not discount supermarkets).',
           },
           {
             heading: 'Product-Orientated vs Market-Orientated & Customer Loyalty',

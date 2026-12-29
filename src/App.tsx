@@ -13,10 +13,14 @@ import {
   LogOut,
   Menu,
   MessageSquareHeart,
+  Moon,
   NotebookPen,
   PanelLeftClose,
+  Search,
   Settings,
+  ShieldCheck,
   Sparkles,
+  Sun,
   Target,
   TrendingUp,
   Trophy,
@@ -31,7 +35,20 @@ import {
 } from './data/curriculum';
 import { getSubjectCode, getSubjectMeta } from './data/subjectsCatalog';
 import { OnboardingWizard } from './components/OnboardingWizard';
+import {
+  dispatchDismissTour,
+  OnboardingQuestsCard,
+  OnboardingTour,
+} from './components/OnboardingTour';
+import { AuthModal } from './components/AuthModal';
 import { OpenReviseLogo } from './components/OpenReviseLogo';
+import {
+  BooksSticker,
+  FlaskSticker,
+  LightbulbSticker,
+  RocketSticker,
+  StopwatchSticker,
+} from './components/StudyDoodleStickers';
 import { OverviewView } from './components/OverviewView';
 import { RevisionView } from './components/RevisionView';
 import { FlashcardsView } from './components/FlashcardsView';
@@ -46,6 +63,14 @@ import { SettingsView } from './components/SettingsView';
 import { LeaderboardView } from './components/LeaderboardView';
 import { CommunityResourcesView } from './components/CommunityResourcesView';
 import { FeedbackView } from './components/FeedbackView';
+import { AdminPanelView } from './components/AdminPanelView';
+import { LegalPagesView } from './components/LegalPagesView';
+import { SiteFooter } from './components/SiteFooter';
+import { GlobalSearchModal } from './components/GlobalSearchModal';
+import { FloatingTimerBulb, FocusTimerPopover } from './components/FocusTimerPopover';
+import { NotificationBell } from './components/NotificationBell';
+import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
+import { updateDocumentSeo } from './lib/seo';
 import type { SubjectKey, WorkspaceTab } from './types/study';
 
 class AppErrorBoundary extends React.Component<
@@ -85,18 +110,23 @@ class AppErrorBoundary extends React.Component<
 
 function WorkspaceShell() {
   const {
+    authReady,
     user,
+    isAdmin,
     profile,
     activeBoard,
     activeSubject,
     enrolledSubjects,
     setActiveSubject,
     setEnrolledSubjects,
-    signIn,
+    openAuthModal,
     signOut,
+    darkMode,
+    toggleDarkMode,
   } = useStudy();
 
   const [activeTab, setActiveTab] = useState<WorkspaceTab>('overview');
+  const [showRevisionPicker, setShowRevisionPicker] = useState<boolean>(true);
   const [selectedTopicId, setSelectedTopicId] = useState<string>(
     SYLLABUS_UNITS[0].topics[0].id
   );
@@ -110,6 +140,19 @@ function WorkspaceShell() {
   );
   // Default closed so the landing hub mirrors the clean minimalist layout; user can slide open anytime
   const [sidebarOpen, setSidebarOpen] = useState<boolean>(false);
+  const [searchOpen, setSearchOpen] = useState<boolean>(false);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+        e.preventDefault();
+        dispatchDismissTour();
+        setSearchOpen((prev) => !prev);
+      }
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   useEffect(() => {
     const mq = window.matchMedia('(min-width: 1024px)');
@@ -137,6 +180,20 @@ function WorkspaceShell() {
     }
   }, [activeSubject, selectedTopicId]);
 
+  useEffect(() => {
+    if (authReady && activeTab === 'admin' && !isAdmin) {
+      setActiveTab('overview');
+    }
+  }, [authReady, activeTab, isAdmin]);
+
+  useEffect(() => {
+    updateDocumentSeo({
+      tab: activeTab,
+      subjectKey: activeSubject,
+      board: activeBoard,
+    });
+  }, [activeTab, activeSubject, activeBoard]);
+
   const handleSelectTopic = (topicId: string, tab?: WorkspaceTab) => {
     const topicSubject = getSubjectForTopicId(topicId);
     if (topicSubject !== activeSubject) {
@@ -147,6 +204,9 @@ function WorkspaceShell() {
     }
     setSelectedTopicId(topicId);
     if (tab) {
+      if (tab === 'revision') {
+        setShowRevisionPicker(false);
+      }
       if (tab === 'quizzes') {
         setQuizLaunchMode((prev) => ({ mode: 'standard', nonce: prev.nonce + 1 }));
       }
@@ -155,6 +215,9 @@ function WorkspaceShell() {
   };
 
   const handleNavigate = (tab: WorkspaceTab) => {
+    if (tab === 'revision') {
+      setShowRevisionPicker(true);
+    }
     if (tab === 'quizzes') {
       setQuizLaunchMode((prev) => ({ mode: 'standard', nonce: prev.nonce + 1 }));
     }
@@ -171,6 +234,7 @@ function WorkspaceShell() {
     setActiveSubject(key);
     const first = getTopicsForSubject(key)[0];
     if (first) setSelectedTopicId(first.id);
+    setShowRevisionPicker(false);
     setActiveTab('revision');
   };
 
@@ -220,6 +284,9 @@ function WorkspaceShell() {
           <PanelLeftClose className="w-4 h-4 shrink-0 text-ink-muted" />
           <span>Hide menu</span>
         </button>
+
+        {/* Onboarding Quests Checklist Card */}
+        <OnboardingQuestsCard activeTab={activeTab} onNavigate={handleNavigate} />
 
         {/* Workspace Home */}
         <div className="space-y-1">
@@ -365,10 +432,43 @@ function WorkspaceShell() {
             <span className="truncate">Feedback</span>
           </button>
         </div>
+
+        {/* Owner Controls (verified owner only) */}
+        {isAdmin && (
+          <div className="space-y-1">
+            <p className="px-3 text-[11px] font-semibold text-ink-muted">Owner Controls</p>
+            <button
+              type="button"
+              onClick={() => handleNavigate('admin')}
+              className={navItemClass(activeTab === 'admin')}
+            >
+              <ShieldCheck className="w-4 h-4 shrink-0 text-accent" />
+              <span className="truncate">Admin Panel</span>
+            </button>
+          </div>
+        )}
       </div>
 
       {/* Footer Account Status */}
       <div className="pt-3 border-t border-hairline px-2 space-y-2">
+        <button
+          type="button"
+          onClick={toggleDarkMode}
+          aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+          className="w-full inline-flex items-center justify-between gap-2 px-3 py-1.5 rounded-lg border border-hairline bg-subtle/60 hover-bg-subtle text-xs font-semibold text-ink cursor-pointer transition-colors"
+        >
+          <span className="inline-flex items-center gap-1.5">
+            {darkMode ? (
+              <Sun className="w-3.5 h-3.5 text-accent" />
+            ) : (
+              <Moon className="w-3.5 h-3.5 text-accent" />
+            )}
+            {darkMode ? 'Light mode' : 'Dark mode'}
+          </span>
+          <span className="text-[10px] font-mono text-ink-muted uppercase">
+            {darkMode ? 'ON' : 'OFF'}
+          </span>
+        </button>
         <div className="text-[11px] text-ink-muted space-y-0.5">
           <p className="font-semibold text-ink truncate">{profile.displayName}</p>
           <p className="tabular-nums truncate">
@@ -385,14 +485,23 @@ function WorkspaceShell() {
             Sign Out
           </button>
         ) : (
-          <button
-            type="button"
-            onClick={() => void signIn()}
-            className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg btn-accent text-xs font-bold cursor-pointer"
-          >
-            <LogIn className="w-3.5 h-3.5" />
-            Sign In to Sync
-          </button>
+          <div className="space-y-1.5">
+            <button
+              type="button"
+              onClick={() => openAuthModal('signin')}
+              className="w-full inline-flex items-center justify-center gap-1.5 px-3 py-1.5 rounded-lg btn-accent text-xs font-bold cursor-pointer"
+            >
+              <LogIn className="w-3.5 h-3.5" />
+              Sign In
+            </button>
+            <button
+              type="button"
+              onClick={() => openAuthModal('signup')}
+              className="w-full inline-flex items-center justify-center px-3 py-1.5 rounded-lg border border-hairline bg-surface hover-bg-subtle text-xs font-semibold text-ink cursor-pointer"
+            >
+              Create Account
+            </button>
+          </div>
         )}
       </div>
     </div>
@@ -409,30 +518,31 @@ function WorkspaceShell() {
   const isOverview = activeTab === 'overview';
 
   return (
-    <div className="min-h-screen workspace-canvas flex flex-col">
+    <div className="min-h-screen workspace-canvas flex flex-col overflow-x-clip">
       {/* Top Header: Seamless emerald-teal hero bar on Overview, clean workspace bar inside study tabs */}
       <header
-        className={`sticky top-0 z-30 transition-colors ${
+        className={`sticky top-0 z-30 w-full transition-colors ${
           isOverview
-            ? 'bg-[#0e5a50] border-b border-white/10 text-white'
-            : 'border-b border-hairline bg-[color:var(--bg-canvas)]/95 backdrop-blur-sm'
+            ? 'or-glass-hero-nav border-b border-white/15 text-white'
+            : 'or-glass-nav border-b border-hairline'
         }`}
       >
         <div
-          className={`mx-auto px-4 md:px-6 h-16 flex items-center justify-between gap-6 ${
-            isOverview ? 'max-w-[1360px]' : 'max-w-[1040px]'
+          className={`mx-auto px-3 sm:px-5 h-16 flex items-center justify-between gap-4 ${
+            isOverview ? 'max-w-[1440px]' : 'max-w-[1040px]'
           }`}
         >
           {/* Zone 1: Menu Drawer Toggle + Brand Wordmark */}
-          <div className="flex items-center gap-3 shrink-0">
+          <div className="flex items-center gap-2.5 sm:gap-3 shrink-0">
             <button
               type="button"
+              data-tour="menu-toggle"
               onClick={toggleSidebar}
               aria-label={sidebarOpen ? 'Hide study menu' : 'Open study menu'}
               title={sidebarOpen ? 'Hide study menu' : 'Open study menu'}
               className={`p-2 rounded-lg border transition-colors cursor-pointer ${
                 isOverview
-                  ? 'border-white/20 bg-white/10 text-white hover:bg-white/20'
+                  ? 'border-white/25 text-white or-hero-icon-btn'
                   : 'border-hairline bg-surface text-ink-2 hover:text-ink hover-bg-subtle'
               }`}
             >
@@ -445,7 +555,7 @@ function WorkspaceShell() {
                 e.preventDefault();
                 handleNavigate('overview');
               }}
-              className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-2.5 whitespace-nowrap shrink-0 rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40"
             >
               <OpenReviseLogo size={30} />
               <span
@@ -458,21 +568,19 @@ function WorkspaceShell() {
             </a>
           </div>
 
-          {/* Zone 2: Horizontal Primary Links on Overview (matching reference screenshot) */}
+          {/* Zone 2: Horizontal Primary Links on Overview */}
           {isOverview && (
             <nav
               aria-label="Primary navigation"
-              className="hidden md:flex items-center gap-6 text-[13px] font-semibold text-white/90"
+              className="hidden xl:flex flex-1 items-center justify-center gap-5 2xl:gap-7 text-[13px] font-semibold text-white/90 min-w-0 px-2"
             >
               {(
                 [
                   { id: 'revision', label: 'Notes' },
-                  { id: 'flashcards', label: 'Flashcards' },
-                  { id: 'quizzes', label: 'Quizzes' },
                   { id: 'pastpapers', label: 'Past Papers' },
-                  { id: 'community', label: 'Community' },
-                  { id: 'leaderboard', label: 'Leaderboard' },
+                  { id: 'quizzes', label: 'Quizzes' },
                   { id: 'feedback', label: 'Feedback' },
+                  { id: 'community', label: 'Community' },
                 ] as Array<{ id: WorkspaceTab; label: string }>
               ).map((item) => (
                 <button
@@ -484,39 +592,128 @@ function WorkspaceShell() {
                   {item.label}
                 </button>
               ))}
+              {isAdmin && (
+                <button
+                  type="button"
+                  onClick={() => handleNavigate('admin')}
+                  className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/15 border border-white/25 text-white hover:bg-white/25 transition-colors whitespace-nowrap shrink-0 cursor-pointer text-xs font-bold"
+                >
+                  <ShieldCheck className="w-3.5 h-3.5" />
+                  Admin
+                </button>
+              )}
             </nav>
           )}
 
-          {/* Zone 3: Auth & Primary Action / Workspace Controls */}
+          {/* Zone 3: Global Utilities, Auth & Primary Action */}
           {isOverview ? (
-            <div className="flex items-center gap-3 shrink-0">
+            <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
+              <button
+                type="button"
+                data-tour="search-btn"
+                onClick={() => {
+                  dispatchDismissTour();
+                  setSearchOpen(true);
+                }}
+                aria-label="Quick search (Ctrl+K)"
+                title="Quick search (Ctrl+K)"
+                className="p-2 rounded-lg border border-white/25 text-white or-hero-icon-btn cursor-pointer"
+              >
+                <Search className="w-3.5 h-3.5" />
+              </button>
+
+              <div data-tour="timer-btn" className="shrink-0">
+                <FocusTimerPopover darkHeader />
+              </div>
+              <NotificationBell darkHeader onNavigate={handleNavigate} />
+
+              <button
+                type="button"
+                onClick={toggleDarkMode}
+                aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+                title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+                className="p-2 rounded-lg border border-white/25 text-white or-hero-icon-btn cursor-pointer"
+              >
+                {darkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+              </button>
+
+              <div className="hidden min-[1440px]:block">
+                <PWAInstallButton variant="header-dark" />
+              </div>
+
               {user ? (
                 <button
                   type="button"
                   onClick={() => void signOut()}
-                  className="hidden sm:inline-block text-[13px] font-semibold text-white/90 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  className="hidden sm:inline-block text-[13px] font-semibold text-white/90 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer ml-1"
                 >
                   Sign out
                 </button>
               ) : (
-                <button
-                  type="button"
-                  onClick={() => void signIn()}
-                  className="hidden sm:inline-block text-[13px] font-semibold text-white/90 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
-                >
-                  Sign in
-                </button>
+                <>
+                  <button
+                    type="button"
+                    onClick={() => openAuthModal('signin')}
+                    className="hidden sm:inline-block text-[13px] font-semibold text-white/90 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer ml-1"
+                  >
+                    Sign in
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openAuthModal('signup')}
+                    className="hidden md:inline-block text-[13px] font-semibold text-white/90 hover:text-white transition-colors whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    Create account
+                  </button>
+                </>
               )}
 
               <button
                 type="button"
+                data-tour="primary-cta"
                 onClick={() => handleNavigate('revision')}
-                className="sticker-nav-btn px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer"
+                className="sticker-nav-btn px-3.5 sm:px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap shrink-0 cursor-pointer"
               >
                 {user ? 'Start revising' : 'Get started'}
               </button>
             </div>
-          ) : null}
+          ) : (
+            <div className="flex items-center gap-2 shrink-0">
+              <button
+                type="button"
+                data-tour="search-btn"
+                onClick={() => {
+                  dispatchDismissTour();
+                  setSearchOpen(true);
+                }}
+                aria-label="Quick search (Ctrl+K)"
+                title="Quick search (Ctrl+K)"
+                className="inline-flex items-center gap-2 px-2.5 py-1.5 rounded-lg border border-hairline bg-surface hover-bg-subtle text-ink-2 hover:text-ink text-xs font-semibold cursor-pointer transition-colors"
+              >
+                <Search className="w-3.5 h-3.5" />
+                <span className="hidden sm:inline">Search</span>
+                <span className="hidden md:inline font-mono text-[10px] text-ink-muted px-1 py-0.5 rounded bg-subtle border border-hairline">
+                  Ctrl+K
+                </span>
+              </button>
+              <div data-tour="timer-btn" className="shrink-0">
+                <FocusTimerPopover />
+              </div>
+              <NotificationBell onNavigate={handleNavigate} />
+              <button
+                type="button"
+                onClick={toggleDarkMode}
+                aria-label={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+                title={darkMode ? 'Switch to light mode' : 'Switch to dark mode'}
+                className="p-2 rounded-lg border border-hairline bg-surface hover-bg-subtle text-ink-2 hover:text-ink cursor-pointer transition-colors"
+              >
+                {darkMode ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
+              </button>
+              <div className="hidden sm:block">
+                <PWAInstallButton variant="header" />
+              </div>
+            </div>
+          )}
         </div>
       </header>
 
@@ -531,7 +728,7 @@ function WorkspaceShell() {
             }}
             transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
             aria-hidden={!sidebarOpen}
-            className={`shrink-0 bg-surface overflow-hidden ${
+            className={`shrink-0 or-glass-sidebar overflow-hidden ${
               sidebarOpen ? 'border-r border-hairline' : 'border-r-0 pointer-events-none'
             }`}
           >
@@ -565,7 +762,7 @@ function WorkspaceShell() {
                 animate={{ x: 0, opacity: 1 }}
                 exit={{ x: -264, opacity: 0.9 }}
                 transition={{ duration: 0.26, ease: [0.22, 1, 0.36, 1] }}
-                className="fixed inset-y-16 left-0 z-30 w-64 bg-surface border-r border-hairline shadow-xl overflow-hidden"
+                className="fixed inset-y-16 left-0 z-30 w-64 or-glass-sidebar border-r border-hairline shadow-xl overflow-hidden"
               >
                 {sidebarContent}
               </motion.aside>
@@ -590,9 +787,9 @@ function WorkspaceShell() {
                   className="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-2 hover:text-ink transition-colors cursor-pointer"
                 >
                   <ArrowLeft className="w-3.5 h-3.5" />
-                  All subjects
+                  {activeTab === 'revision' && showRevisionPicker ? 'Home' : 'All subjects'}
                 </button>
-                {showSubjectSubnav && (
+                {showSubjectSubnav && !(activeTab === 'revision' && showRevisionPicker) && (
                   <span className="text-xs text-ink-muted tabular-nums">
                     · {subjectMeta.name} ({activeBoard === 'EDX' ? 'Edexcel' : 'Cambridge'}{' '}
                     {subjectCode})
@@ -600,28 +797,29 @@ function WorkspaceShell() {
                 )}
               </div>
 
-              {showSubjectSubnav && (
-                <nav className="flex flex-wrap items-center gap-1.5">
+              {showSubjectSubnav && !(activeTab === 'revision' && showRevisionPicker) && (
+                <nav className="flex flex-wrap items-center gap-1 p-1 rounded-xl or-glass-pill">
                   {(
                     [
-                      { id: 'revision', label: 'Revision Notes' },
-                      { id: 'flashcards', label: 'Flashcards' },
-                      { id: 'quizzes', label: 'Quizzes' },
-                      { id: 'pastpapers', label: 'Past Papers' },
-                      { id: 'mistakes', label: 'Mistakes' },
-                      { id: 'assistant', label: 'AI Assistant' },
-                    ] as Array<{ id: WorkspaceTab; label: string }>
+                      { id: 'revision', label: 'Revision Notes', sticker: <BooksSticker className="w-4 h-4 shrink-0" /> },
+                      { id: 'flashcards', label: 'Flashcards', sticker: <LightbulbSticker className="w-4 h-4 shrink-0" /> },
+                      { id: 'quizzes', label: 'Quizzes', sticker: <RocketSticker className="w-4 h-4 shrink-0" /> },
+                      { id: 'pastpapers', label: 'Past Papers', sticker: <StopwatchSticker className="w-4 h-4 shrink-0" /> },
+                      { id: 'mistakes', label: 'Mistakes', sticker: null },
+                      { id: 'assistant', label: 'AI Assistant', sticker: <FlaskSticker className="w-4 h-4 shrink-0" /> },
+                    ] as Array<{ id: WorkspaceTab; label: string; sticker: React.ReactNode }>
                   ).map((item) => (
                     <button
                       key={item.id}
                       type="button"
                       onClick={() => handleNavigate(item.id)}
-                      className={`px-2.5 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-semibold transition-colors cursor-pointer ${
                         activeTab === item.id
                           ? 'btn-accent'
                           : 'text-ink-2 hover:text-ink hover-bg-subtle'
                       }`}
                     >
+                      {item.sticker}
                       {item.label}
                     </button>
                   ))}
@@ -643,6 +841,9 @@ function WorkspaceShell() {
               selectedTopicId={selectedTopicId}
               onSelectTopic={handleSelectTopic}
               onLaunchMixedPractice={handleLaunchMixedPractice}
+              showPicker={showRevisionPicker}
+              onPickSubject={handleOpenSubject}
+              onShowPicker={() => setShowRevisionPicker(true)}
             />
           )}
           {activeTab === 'flashcards' && (
@@ -674,16 +875,45 @@ function WorkspaceShell() {
           {activeTab === 'leaderboard' && <LeaderboardView />}
           {activeTab === 'community' && <CommunityResourcesView />}
           {activeTab === 'feedback' && <FeedbackView />}
+          {activeTab === 'admin' && isAdmin && <AdminPanelView />}
           {activeTab === 'settings' && <SettingsView />}
+          {(activeTab === 'about' || activeTab === 'privacy' || activeTab === 'terms') && (
+            <LegalPagesView page={activeTab} onNavigate={handleNavigate} />
+          )}
         </main>
       </div>
+
+      <SiteFooter onNavigate={handleNavigate} />
+
+      <GlobalSearchModal
+        open={searchOpen}
+        onClose={() => setSearchOpen(false)}
+        onNavigate={handleNavigate}
+        onSelectTopic={handleSelectTopic}
+        onOpenSubject={handleOpenSubject}
+      />
+
+      <FloatingTimerBulb />
+
+      <OnboardingTour
+        sidebarOpen={sidebarOpen}
+        setSidebarOpen={setSidebarOpen}
+        onNavigateOverview={() => setActiveTab('overview')}
+      />
+
+      <OfflineIndicator />
     </div>
   );
 }
 
 function AppRoot() {
   const { onboardingComplete } = useStudy();
-  return onboardingComplete ? <WorkspaceShell /> : <OnboardingWizard />;
+  return (
+    <>
+      {onboardingComplete ? <WorkspaceShell /> : <OnboardingWizard />}
+      <AuthModal />
+    </>
+  );
 }
 
 export default function App() {

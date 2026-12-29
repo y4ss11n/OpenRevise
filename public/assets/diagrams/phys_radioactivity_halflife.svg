@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470">
+  <rect width="860" height="470" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="458" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="24" y="18" width="386" height="32" rx="10" fill="#0284c7" stroke="#075985" stroke-width="2"/>
+  <text x="217" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.4">ALPHA, BETA, GAMMA &amp; HALF-LIFE</text>
+  <text x="832" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">IGCSE PHYSICS</text>
+
+  <!-- Left: Penetration Power Diagram -->
+  <g transform="translate(26, 68)">
+    <rect x="0" y="0" width="446" height="224" rx="16" fill="#fefce8" stroke="#fde047" stroke-width="2"/>
+    <text x="223" y="24" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#854d0e" text-anchor="middle">PENETRATING POWER &amp; IONISING ABILITY</text>
+
+    <!-- Barrier columns -->
+    <rect x="190" y="44" width="14" height="148" rx="3" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+    <text x="197" y="208" font-family="system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#334155" text-anchor="middle">Paper</text>
+
+    <rect x="282" y="44" width="22" height="148" rx="3" fill="#cbd5e1" stroke="#334155" stroke-width="2"/>
+    <text x="293" y="208" font-family="system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#334155" text-anchor="middle">Al (5 mm)</text>
+
+    <rect x="378" y="44" width="38" height="148" rx="3" fill="#475569" stroke="#0f172a" stroke-width="2"/>
+    <text x="397" y="208" font-family="system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#0f172a" text-anchor="middle">Thick Pb</text>
+
+    <!-- Alpha ray -->
+    <text x="26" y="76" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#dc2626">α ALPHA (⁴₂He)</text>
+    <text x="26" y="90" font-family="system-ui, sans-serif" font-size="7.8" font-weight="700" fill="#991b1b">Charge +2 · Most ionising!</text>
+    <line x1="138" y1="74" x2="188" y2="74" stroke="#dc2626" stroke-width="5"/>
+    <circle cx="188" cy="74" r="5" fill="#dc2626"/>
+
+    <!-- Beta ray -->
+    <text x="26" y="122" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#2563eb">β BETA (⁰₋₁e)</text>
+    <text x="26" y="136" font-family="system-ui, sans-serif" font-size="7.8" font-weight="700" fill="#1e40af">Charge −1 · Medium ionising</text>
+    <line x1="138" y1="120" x2="280" y2="120" stroke="#2563eb" stroke-width="4"/>
+    <circle cx="280" cy="120" r="4.5" fill="#2563eb"/>
+
+    <!-- Gamma ray -->
+    <text x="26" y="168" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#7c3aed">γ GAMMA (wave)</text>
+    <text x="26" y="182" font-family="system-ui, sans-serif" font-size="7.8" font-weight="700" fill="#5b21b6">No charge · Weakly ionising</text>
+    <path d="M138,166 Q146,158 154,166 T170,166 T186,166 T202,166 T218,166 T234,166 T250,166 T266,166 T282,166 T298,166 T314,166 T330,166 T346,166 T362,166 T378,166 T394,166" fill="none" stroke="#7c3aed" stroke-width="3.2"/>
+  </g>
+
+  <!-- Right: Half-Life Decay Curve -->
+  <g transform="translate(488, 68)">
+    <rect x="0" y="0" width="346" height="224" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <text x="173" y="24" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">HALF-LIFE DECAY CURVE (t₁/₂ = 2 days)</text>
+    <line x1="48" y1="184" x2="322" y2="184" stroke="#334155" stroke-width="2.2"/>
+    <line x1="48" y1="42" x2="48" y2="184" stroke="#334155" stroke-width="2.2"/>
+    <text x="40" y="54" font-family="system-ui, sans-serif" font-size="8.4" font-weight="800" fill="#334155" text-anchor="end">800</text>
+    <text x="40" y="118" font-family="system-ui, sans-serif" font-size="8.4" font-weight="800" fill="#334155" text-anchor="end">400</text>
+    <text x="40" y="150" font-family="system-ui, sans-serif" font-size="8.4" font-weight="800" fill="#334155" text-anchor="end">200</text>
+    <text x="40" y="166" font-family="system-ui, sans-serif" font-size="8.4" font-weight="800" fill="#334155" text-anchor="end">100</text>
+
+    <path d="M48,50 C88,92 112,112 136,116 C176,144 206,148 224,150 C264,162 288,166 312,168" fill="none" stroke="#dc2626" stroke-width="3.8" stroke-linecap="round"/>
+    <circle cx="48" cy="50" r="4.5" fill="#dc2626"/>
+    <circle cx="136" cy="116" r="4.5" fill="#dc2626"/>
+    <circle cx="224" cy="150" r="4.5" fill="#dc2626"/>
+    <circle cx="312" cy="168" r="4.5" fill="#dc2626"/>
+    <line x1="136" y1="116" x2="136" y2="184" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <line x1="224" y1="150" x2="224" y2="184" stroke="#2563eb" stroke-width="1.5" stroke-dasharray="4 3"/>
+    <text x="136" y="200" font-family="system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#1e40af" text-anchor="middle">1 t₁/₂ (2d)</text>
+    <text x="224" y="200" font-family="system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#1e40af" text-anchor="middle">2 t₁/₂ (4d)</text>
+    <text x="308" y="200" font-family="system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#1e40af" text-anchor="middle">3 t₁/₂ (6d)</text>
+    <text x="224" y="80" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#991b1b" text-anchor="middle">800 → 400 → 200 → 100</text>
+  </g>
+
+  <!-- Bottom: Fission vs Fusion + Decay Equations -->
+  <g transform="translate(26, 306)">
+    <rect x="0" y="0" width="808" height="100" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+    <g transform="translate(18, 16)">
+      <rect x="0" y="0" width="248" height="68" rx="11" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+      <text x="124" y="20" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#991b1b" text-anchor="middle">ALPHA DECAY</text>
+      <text x="124" y="40" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">Mass −4  ·  Atomic −2</text>
+      <text x="124" y="56" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#475569" text-anchor="middle">²³⁸₉₂U → ²³⁴₉₀Th + ⁴₂He</text>
+
+      <rect x="262" y="0" width="248" height="68" rx="11" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="386" y="20" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#1e40af" text-anchor="middle">BETA DECAY</text>
+      <text x="386" y="40" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">Mass ±0  ·  Atomic +1</text>
+      <text x="386" y="56" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#475569" text-anchor="middle">Neutron → proton + e⁻</text>
+
+      <rect x="524" y="0" width="248" height="68" rx="11" fill="#fef3c7" stroke="#d97706" stroke-width="1.6"/>
+      <text x="648" y="20" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">FISSION vs FUSION</text>
+      <text x="648" y="38" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="#78350f" text-anchor="middle">Fission = SPLITS large nucleus (U-235)</text>
+      <text x="648" y="54" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="#78350f" text-anchor="middle">Fusion = JOINS light nuclei (H → He, stars)</text>
+    </g>
+  </g>
+
+  <rect x="24" y="418" width="812" height="34" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="34" y="424" width="66" height="22" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <text x="67" y="439" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">KEY TIP</text>
+  <text x="112" y="439" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Always subtract BACKGROUND radiation count rate BEFORE calculating half-life! Decay is random &amp; spontaneous.</text>
+</svg>

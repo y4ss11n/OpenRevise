@@ -21,13 +21,14 @@ import {
   XCircle,
 } from 'lucide-react';
 import { useStudy } from '../context/StudyContext';
+import { EmailVerifyBanner } from './AuthModal';
+import { GlobeSticker } from './StudyDoodleStickers';
 import { getSubjectMeta, SUBJECTS_CATALOG } from '../data/subjectsCatalog';
 import {
   createCommunityResource,
   deleteCommunityResource,
   fetchCommunityResources,
   fetchUserVotedResourceIds,
-  isCurrentUserAdmin,
   toggleCommunityVote,
   updateCommunityResourceStatus,
 } from '../lib/firebase';
@@ -107,8 +108,7 @@ function typeLabel(type: CommunityResourceType): string {
 }
 
 export function CommunityResourcesView() {
-  const { user, profile, activeSubject, getSubjectBoard, signIn } = useStudy();
-  const isAdmin = isCurrentUserAdmin(user);
+  const { user, isAdmin, profile, activeSubject, getSubjectBoard, signIn, openAuthModal } = useStudy();
 
   const [resources, setResources] = useState<CommunityResourceRecord[]>([]);
   const [votedIds, setVotedIds] = useState<Set<string>>(new Set());
@@ -131,6 +131,8 @@ export function CommunityResourcesView() {
   const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
   const [deletingId, setDeletingId] = useState<string | null>(null);
   const [actionNotice, setActionNotice] = useState<string | null>(null);
+
+  // Curated Vault explorer state
 
   // Contribute Form
   const [formType, setFormType] = useState<CommunityResourceType>('sheet');
@@ -442,9 +444,12 @@ export function CommunityResourcesView() {
             <Users className="w-3.5 h-3.5" />
             Community hub
           </span>
-          <h1 className="text-3xl sm:text-4xl font-bold text-[color:var(--ink-strong)]">
-            Community materials
-          </h1>
+          <div className="flex items-center gap-3">
+            <GlobeSticker className="w-11 h-11 shrink-0 -rotate-6" />
+            <h1 className="text-3xl sm:text-4xl font-bold text-[color:var(--ink-strong)]">
+              Community materials
+            </h1>
+          </div>
           <p className="text-sm text-ink-2 leading-relaxed">
             Browse revision sheets, summary PDFs, diagrams, and helpful links shared by other
             IGCSE &amp; O Level students — or contribute your own notes to help everyone revise.
@@ -974,22 +979,39 @@ export function CommunityResourcesView() {
             {!user ? (
               <div className="rounded-xl border border-hairline bg-subtle/50 p-5 text-center space-y-3">
                 <p className="text-sm font-semibold text-ink">
-                  Sign in with Google to share materials with the community.
+                  Sign in or create an account to share materials with the community.
                 </p>
                 <p className="text-xs text-ink-muted">
                   Only your display name appears publicly — your email is never shown.
                 </p>
-                <button
-                  type="button"
-                  onClick={() => void signIn()}
-                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg btn-accent text-xs font-bold cursor-pointer"
-                >
-                  <LogIn className="w-4 h-4" />
-                  Continue with Google
-                </button>
+                <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                  <button
+                    type="button"
+                    onClick={() => void signIn()}
+                    className="inline-flex items-center gap-2 px-4 py-2.5 rounded-lg btn-accent text-xs font-bold cursor-pointer"
+                  >
+                    <LogIn className="w-4 h-4" />
+                    Continue with Google
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openAuthModal('signin')}
+                    className="px-4 py-2.5 rounded-lg border border-hairline bg-surface hover-bg-subtle text-xs font-bold text-ink cursor-pointer"
+                  >
+                    Sign in with email
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => openAuthModal('signup')}
+                    className="px-4 py-2.5 rounded-lg border border-hairline bg-subtle hover-bg-hover text-xs font-bold text-ink cursor-pointer"
+                  >
+                    Create account
+                  </button>
+                </div>
               </div>
             ) : (
               <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
+                <EmailVerifyBanner />
                 {/* Mode tabs */}
                 <div className="grid grid-cols-3 gap-1.5 p-1 rounded-xl bg-subtle border border-hairline">
                   {(

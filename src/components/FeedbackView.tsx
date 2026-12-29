@@ -10,10 +10,10 @@ import {
   Trash2,
 } from 'lucide-react';
 import { useStudy } from '../context/StudyContext';
+import { EmailVerifyBanner } from './AuthModal';
 import {
   deleteFeedbackEntry,
   fetchFeedbackEntries,
-  isCurrentUserAdmin,
   submitFeedbackEntry,
   updateFeedbackStatus,
 } from '../lib/firebase';
@@ -81,8 +81,7 @@ function parseFriendlyError(err: unknown, fallback: string): string {
 }
 
 export function FeedbackView() {
-  const { user, profile, signIn } = useStudy();
-  const isAdmin = isCurrentUserAdmin(user);
+  const { user, isAdmin, profile, signIn, openAuthModal } = useStudy();
 
   const [category, setCategory] = useState<FeedbackCategory>('improvement');
   const [pageContext, setPageContext] = useState('');
@@ -270,28 +269,44 @@ export function FeedbackView() {
           {!user ? (
             <div className="text-center py-4 space-y-3">
               <p className="text-sm font-semibold text-ink">
-                Sign in with Google to send feedback directly to the creator.
+                Sign in or create an account to send feedback directly to the creator.
               </p>
               <p className="text-xs text-ink-muted max-w-md mx-auto">
                 Signing in prevents spam and lets you check the status of your suggestions later.
               </p>
-              <button
-                type="button"
-                onClick={() => void signIn()}
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl btn-accent text-xs font-bold cursor-pointer"
-              >
-                <LogIn className="w-4 h-4" />
-                Continue with Google
-              </button>
+              <div className="flex flex-wrap items-center justify-center gap-2 pt-1">
+                <button
+                  type="button"
+                  onClick={() => void signIn()}
+                  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl btn-accent text-xs font-bold cursor-pointer"
+                >
+                  <LogIn className="w-4 h-4" />
+                  Continue with Google
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openAuthModal('signin')}
+                  className="px-4 py-2.5 rounded-xl border border-hairline bg-surface hover-bg-subtle text-xs font-bold text-ink cursor-pointer"
+                >
+                  Sign in with email
+                </button>
+                <button
+                  type="button"
+                  onClick={() => openAuthModal('signup')}
+                  className="px-4 py-2.5 rounded-xl border border-hairline bg-subtle hover-bg-hover text-xs font-bold text-ink cursor-pointer"
+                >
+                  Create account
+                </button>
+              </div>
             </div>
           ) : (
             <form onSubmit={(e) => void handleSubmit(e)} className="space-y-4">
+              <EmailVerifyBanner />
               {user.email && (
                 <div className="flex flex-wrap items-center gap-1.5 rounded-lg bg-subtle border border-hairline px-3 py-2 text-xs text-ink-2">
                   <Mail className="w-3.5 h-3.5 text-accent shrink-0" />
                   <span>
-                    Sending as <strong className="text-ink">{profile.displayName || user.displayName || 'Student'}</strong>{' '}
-                    (<span className="font-mono text-[11px]">{user.email}</span>) — attached automatically from your verified account.
+                    Sending as <strong className="text-ink">{profile.displayName || user.displayName || 'Student'}</strong> — your verified account email is attached automatically for replies.
                   </span>
                 </div>
               )}
@@ -424,7 +439,7 @@ export function FeedbackView() {
                     ))}
                   </div>
                   <p className="text-[11px] font-medium text-ink-muted">
-                    Private inbox for {user.email}
+                    Private owner inbox
                   </p>
                 </div>
 
@@ -437,8 +452,8 @@ export function FeedbackView() {
                     <Mail className="w-3.5 h-3.5 shrink-0" />
                     <span>
                       {emailConfigured
-                        ? `Email forwarding is active — new feedback is emailed to ${user.email} with Reply-To set to the student's verified email.`
-                        : `Email forwarding needs a free Resend API key (RESEND_API_KEY) added in Secrets/Variables to also send alerts to ${user.email}. Until then, all feedback appears here.`}
+                        ? "Email forwarding is active — new feedback is sent privately with Reply-To set to the student's verified email."
+                        : 'Email forwarding needs a free Resend API key (RESEND_API_KEY) added in Secrets/Variables to send email alerts. Until then, all feedback appears here.'}
                     </span>
                   </div>
                 )}
@@ -487,14 +502,16 @@ export function FeedbackView() {
                           {isAdmin && (
                             <>
                               <span className="font-semibold text-ink">{item.authorName}</span>
-                              {item.authorEmail && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(item.authorEmail) && (
-                                <a
-                                  href={`mailto:${encodeURIComponent(item.authorEmail)}?subject=${encodeURIComponent(`Re: OpenRevise Feedback (${categoryLabel(item.category)})`)}`}
-                                  className="font-mono text-accent hover:underline"
-                                >
-                                  {item.authorEmail}
-                                </a>
-                              )}
+                              {item.authorEmail &&
+                                item.authorId !== user.uid &&
+                                /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(item.authorEmail) && (
+                                  <a
+                                    href={`mailto:${encodeURIComponent(item.authorEmail)}?subject=${encodeURIComponent(`Re: OpenRevise Feedback (${categoryLabel(item.category)})`)}`}
+                                    className="font-mono text-accent hover:underline"
+                                  >
+                                    {item.authorEmail}
+                                  </a>
+                                )}
                               <span aria-hidden="true">·</span>
                             </>
                           )}

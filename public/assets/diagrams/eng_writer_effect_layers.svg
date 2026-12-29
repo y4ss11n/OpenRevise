@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="860" height="360">
+  <rect width="860" height="360" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="348" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="24" y="18" width="348" height="32" rx="10" fill="#ec4899" stroke="#9d174d" stroke-width="2"/>
+  <text x="198" y="39" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">WRITER'S EFFECT: 4-STEP ZOOM METHOD</text>
+
+  <!-- 4 playful step cards connected by cheerful arrows -->
+  <g transform="translate(28, 80)" font-family="system-ui, sans-serif">
+    <!-- Step 1 -->
+    <rect width="182" height="202" rx="16" fill="#dbeafe" stroke="#1e293b" stroke-width="2.4"/>
+    <rect x="14" y="14" width="28" height="28" rx="7" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
+    <text x="28" y="33" font-size="15" font-weight="800" fill="#0f172a" text-anchor="middle">1</text>
+    <text x="52" y="33" font-size="14" font-weight="800" fill="#1e3a8a">QUOTE</text>
+    <text x="16" y="66" font-size="11.5" font-weight="600" fill="#1e40af">Pick a SHORT, vivid</text>
+    <text x="16" y="83" font-size="11.5" font-weight="600" fill="#1e40af">phrase or image —</text>
+    <text x="16" y="100" font-size="11.5" font-weight="600" fill="#1e40af">not a whole line!</text>
+    <rect x="16" y="122" width="150" height="60" rx="10" fill="#ffffff" stroke="#3b82f6" stroke-width="1.6"/>
+    <text x="91" y="146" font-size="10.5" font-style="italic" font-weight="700" fill="#1e3a8a" text-anchor="middle">"the shadows clawed</text>
+    <text x="91" y="162" font-size="10.5" font-style="italic" font-weight="700" fill="#1e3a8a" text-anchor="middle">at the hallway"</text>
+
+    <!-- Arrow -->
+    <polygon points="190,101 206,92 206,110" fill="#10b981" transform="rotate(180 198 101)"/>
+
+    <!-- Step 2 -->
+    <rect x="208" width="182" height="202" rx="16" fill="#fef3c7" stroke="#1e293b" stroke-width="2.4"/>
+    <rect x="222" y="14" width="28" height="28" rx="7" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
+    <text x="236" y="33" font-size="15" font-weight="800" fill="#0f172a" text-anchor="middle">2</text>
+    <text x="260" y="33" font-size="14" font-weight="800" fill="#92400e">MEANING</text>
+    <text x="224" y="66" font-size="11.5" font-weight="600" fill="#78350f">Briefly state the</text>
+    <text x="224" y="83" font-size="11.5" font-weight="600" fill="#78350f">LITERAL meaning in</text>
+    <text x="224" y="100" font-size="11.5" font-weight="600" fill="#78350f">your own words.</text>
+    <rect x="224" y="122" width="150" height="60" rx="10" fill="#ffffff" stroke="#d97706" stroke-width="1.6"/>
+    <text x="299" y="148" font-size="10.2" font-weight="700" fill="#92400e" text-anchor="middle">Darkness crept across</text>
+    <text x="299" y="164" font-size="10.2" font-weight="700" fill="#92400e" text-anchor="middle">the corridor floor.</text>
+
+    <!-- Arrow -->
+    <polygon points="398,101 414,92 414,110" fill="#10b981" transform="rotate(180 406 101)"/>
+
+    <!-- Step 3 -->
+    <rect x="416" width="182" height="202" rx="16" fill="#fce7f3" stroke="#1e293b" stroke-width="2.4"/>
+    <rect x="430" y="14" width="28" height="28" rx="7" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
+    <text x="444" y="33" font-size="15" font-weight="800" fill="#0f172a" text-anchor="middle">3</text>
+    <text x="468" y="33" font-size="14" font-weight="800" fill="#9d174d">ZOOM IN</text>
+    <text x="432" y="66" font-size="11.5" font-weight="600" fill="#831843">Unpack 1 POWER</text>
+    <text x="432" y="83" font-size="11.5" font-weight="600" fill="#831843">WORD + connotations</text>
+    <text x="432" y="100" font-size="11.5" font-weight="600" fill="#831843">(sounds, imagery!)</text>
+    <rect x="432" y="122" width="150" height="60" rx="10" fill="#ffffff" stroke="#db2777" stroke-width="1.6"/>
+    <text x="507" y="146" font-size="10.2" font-weight="800" fill="#be185d" text-anchor="middle">"clawed" (verb):</text>
+    <text x="507" y="162" font-size="10" font-weight="600" fill="#831843" text-anchor="middle">predator, trapping, pain</text>
+
+    <!-- Arrow -->
+    <polygon points="606,101 622,92 622,110" fill="#10b981" transform="rotate(180 614 101)"/>
+
+    <!-- Step 4 -->
+    <rect x="624" width="180" height="202" rx="16" fill="#dcfce7" stroke="#1e293b" stroke-width="2.4"/>
+    <rect x="638" y="14" width="28" height="28" rx="7" fill="#fde047" stroke="#ca8a04" stroke-width="1.8"/>
+    <text x="652" y="33" font-size="15" font-weight="800" fill="#0f172a" text-anchor="middle">4</text>
+    <text x="676" y="33" font-size="14" font-weight="800" fill="#166534">EFFECT</text>
+    <text x="640" y="66" font-size="11.5" font-weight="600" fill="#14532d">Link directly to the</text>
+    <text x="640" y="83" font-size="11.5" font-weight="600" fill="#14532d">mood, character or</text>
+    <text x="640" y="100" font-size="11.5" font-weight="600" fill="#14532d">reader's feeling!</text>
+    <rect x="640" y="122" width="148" height="60" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+    <text x="714" y="146" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">Creates claustrophobic</text>
+    <text x="714" y="162" font-size="10" font-weight="700" fill="#166534" text-anchor="middle">dread — nowhere to run.</text>
+  </g>
+
+  <rect x="28" y="302" width="804" height="36" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="324" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#334155" text-anchor="middle">TOP BAND SECRET: Aim for 3 rich zoom-ins per paragraph — NEVER write vague lines like "this makes the reader want to read on"!</text>
+</svg>

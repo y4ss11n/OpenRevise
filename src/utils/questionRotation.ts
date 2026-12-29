@@ -23,7 +23,7 @@ function writeStore(store: SeenStore): void {
   }
 }
 
-function shuffleCopy<T>(items: T[]): T[] {
+export function shuffleCopy<T>(items: T[]): T[] {
   const arr = [...items];
   for (let i = arr.length - 1; i > 0; i--) {
     const j = Math.floor(Math.random() * (i + 1));
@@ -32,6 +32,26 @@ function shuffleCopy<T>(items: T[]): T[] {
     arr[j] = tmp;
   }
   return arr;
+}
+
+/**
+ * Randomly reorders a question's four options using Fisher-Yates while
+ * accurately updating `correctIndex` to track the moved correct option.
+ */
+export function shuffleQuestionOptions(question: QuizQuestion): QuizQuestion {
+  const indices = shuffleCopy([0, 1, 2, 3]);
+  const newOptions: [string, string, string, string] = [
+    question.options[indices[0]],
+    question.options[indices[1]],
+    question.options[indices[2]],
+    question.options[indices[3]],
+  ];
+  const newCorrectIndex = indices.indexOf(question.correctIndex) as 0 | 1 | 2 | 3;
+  return {
+    ...question,
+    options: newOptions,
+    correctIndex: newCorrectIndex >= 0 ? newCorrectIndex : question.correctIndex,
+  };
 }
 
 function dedupePool(pool: QuizQuestion[]): QuizQuestion[] {

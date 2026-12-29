@@ -63,7 +63,7 @@ export const MATHS_UNITS: SyllabusUnit[] = [
         estimatedMinutes: 14,
         learningObjectives: [
           'Find upper and lower bounds (half a unit either side of the rounded digit).',
-          'Calculate maximum quotient (UB ÷ LB) and minimum difference (LB − UB).',
+          'Calculate maximum quotient (UB ÷ LB) and minimum difference (LB - UB).',
           'Solve direct (y = kxⁿ) and inverse (y = k/xⁿ) proportion equations.',
         ],
         keyTerms: [
@@ -73,7 +73,7 @@ export const MATHS_UNITS: SyllabusUnit[] = [
         notes: [
           {
             heading: 'Bounds Arithmetic Strategy',
-            summary: 'To maximise A ÷ B, take Upper(A) ÷ Lower(B); to minimise A − B, take Lower(A) − Upper(B).',
+            summary: 'To maximise A ÷ B, take Upper(A) ÷ Lower(B); to minimise A - B, take Lower(A) - Upper(B).',
           },
         ],
         flashcards: [
@@ -118,27 +118,27 @@ export const MATHS_UNITS: SyllabusUnit[] = [
             summary: 'Check whether the paper specifies "give your answers to 2 decimal places"—that is the examiner’s signal to use the quadratic formula instead of factorising.',
             formula: {
               label: 'Quadratic Formula',
-              expression: 'x = (−b ± √(b² − 4ac)) / (2a)',
-              example: 'For 2x² − 5x − 3 = 0: x = (5 ± √(25 + 24)) / 4 = 3 or −0.5.',
+              expression: 'x = (-b ± √(b² - 4ac)) / (2a)',
+              example: 'For 2x² - 5x - 3 = 0: x = (5 ± √(25 + 24)) / 4 = 3 or -0.5.',
             },
           },
         ],
         flashcards: [
-          { id: 'fc_m2_1', topicId: 'math_2_1', category: 'Formula', front: 'If f(x) = 3x − 4 and g(x) = x², what is f(g(2))?', back: 'g(2) = 4, then f(4) = 3(4) − 4 = 8.' },
+          { id: 'fc_m2_1', topicId: 'math_2_1', category: 'Formula', front: 'If f(x) = 3x - 4 and g(x) = x², what is f(g(2))?', back: 'g(2) = 4, then f(4) = 3(4) - 4 = 8.' },
           { id: 'fc_m2_2', topicId: 'math_2_1', category: 'Formula', front: 'What is the nth term of 5, 9, 13, 17...?', back: 'Common difference +4 -> 4n + 1.' },
         ],
         questions: [
           {
             id: 'q_m2_1', topicId: 'math_2_1', unitId: 'math_u2', difficulty: 'Extended',
             question: 'Given f(x) = (2x + 1)/3, what is f⁻¹(x)?',
-            options: ['(3x − 1)/2', '(3x + 1)/2', '3/(2x + 1)', '(2x − 1)/3'], correctIndex: 0,
-            explanation: 'Set y = (2x + 1)/3 -> 3y = 2x + 1 -> x = (3y − 1)/2 -> f⁻¹(x) = (3x − 1)/2.', marks: 2,
+            options: ['(3x - 1)/2', '(3x + 1)/2', '3/(2x + 1)', '(2x - 1)/3'], correctIndex: 0,
+            explanation: 'Set y = (2x + 1)/3 -> 3y = 2x + 1 -> x = (3y - 1)/2 -> f⁻¹(x) = (3x - 1)/2.', marks: 2,
           },
           {
             id: 'q_m2_2', topicId: 'math_2_1', unitId: 'math_u2', difficulty: 'Core',
-            question: 'What are the solutions to x² − 7x + 12 = 0?',
-            options: ['x = −3, −4', 'x = 3, 4', 'x = 2, 6', 'x = −2, 6'], correctIndex: 1,
-            explanation: 'Factorises into (x − 3)(x − 4) = 0, giving x = 3 or x = 4.', marks: 2,
+            question: 'What are the solutions to x² - 7x + 12 = 0?',
+            options: ['x = -3, -4', 'x = 3, 4', 'x = 2, 6', 'x = -2, 6'], correctIndex: 1,
+            explanation: 'Factorises into (x - 3)(x - 4) = 0, giving x = 3 or x = 4.', marks: 2,
           },
         ],
       },
@@ -154,22 +154,22 @@ export const MATHS_UNITS: SyllabusUnit[] = [
           'Sketch linear inequalities using solid (≤, ≥) vs dashed (<, >) lines.',
         ],
         keyTerms: [
-          { term: 'Perpendicular Gradient', definition: 'Two lines are perpendicular when the product of their gradients m₁ × m₂ = −1.' },
+          { term: 'Perpendicular Gradient', definition: 'Two lines are perpendicular when the product of their gradients m₁ × m₂ = -1.' },
         ],
         notes: [
           {
             heading: 'Coordinate Geometry Lines',
-            summary: 'Always put lines into y = mx + c before reading gradient m or finding perpendicular negative-reciprocal gradient −1/m.',
+            summary: 'Always put lines into y = mx + c before reading gradient m or finding perpendicular negative-reciprocal gradient -1/m.',
           },
         ],
         flashcards: [
-          { id: 'fc_m2_3', topicId: 'math_2_2', category: 'Formula', front: 'Line L has equation y = 2x − 5. What is the gradient of a perpendicular line?', back: 'Negative reciprocal: m = −1/2.' },
+          { id: 'fc_m2_3', topicId: 'math_2_2', category: 'Formula', front: 'Line L has equation y = 2x - 5. What is the gradient of a perpendicular line?', back: 'Negative reciprocal: m = -1/2.' },
         ],
         questions: [
           {
             id: 'q_m2_3', topicId: 'math_2_2', unitId: 'math_u2', difficulty: 'Core',
             question: 'A line passes through (0, 3) and has gradient 4. What is its equation?',
-            options: ['y = 3x + 4', 'y = 4x + 3', 'y = −4x + 3', 'y = ¼x + 3'], correctIndex: 1,
+            options: ['y = 3x + 4', 'y = 4x + 3', 'y = -4x + 3', 'y = ¼x + 3'], correctIndex: 1,
             explanation: 'Using y = mx + c with m = 4 and y-intercept c = 3 gives y = 4x + 3.', marks: 1,
           },
         ],
@@ -204,8 +204,8 @@ export const MATHS_UNITS: SyllabusUnit[] = [
             summary: 'Use the Cosine Rule when you know all 3 sides or 2 sides + the included angle; otherwise use the Sine Rule.',
             formula: {
               label: 'Cosine Rule & Power Rule Differentiation',
-              expression: 'a² = b² + c² − 2bc cos(A)  |  d/dx (axⁿ) = n·a·x^(n−1)',
-              example: 'If y = 3x² − 12x + 5, dy/dx = 6x − 12. Setting dy/dx = 0 gives turning point at x = 2.',
+              expression: 'a² = b² + c² - 2bc cos(A)  |  d/dx (axⁿ) = n × a·x^(n-1)',
+              example: 'If y = 3x² - 12x + 5, dy/dx = 6x - 12. Setting dy/dx = 0 gives turning point at x = 2.',
             },
           },
         ],
@@ -216,15 +216,15 @@ export const MATHS_UNITS: SyllabusUnit[] = [
         questions: [
           {
             id: 'q_m3_1', topicId: 'math_3_1', unitId: 'math_u3', difficulty: 'Extended',
-            question: 'If y = 2x³ − 6x + 4, what is the gradient of the curve at x = 2?',
+            question: 'If y = 2x³ - 6x + 4, what is the gradient of the curve at x = 2?',
             options: ['6', '12', '18', '24'], correctIndex: 2,
-            explanation: 'dy/dx = 6x² − 6. At x = 2, dy/dx = 6(4) − 6 = 18.', marks: 3,
+            explanation: 'dy/dx = 6x² - 6. At x = 2, dy/dx = 6(4) - 6 = 18.', marks: 3,
           },
           {
             id: 'q_m3_2', topicId: 'math_3_1', unitId: 'math_u3', difficulty: 'Core',
             question: 'In a cyclic quadrilateral, one interior angle is 74°. What is the opposite angle?',
             options: ['74°', '90°', '106°', '148°'], correctIndex: 2,
-            explanation: 'Opposite angles in a cyclic quadrilateral add up to 180°: 180° − 74° = 106°.', marks: 1,
+            explanation: 'Opposite angles in a cyclic quadrilateral add up to 180°: 180° - 74° = 106°.', marks: 1,
           },
         ],
       },
@@ -621,7 +621,7 @@ export const CHEMISTRY_UNITS: SyllabusUnit[] = [
         estimatedMinutes: 15,
         learningObjectives: [
           'Explain rate changes using collision frequency and activation energy.',
-          'Calculate enthalpy change ΔH = Σ(Bonds Broken) − Σ(Bonds Made).',
+          'Calculate enthalpy change ΔH = Σ(Bonds Broken) - Σ(Bonds Made).',
           'Predict equilibrium shifts for temperature, pressure, and concentration changes.',
         ],
         keyTerms: [
@@ -634,7 +634,7 @@ export const CHEMISTRY_UNITS: SyllabusUnit[] = [
             summary: 'Increasing pressure shifts equilibrium toward FEWER gas moles; raising temperature favours the ENDOTHERMIC direction.',
             formula: {
               label: 'Bond Energy Enthalpy Formula',
-              expression: 'ΔH = Energy to Break Reactant Bonds − Energy Released Making Product Bonds',
+              expression: 'ΔH = Energy to Break Reactant Bonds - Energy Released Making Product Bonds',
               example: 'Negative ΔH = Exothermic (releases heat); Positive ΔH = Endothermic.',
             },
           },

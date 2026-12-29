@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 410" width="860" height="410">
+  <rect width="860" height="410" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="398" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="24" y="18" width="350" height="32" rx="10" fill="#d97706" stroke="#92400e" stroke-width="2"/>
+  <text x="199" y="39" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">PAPER 2 SOURCE DETECTIVE: OPVL + NOP</text>
+
+  <!-- Central Source Document Scroll -->
+  <g transform="translate(342, 130)">
+    <rect width="176" height="156" rx="14" fill="#fef3c7" stroke="#1e293b" stroke-width="3"/>
+    <rect x="18" y="20" width="140" height="12" rx="4" fill="#d97706"/>
+    <line x1="22" y1="54" x2="154" y2="54" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+    <line x1="22" y1="74" x2="140" y2="74" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+    <line x1="22" y1="94" x2="150" y2="94" stroke="#78350f" stroke-width="4" stroke-linecap="round"/>
+    <rect x="34" y="114" width="108" height="26" rx="7" fill="#fbbf24" stroke="#1e293b" stroke-width="1.8"/>
+    <text x="88" y="131" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a" text-anchor="middle">SOURCE A / B</text>
+  </g>
+
+  <!-- Arrows from 4 corner cards to source -->
+  <g stroke="#1e293b" stroke-width="2.6" stroke-dasharray="5 4">
+    <line x1="296" y1="138" x2="342" y2="174"/>
+    <line x1="564" y1="138" x2="518" y2="174"/>
+    <line x1="296" y1="290" x2="342" y2="254"/>
+    <line x1="564" y1="290" x2="518" y2="254"/>
+  </g>
+
+  <!-- 1 ORIGIN -->
+  <g transform="translate(36, 76)">
+    <rect width="260" height="126" rx="14" fill="#dbeafe" stroke="#1e293b" stroke-width="2.4"/>
+    <rect x="14" y="14" width="24" height="24" rx="6" fill="#fde047" stroke="#ca8a04" stroke-width="1.6"/>
+    <text x="26" y="30" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">O</text>
+    <text x="48" y="30" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#1e3a8a">ORIGIN &amp; NATURE</text>
+    <text x="16" y="58" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#1e40af">• WHO created it? (Eyewitness?)</text>
+    <text x="16" y="78" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#1e40af">• WHEN was it made? (Context!)</text>
+    <text x="16" y="98" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#1e40af">• WHAT is it? (Cartoon, diary, speech)</text>
+  </g>
+
+  <!-- 2 PURPOSE -->
+  <g transform="translate(564, 76)">
+    <rect width="260" height="126" rx="14" fill="#fce7f3" stroke="#1e293b" stroke-width="2.4"/>
+    <rect x="14" y="14" width="24" height="24" rx="6" fill="#fde047" stroke="#ca8a04" stroke-width="1.6"/>
+    <text x="26" y="30" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">P</text>
+    <text x="48" y="30" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#881337">PURPOSE &amp; MESSAGE</text>
+    <text x="16" y="58" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#9f1239">• WHY was it created? (Persuade?)</text>
+    <text x="16" y="78" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#9f1239">• Who was the AUDIENCE?</text>
+    <text x="16" y="98" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#9f1239">• What tone or exaggeration shows?</text>
+  </g>
+
+  <!-- 3 VALUES -->
+  <g transform="translate(36, 224)">
+    <rect width="260" height="126" rx="14" fill="#dcfce7" stroke="#1e293b" stroke-width="2.4"/>
+    <rect x="14" y="14" width="24" height="24" rx="6" fill="#fde047" stroke="#ca8a04" stroke-width="1.6"/>
+    <text x="26" y="30" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">V</text>
+    <text x="48" y="30" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#166534">VALUES (USEFUL)</text>
+    <text x="16" y="58" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#14532d">• Shows contemporary attitudes</text>
+    <text x="16" y="78" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#14532d">• Cross-check with your knowledge</text>
+    <text x="16" y="98" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#14532d">• Even "biased" sources are useful!</text>
+  </g>
+
+  <!-- 4 LIMITATIONS -->
+  <g transform="translate(564, 224)">
+    <rect width="260" height="126" rx="14" fill="#ffedd5" stroke="#1e293b" stroke-width="2.4"/>
+    <rect x="14" y="14" width="24" height="24" rx="6" fill="#fde047" stroke="#ca8a04" stroke-width="1.6"/>
+    <text x="26" y="30" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">L</text>
+    <text x="48" y="30" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#9a3412">LIMITATIONS</text>
+    <text x="16" y="58" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#7c2d12">• One-sided / propaganda motives</text>
+    <text x="16" y="78" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#7c2d12">• What key facts are left OUT?</text>
+    <text x="16" y="98" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#7c2d12">• Written with hindsight?</text>
+  </g>
+
+  <!-- Bottom rule -->
+  <rect x="36" y="364" width="788" height="32" rx="9" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="430" y="384" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#334155" text-anchor="middle">GOLDEN RULE: NEVER just say "it is biased!" — explain HOW &amp; WHY the author's purpose shaped the source.</text>
+</svg>

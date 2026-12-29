@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 390" width="860" height="390">
+  <rect width="860" height="390" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="378" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="24" y="18" width="330" height="32" rx="10" fill="#2563eb" stroke="#1e40af" stroke-width="2"/>
+  <text x="189" y="39" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">FRENCH TENSES TIME MACHINE</text>
+
+  <!-- Main timeline arrow -->
+  <line x1="56" y1="186" x2="800" y2="186" stroke="#1e293b" stroke-width="5" stroke-linecap="round"/>
+  <polygon points="814,186 794,174 794,198" fill="#1e293b"/>
+
+  <!-- Now vertical marker -->
+  <line x1="430" y1="86" x2="430" y2="286" stroke="#10b981" stroke-width="3" stroke-dasharray="6 4"/>
+  <circle cx="430" cy="186" r="10" fill="#10b981" stroke="#065f46" stroke-width="2.5"/>
+
+  <g font-family="system-ui, sans-serif" text-anchor="middle">
+    <!-- PAST: Imparfait (wavy cloud) -->
+    <rect x="38" y="76" width="234" height="84" rx="14" fill="#dbeafe" stroke="#1e293b" stroke-width="2.2"/>
+    <text x="155" y="100" font-size="13" font-weight="800" fill="#1e3a8a">IMPARFAIT (Ongoing)</text>
+    <text x="155" y="119" font-size="10.5" font-weight="600" fill="#1e40af">Descriptions, weather, "used to"</text>
+    <text x="155" y="140" font-size="11" font-weight="800" fill="#0f172a">j'avais · il faisait · nous jouions</text>
+
+    <!-- PAST: Passé Composé -->
+    <rect x="38" y="210" width="234" height="88" rx="14" fill="#ffe4e6" stroke="#1e293b" stroke-width="2.2"/>
+    <text x="155" y="234" font-size="13" font-weight="800" fill="#881337">PASSÉ COMPOSÉ (Action!)</text>
+    <text x="155" y="253" font-size="10.5" font-weight="600" fill="#9f1239">Completed single event in past</text>
+    <text x="155" y="274" font-size="11" font-weight="800" fill="#0f172a">j'ai mangé · je suis allé(e)</text>
+
+    <!-- PRESENT -->
+    <rect x="316" y="76" width="228" height="84" rx="14" fill="#dcfce7" stroke="#1e293b" stroke-width="2.4"/>
+    <text x="430" y="100" font-size="13" font-weight="800" fill="#166534">PRÉSENT (Now)</text>
+    <text x="430" y="119" font-size="10.5" font-weight="600" fill="#14532d">Habits, facts, current actions</text>
+    <text x="430" y="140" font-size="11" font-weight="800" fill="#0f172a">-er (-e/-es/-e/-ons/-ez/-ent)</text>
+
+    <!-- FUTURE: Futur Proche -->
+    <rect x="588" y="76" width="234" height="84" rx="14" fill="#fef3c7" stroke="#1e293b" stroke-width="2.2"/>
+    <text x="705" y="100" font-size="13" font-weight="800" fill="#92400e">FUTUR PROCHE (Soon)</text>
+    <text x="705" y="119" font-size="10.5" font-weight="600" fill="#78350f">aller + infinitive ("going to...")</text>
+    <text x="705" y="140" font-size="11" font-weight="800" fill="#0f172a">je vais étudier · on va partir</text>
+
+    <!-- FUTURE: Futur Simple & Conditional -->
+    <rect x="588" y="210" width="234" height="88" rx="14" fill="#ede9fe" stroke="#1e293b" stroke-width="2.2"/>
+    <text x="705" y="234" font-size="13" font-weight="800" fill="#5b21b6">SIMPLE &amp; CONDITIONNEL</text>
+    <text x="705" y="253" font-size="10.5" font-weight="600" fill="#6d28d9">"will..." vs "would..." (bonus marks!)</text>
+    <text x="705" y="274" font-size="11" font-weight="800" fill="#0f172a">j'irai (will) · j'irais (would)</text>
+  </g>
+
+  <!-- Memory hook -->
+  <rect x="28" y="324" width="804" height="46" rx="11" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="40" y="335" width="166" height="24" rx="6" fill="#fde047" stroke="#ca8a04" stroke-width="1.5"/>
+  <text x="123" y="351" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">DR &amp; MRS VANDERTRAMP</text>
+  <text x="218" y="351" font-family="system-ui, sans-serif" font-size="11" font-weight="700" fill="#334155">Use ÊTRE (not avoir) in Passé Composé &amp; agree +e / +s with the subject! (e.g. elle est allée)</text>
+</svg>

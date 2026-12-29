@@ -3,6 +3,7 @@ import { AlertCircle, BookOpenCheck, Send } from 'lucide-react';
 import { getUnitsForSubject } from '../data/curriculum';
 import { getSubjectCode, getSubjectMeta, SUBJECTS_CATALOG } from '../data/subjectsCatalog';
 import { useStudy } from '../context/StudyContext';
+import { FlaskSticker } from './StudyDoodleStickers';
 import type { SubjectKey } from '../types/study';
 
 interface AnswerResult {
@@ -279,11 +280,14 @@ export function AiAssistantView() {
   return (
     <div className="space-y-5">
       <div className="flex flex-col sm:flex-row sm:items-end sm:justify-between gap-4">
-        <div className="space-y-1">
-          <h1 className="text-2xl font-bold text-ink">AI Assistant</h1>
-          <p className="text-sm text-ink-2">
-            Answers strictly from your {subjectMeta.name} ({subjectCode}) syllabus & notes. No chat memory, mistakes, or weaknesses are saved here.
-          </p>
+        <div className="flex items-center gap-3 min-w-0">
+          <FlaskSticker className="w-10 h-10 shrink-0 rotate-6" />
+          <div className="space-y-1 min-w-0">
+            <h1 className="text-2xl font-bold text-ink">AI Assistant</h1>
+            <p className="text-sm text-ink-2">
+              Answers strictly from your {subjectMeta.name} ({subjectCode}) syllabus & notes. No chat memory, mistakes, or weaknesses are saved here.
+            </p>
+          </div>
         </div>
 
         <select

@@ -1,0 +1,97 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470">
+  <rect width="860" height="470" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="458" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="24" y="18" width="386" height="32" rx="10" fill="#7c3aed" stroke="#4c1d95" stroke-width="2"/>
+  <text x="217" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.4">REACTIVITY SERIES &amp; EXTRACTION</text>
+  <text x="832" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">IGCSE CHEMISTRY</text>
+
+  <!-- Left: Reactivity Ladder -->
+  <g transform="translate(26, 68)">
+    <rect x="0" y="0" width="444" height="338" rx="16" fill="#fefce8" stroke="#fde047" stroke-width="2"/>
+    <text x="222" y="24" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#854d0e" text-anchor="middle">METALS REACTIVITY SERIES (MOST → LEAST)</text>
+
+    <!-- Extraction Method Bracket 1: Electrolysis -->
+    <rect x="20" y="38" width="224" height="106" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="132" y="56" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#991b1b" text-anchor="middle">Potassium (K)  ·  Sodium (Na)</text>
+    <text x="132" y="74" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#991b1b" text-anchor="middle">Calcium (Ca)  ·  Magnesium (Mg)</text>
+    <text x="132" y="92" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#991b1b" text-anchor="middle">Aluminium (Al)</text>
+    <text x="132" y="114" font-family="system-ui, sans-serif" font-size="8.4" font-weight="700" fill="#7f1d1d" text-anchor="middle">React vigorously → cold water / acid</text>
+    <text x="132" y="132" font-family="system-ui, sans-serif" font-size="8.4" font-weight="800" fill="#dc2626" text-anchor="middle">⚡ MORE reactive than Carbon!</text>
+
+    <rect x="256" y="38" width="168" height="106" rx="10" fill="#dc2626"/>
+    <text x="340" y="84" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">EXTRACT BY</text>
+    <text x="340" y="102" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#fef08a" text-anchor="middle">ELECTROLYSIS</text>
+    <text x="340" y="122" font-family="system-ui, sans-serif" font-size="7.8" font-weight="600" fill="#fee2e2" text-anchor="middle">(very expensive!)</text>
+
+    <!-- Carbon marker -->
+    <rect x="20" y="150" width="404" height="22" rx="6" fill="#1e293b"/>
+    <text x="222" y="165" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#fde047" text-anchor="middle">— — — CARBON (C) BENCHMARK — — —</text>
+
+    <!-- Extraction Method Bracket 2: Reduction with Carbon -->
+    <rect x="20" y="178" width="224" height="72" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+    <text x="132" y="200" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">Zinc (Zn)  ·  Iron (Fe)  ·  Lead (Pb)</text>
+    <text x="132" y="220" font-family="system-ui, sans-serif" font-size="8.4" font-weight="700" fill="#1e40af" text-anchor="middle">Blast furnace reduces Fe₂O₃ with CO</text>
+    <text x="132" y="236" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#1e3a8a" text-anchor="middle">Fe₂O₃ + 3CO → 2Fe + 3CO₂</text>
+
+    <rect x="256" y="178" width="168" height="72" rx="10" fill="#2563eb"/>
+    <text x="340" y="208" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">REDUCE WITH</text>
+    <text x="340" y="226" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#fef08a" text-anchor="middle">CARBON (HEAT)</text>
+
+    <!-- Hydrogen marker + Unreactive metals -->
+    <rect x="20" y="256" width="404" height="20" rx="5" fill="#475569"/>
+    <text x="222" y="270" font-family="system-ui, sans-serif" font-size="8.5" font-weight="800" fill="#ffffff" text-anchor="middle">— — — HYDROGEN (H) — below this: no reaction with dilute acid! — — —</text>
+
+    <rect x="20" y="282" width="224" height="44" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="132" y="308" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">Copper (Cu)  ·  Silver (Ag)  ·  Gold (Au)</text>
+
+    <rect x="256" y="282" width="168" height="44" rx="10" fill="#16a34a"/>
+    <text x="340" y="308" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#ffffff" text-anchor="middle">FOUND NATIVE (PURE)</text>
+  </g>
+
+  <!-- Right Top: Rusting & Prevention -->
+  <g transform="translate(486, 68)">
+    <rect x="0" y="0" width="348" height="178" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <text x="174" y="24" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">RUSTING OF IRON (BOTH NEEDED!)</text>
+
+    <rect x="24" y="38" width="300" height="36" rx="9" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="174" y="61" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#991b1b" text-anchor="middle">Iron + OXYGEN + WATER  →  RUST</text>
+
+    <rect x="18" y="86" width="150" height="76" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="93" y="106" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#1e40af" text-anchor="middle">BARRIER METHODS</text>
+    <text x="93" y="124" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#334155" text-anchor="middle">Paint · Oil · Grease</text>
+    <text x="93" y="138" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#334155" text-anchor="middle">Plastic coat · Tin plate</text>
+    <text x="93" y="152" font-family="system-ui, sans-serif" font-size="7.6" font-weight="700" fill="#dc2626" text-anchor="middle">(fails if scratched!)</text>
+
+    <rect x="180" y="86" width="150" height="76" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="255" y="106" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#166534" text-anchor="middle">SACRIFICIAL (GALV.)</text>
+    <text x="255" y="124" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#14532d" text-anchor="middle">Coat/bolt with ZINC</text>
+    <text x="255" y="138" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#14532d" text-anchor="middle">Zn is more reactive →</text>
+    <text x="255" y="152" font-family="system-ui, sans-serif" font-size="7.6" font-weight="800" fill="#15803d" text-anchor="middle">oxidises INSTEAD of Fe!</text>
+  </g>
+
+  <!-- Right Bottom: Alloys -->
+  <g transform="translate(486, 260)">
+    <rect x="0" y="0" width="348" height="146" rx="16" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+    <text x="174" y="24" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#5b21b6" text-anchor="middle">WHY ARE ALLOYS HARDER?</text>
+    <!-- Distorted layers -->
+    <g transform="translate(48, 38)">
+      <circle cx="24" cy="18" r="11" fill="#93c5fd" stroke="#1e293b" stroke-width="1.8"/>
+      <circle cx="48" cy="18" r="11" fill="#93c5fd" stroke="#1e293b" stroke-width="1.8"/>
+      <circle cx="76" cy="20" r="15" fill="#fb923c" stroke="#1e293b" stroke-width="2"/>
+      <circle cx="106" cy="18" r="11" fill="#93c5fd" stroke="#1e293b" stroke-width="1.8"/>
+      <circle cx="132" cy="18" r="11" fill="#93c5fd" stroke="#1e293b" stroke-width="1.8"/>
+      <circle cx="32" cy="40" r="11" fill="#93c5fd" stroke="#1e293b" stroke-width="1.8"/>
+      <circle cx="56" cy="42" r="11" fill="#93c5fd" stroke="#1e293b" stroke-width="1.8"/>
+      <circle cx="94" cy="42" r="11" fill="#93c5fd" stroke="#1e293b" stroke-width="1.8"/>
+      <circle cx="118" cy="40" r="11" fill="#93c5fd" stroke="#1e293b" stroke-width="1.8"/>
+      <circle cx="144" cy="40" r="11" fill="#93c5fd" stroke="#1e293b" stroke-width="1.8"/>
+    </g>
+    <text x="174" y="114" font-family="system-ui, sans-serif" font-size="9" font-weight="700" fill="#5b21b6" text-anchor="middle">Different-sized atoms DISTORT layers →</text>
+    <text x="174" y="130" font-family="system-ui, sans-serif" font-size="9" font-weight="800" fill="#4c1d95" text-anchor="middle">layers CANNOT slide over each other easily!</text>
+  </g>
+
+  <rect x="24" y="418" width="812" height="34" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="34" y="424" width="66" height="22" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <text x="67" y="439" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">KEY TIP</text>
+  <text x="112" y="439" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Only IRON &amp; STEEL “rust” — all other metals “corrode”. Zinc galvanising protects iron EVEN when the coating is scratched!</text>
+</svg>

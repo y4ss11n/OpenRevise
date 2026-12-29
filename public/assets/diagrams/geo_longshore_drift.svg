@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470">
+  <rect width="860" height="470" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="458" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header ribbon -->
+  <rect x="24" y="18" width="330" height="32" rx="10" fill="#0284c7" stroke="#0c4a6e" stroke-width="2"/>
+  <text x="189" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.4">LONGSHORE DRIFT &amp; GROYNES</text>
+  <text x="832" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">IGCSE GEOGRAPHY</text>
+
+  <!-- Main Coastal Map View -->
+  <g transform="translate(26, 70)">
+    <!-- Land / Beach top strip -->
+    <rect x="0" y="0" width="808" height="326" rx="16" fill="#bae6fd" stroke="#0284c7" stroke-width="2"/>
+    <!-- Sandy beach (builds up left of groyne, erodes right of groyne!) -->
+    <path d="M0,0 L808,0 L808,82 L548,74 L548,142 L262,102 L262,126 L0,112 Z" fill="#fde68a" stroke="#b45309" stroke-width="2.5"/>
+    <!-- Green cliff / land behind beach -->
+    <path d="M0,0 L808,0 L808,42 L0,42 Z" fill="#86efac" stroke="#15803d" stroke-width="2"/>
+    <text x="404" y="26" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#14532d" text-anchor="middle">LAND / COASTLINE (TOP VIEW)</text>
+
+    <!-- Wooden Groynes (barriers built out into the sea) -->
+    <rect x="526" y="42" width="22" height="148" rx="4" fill="#92400e" stroke="#451a03" stroke-width="2.5"/>
+    <line x1="537" y1="42" x2="537" y2="190" stroke="#b45309" stroke-width="2" stroke-dasharray="10 6"/>
+    <rect x="562" y="128" width="166" height="50" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+    <text x="645" y="148" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#991b1b" text-anchor="middle">DOWN-DRIFT EROSION</text>
+    <text x="645" y="164" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#b91c1c" text-anchor="middle">Starved of sand behind groyne</text>
+
+    <!-- Sand trapped label -->
+    <rect x="336" y="64" width="180" height="44" rx="10" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+    <text x="426" y="83" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#92400e" text-anchor="middle">SAND TRAPPED</text>
+    <text x="426" y="98" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#b45309" text-anchor="middle">Builds up wide beach!</text>
+
+    <!-- Groyne label -->
+    <rect x="488" y="198" width="98" height="24" rx="6" fill="#78350f"/>
+    <text x="537" y="214" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#fef3c7" text-anchor="middle">GROYNE</text>
+
+    <!-- Zig-zag Swash (angled UP) & Backwash (straight DOWN) arrows -->
+    <!-- Swash 1 -->
+    <path d="M56,214 L112,118" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="116,112 106,117 115,123" fill="#ea580c"/>
+    <!-- Backwash 1 -->
+    <path d="M118,120 L118,210" stroke="#0369a1" stroke-width="3.5" stroke-dasharray="6 4" stroke-linecap="round"/>
+    <polygon points="118,216 112,206 124,206" fill="#0369a1"/>
+    <!-- Swash 2 -->
+    <path d="M126,214 L182,118" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="186,112 176,117 185,123" fill="#ea580c"/>
+    <!-- Backwash 2 -->
+    <path d="M188,120 L188,210" stroke="#0369a1" stroke-width="3.5" stroke-dasharray="6 4" stroke-linecap="round"/>
+    <polygon points="188,216 182,206 194,206" fill="#0369a1"/>
+    <!-- Swash 3 -->
+    <path d="M196,214 L252,118" stroke="#ea580c" stroke-width="4" stroke-linecap="round"/>
+    <polygon points="256,112 246,117 255,123" fill="#ea580c"/>
+
+    <!-- Swash / Backwash legend badges -->
+    <rect x="26" y="232" width="184" height="44" rx="10" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
+    <text x="118" y="251" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#9a3412" text-anchor="middle">SWASH (angled UP)</text>
+    <text x="118" y="266" font-size="9" font-family="system-ui, sans-serif" font-weight="600" fill="#c2410c" text-anchor="middle">Matches prevailing wind</text>
+
+    <rect x="224" y="232" width="184" height="44" rx="10" fill="#e0f2fe" stroke="#0369a1" stroke-width="1.8"/>
+    <text x="316" y="251" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#075985" text-anchor="middle">BACKWASH (straight DOWN)</text>
+    <text x="316" y="266" font-size="9" font-family="system-ui, sans-serif" font-weight="600" fill="#0369a1" text-anchor="middle">Pulled back by gravity (90°)</text>
+
+    <!-- Prevailing wind arrow -->
+    <g transform="translate(26, 290)">
+      <text x="0" y="14" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#0c4a6e">PREVAILING WIND &#8599;</text>
+    </g>
+
+    <!-- Big Direction of Longshore Drift arrow -->
+    <rect x="444" y="262" width="336" height="38" rx="10" fill="#0f172a"/>
+    <text x="612" y="286" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#fbbf24" text-anchor="middle">DIRECTION OF LONGSHORE DRIFT  &#10140;</text>
+  </g>
+
+  <!-- Bottom tip strip -->
+  <rect x="24" y="418" width="812" height="34" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="34" y="424" width="66" height="22" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <text x="67" y="439" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">KEY TIP</text>
+  <text x="112" y="439" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Swash runs UP at an angle with the wind; backwash returns straight DOWN by gravity — zig-zagging pebbles along the coast!</text>
+</svg>

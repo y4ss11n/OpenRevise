@@ -1,0 +1,76 @@
+<svg width="960" height="440" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif">
+  <rect width="960" height="440" fill="#ffffff"/>
+  <text x="48" y="42" font-size="20" font-weight="800" fill="#0b221e">Break-Even Chart</text>
+  <text x="48" y="64" font-size="12" fill="#475569">IGCSE Business Studies · Total Revenue, Total Costs, Fixed Costs &amp; Margin of Safety</text>
+
+  <defs>
+    <marker id="ax" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="mosL" viewBox="0 0 10 10" refX="2" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M10,1 L1,5 L10,9 z" fill="#0e5a50"/>
+    </marker>
+    <marker id="mosR" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#0e5a50"/>
+    </marker>
+  </defs>
+
+  <!-- Loss shaded triangle: origin(96,356) -> FC(96,276) -> BEP(346,206) -->
+  <polygon points="96,356 96,276 346,206" fill="rgba(239, 68, 68, 0.10)"/>
+  <!-- Profit shaded triangle: BEP(346,206) -> TR(546,86) -> TC(546,150) -->
+  <polygon points="346,206 546,86 546,150" fill="rgba(16, 185, 129, 0.16)"/>
+
+  <!-- Axes -->
+  <line x1="96" y1="356" x2="628" y2="356" stroke="#1e293b" stroke-width="2.2" marker-end="url(#ax)"/>
+  <line x1="96" y1="356" x2="96" y2="92" stroke="#1e293b" stroke-width="2.2" marker-end="url(#ax)"/>
+  <text x="362" y="408" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b">Output (Units Sold)</text>
+  <text x="58" y="224" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1e293b" transform="rotate(-90 58 224)">Costs &amp; Revenue ($)</text>
+
+  <!-- Fixed Costs, Total Costs, and Total Revenue lines -->
+  <line x1="96" y1="276" x2="546" y2="276" stroke="#64748b" stroke-width="2.4" stroke-dasharray="6 4"/>
+  <line x1="96" y1="276" x2="546" y2="150" stroke="#dc2626" stroke-width="3.2" stroke-linecap="round"/>
+  <line x1="96" y1="356" x2="546" y2="86" stroke="#0e5a50" stroke-width="3.2" stroke-linecap="round"/>
+
+  <!-- Re-draw crisp labels -->
+  <text x="554" y="92" font-size="12" font-weight="800" fill="#0e5a50">Total Revenue (TR)</text>
+  <text x="554" y="154" font-size="12" font-weight="800" fill="#dc2626">Total Costs (TC)</text>
+  <text x="554" y="280" font-size="11.5" font-weight="700" fill="#475569">Fixed Costs (FC)</text>
+
+  <text x="176" y="294" font-size="12" font-weight="700" fill="#dc2626">Loss</text>
+  <text x="488" y="140" font-size="12" font-weight="800" fill="#065f46">Profit</text>
+
+  <!-- BEP dashed drops -->
+  <line x1="346" y1="206" x2="346" y2="356" stroke="#0e5a50" stroke-width="1.6" stroke-dasharray="4 4"/>
+  <line x1="96" y1="206" x2="346" y2="206" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="4 4"/>
+  <circle cx="346" cy="206" r="6" fill="#0e5a50" stroke="#ffffff" stroke-width="2"/>
+  <text x="342" y="190" text-anchor="end" font-size="11.5" font-weight="800" fill="#0b221e">Break-Even Point</text>
+  <text x="346" y="373" text-anchor="middle" font-size="11" font-weight="700" fill="#0e5a50">BEP</text>
+
+  <!-- Current sales drop at x=496 & Margin of Safety arrow -->
+  <line x1="496" y1="116" x2="496" y2="356" stroke="#0f766e" stroke-width="1.5" stroke-dasharray="4 4"/>
+  <text x="496" y="373" text-anchor="middle" font-size="11" font-weight="700" fill="#334155">Actual Output</text>
+  <line x1="350" y1="336" x2="492" y2="336" stroke="#0e5a50" stroke-width="2" marker-start="url(#mosL)" marker-end="url(#mosR)"/>
+  <text x="421" y="328" text-anchor="middle" font-size="10.5" font-weight="800" fill="#065f46">Margin of Safety</text>
+
+  <!-- Right side key formulas card -->
+  <rect x="688" y="96" width="236" height="270" rx="14" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <text x="806" y="128" text-anchor="middle" font-size="14" font-weight="800" fill="#0e5a50">Key Equations</text>
+
+  <text x="708" y="160" font-size="11" font-weight="800" fill="#334155">Contribution per unit:</text>
+  <text x="708" y="177" font-size="11.5" fill="#0e5a50" font-weight="700">Price − Variable Cost / unit</text>
+
+  <line x1="708" y1="192" x2="904" y2="192" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <text x="708" y="216" font-size="11" font-weight="800" fill="#334155">Break-Even Output:</text>
+  <text x="708" y="233" font-size="11.5" fill="#0e5a50" font-weight="700">Fixed Costs ÷ Contribution</text>
+
+  <line x1="708" y1="248" x2="904" y2="248" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <text x="708" y="272" font-size="11" font-weight="800" fill="#334155">Margin of Safety:</text>
+  <text x="708" y="289" font-size="11.5" fill="#0e5a50" font-weight="700">Actual Sales − BEP Output</text>
+
+  <line x1="708" y1="304" x2="904" y2="304" stroke="#e2e8f0" stroke-width="1.2"/>
+
+  <text x="708" y="328" font-size="11" font-weight="800" fill="#334155">Profit at Output Q:</text>
+  <text x="708" y="345" font-size="11.5" fill="#0e5a50" font-weight="700">Total Revenue − Total Costs</text>
+</svg>

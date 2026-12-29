@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470">
+  <rect width="860" height="470" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="458" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="24" y="18" width="396" height="32" rx="10" fill="#7c3aed" stroke="#4c1d95" stroke-width="2"/>
+  <text x="222" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.4">EQUILIBRIUM, HABER &amp; CONTACT</text>
+  <text x="832" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">IGCSE CHEMISTRY</text>
+
+  <!-- Left: Le Chatelier 3 Rules -->
+  <g transform="translate(26, 68)">
+    <rect x="0" y="0" width="394" height="338" rx="16" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+    <text x="197" y="24" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#5b21b6" text-anchor="middle">LE CHATELIER’S PRINCIPLE (OPPOSES CHANGE!)</text>
+
+    <g transform="translate(16, 40)">
+      <rect x="0" y="0" width="362" height="68" rx="11" fill="#fee2e2" stroke="#dc2626" stroke-width="1.8"/>
+      <text x="16" y="22" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#991b1b">1. ↑ TEMPERATURE</text>
+      <text x="16" y="40" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="#7f1d1d">Shifts toward the ENDOTHERMIC direction (absorbs heat)</text>
+      <text x="16" y="56" font-family="system-ui, sans-serif" font-size="8.4" font-weight="600" fill="#7f1d1d">↓ Temp → shifts toward EXOTHERMIC direction</text>
+
+      <rect x="0" y="78" width="362" height="68" rx="11" fill="#dbeafe" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="16" y="100" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#1e40af">2. ↑ PRESSURE (GASES ONLY)</text>
+      <text x="16" y="118" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="#1e3a8a">Shifts toward FEWER gas moles (lowers pressure)</text>
+      <text x="16" y="134" font-family="system-ui, sans-serif" font-size="8.4" font-weight="600" fill="#1e3a8a">Equal gas moles on both sides? NO shift!</text>
+
+      <rect x="0" y="156" width="362" height="68" rx="11" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+      <text x="16" y="178" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#166534">3. ↑ CONCENTRATION</text>
+      <text x="16" y="196" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="#14532d">Shifts AWAY from the added chemical to use it up</text>
+      <text x="16" y="212" font-family="system-ui, sans-serif" font-size="8.4" font-weight="600" fill="#14532d">Remove product → shifts RIGHT to make more!</text>
+
+      <rect x="0" y="234" width="362" height="46" rx="11" fill="#fef3c7" stroke="#d97706" stroke-width="1.8"/>
+      <text x="181" y="254" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">CATALYST? NO SHIFT IN POSITION!</text>
+      <text x="181" y="270" font-family="system-ui, sans-serif" font-size="8.4" font-weight="600" fill="#78350f" text-anchor="middle">Speeds up forward &amp; reverse EQUALLY → faster equilibrium</text>
+    </g>
+  </g>
+
+  <!-- Right Top: Haber Process -->
+  <g transform="translate(436, 68)">
+    <rect x="0" y="0" width="398" height="164" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <rect x="16" y="12" width="168" height="24" rx="7" fill="#2563eb"/>
+    <text x="100" y="28" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">HABER PROCESS (NH₃)</text>
+    <text x="199" y="60" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">N₂(g) + 3H₂(g)  ⇌  2NH₃(g)   (exo!)</text>
+    <text x="199" y="78" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="#1e40af" text-anchor="middle">4 gas moles  ⇌  2 gas moles</text>
+    <rect x="18" y="92" width="362" height="58" rx="10" fill="#ffffff" stroke="#60a5fa" stroke-width="1.6"/>
+    <text x="199" y="112" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#1e3a8a" text-anchor="middle">450°C (compromise!)  ·  200 atm  ·  IRON catalyst</text>
+    <text x="199" y="130" font-family="system-ui, sans-serif" font-size="8.4" font-weight="600" fill="#475569" text-anchor="middle">Low T gives high yield but too slow; 450°C balances rate &amp; yield</text>
+    <text x="199" y="143" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#475569" text-anchor="middle">Sources: N₂ from air · H₂ from methane (natural gas)</text>
+  </g>
+
+  <!-- Right Bottom: Contact Process -->
+  <g transform="translate(436, 244)">
+    <rect x="0" y="0" width="398" height="162" rx="16" fill="#fefce8" stroke="#fde047" stroke-width="2"/>
+    <rect x="16" y="12" width="184" height="24" rx="7" fill="#d97706"/>
+    <text x="108" y="28" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">CONTACT PROCESS (H₂SO₄)</text>
+    <text x="199" y="60" font-family="system-ui, sans-serif" font-size="13" font-weight="800" fill="#0f172a" text-anchor="middle">2SO₂(g) + O₂(g)  ⇌  2SO₃(g)   (exo!)</text>
+    <text x="199" y="78" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="#92400e" text-anchor="middle">3 gas moles  ⇌  2 gas moles</text>
+    <rect x="18" y="92" width="362" height="56" rx="10" fill="#ffffff" stroke="#fbbf24" stroke-width="1.6"/>
+    <text x="199" y="112" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#92400e" text-anchor="middle">450°C  ·  2 atm  ·  V₂O₅ catalyst</text>
+    <text x="199" y="131" font-family="system-ui, sans-serif" font-size="8.4" font-weight="600" fill="#78350f" text-anchor="middle">Already ~99% yield at 2 atm, so no need for costly high pressure!</text>
+  </g>
+
+  <rect x="24" y="418" width="812" height="34" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="34" y="424" width="66" height="22" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <text x="67" y="439" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">KEY TIP</text>
+  <text x="112" y="439" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Dynamic equilibrium (closed system): forward rate = reverse rate, and concentrations stay CONSTANT (not equal!).</text>
+</svg>

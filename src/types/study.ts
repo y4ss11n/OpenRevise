@@ -38,7 +38,11 @@ export type WorkspaceTab =
   | 'leaderboard'
   | 'community'
   | 'feedback'
-  | 'settings';
+  | 'admin'
+  | 'settings'
+  | 'about'
+  | 'privacy'
+  | 'terms';
 
 export type GradeLevel = '9' | '10' | '11';
 
@@ -93,6 +97,11 @@ export interface RevisionBlock {
     label: string;
     expression: string;
     example: string;
+  };
+  diagram?: {
+    src: string;
+    alt: string;
+    caption?: string;
   };
   examinerTip?: string;
 }
@@ -273,3 +282,51 @@ export interface FeedbackEntryRecord {
   createdAtMs: number;
   updatedAtMs: number;
 }
+
+export type FlashcardRating = 'again' | 'hard' | 'good' | 'easy';
+
+export interface FlashcardReviewState {
+  userId: string;
+  cardId: string;
+  topicId: string;
+  /** Ease factor multiplied by 100 (130..350, default 250 = 2.50x). */
+  ease: number;
+  intervalDays: number;
+  reps: number;
+  lapses: number;
+  /** ISO YYYY-MM-DD when the card is next due for review. */
+  dueDate: string;
+  lastRating: FlashcardRating;
+  mastered: boolean;
+}
+
+export type PaperAttemptStatus = 'completed' | 'in_progress';
+
+export interface PaperAttemptRecord {
+  userId: string;
+  id: string;
+  board: ExamBoard;
+  subjectKey: SubjectKey;
+  subjectCode: string;
+  paper: string;
+  year: number;
+  series: string;
+  variant: string;
+  status: PaperAttemptStatus;
+  score: number;
+  maxScore: number;
+  grade: string;
+  notes: string;
+  completedAtMs: number;
+}
+
+export interface UserPreferencesState {
+  userId: string;
+  gradeLevel: GradeLevel;
+  bgPattern: BackgroundPattern;
+  activeSubject: SubjectKey;
+  enrolledSubjects: SubjectKey[];
+  subjectBoards: Record<SubjectKey, ExamBoard>;
+  onboardingComplete: boolean;
+}
+

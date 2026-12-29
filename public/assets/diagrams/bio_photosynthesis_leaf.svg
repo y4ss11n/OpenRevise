@@ -1,0 +1,161 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470">
+  <rect width="860" height="470" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="458" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header ribbon -->
+  <rect x="24" y="18" width="320" height="32" rx="10" fill="#16a34a" stroke="#14532d" stroke-width="2"/>
+  <text x="184" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.4">LEAF CROSS-SECTION &amp; GAS EXCHANGE</text>
+  <text x="832" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">IGCSE BIOLOGY</text>
+
+  <!-- Sunlight rays -->
+  <g transform="translate(88, 66)">
+    <circle cx="0" cy="14" r="14" fill="#fde047" stroke="#ca8a04" stroke-width="2.2"/>
+    <path d="M18,22 L62,48" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="66,50 56,50 61,42" fill="#f59e0b"/>
+    <path d="M10,32 L38,54" stroke="#f59e0b" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="42,57 32,55 38,48" fill="#f59e0b"/>
+    <text x="88" y="20" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#b45309">SUNLIGHT</text>
+    <text x="88" y="33" font-family="system-ui, sans-serif" font-size="9" font-weight="600" fill="#92400e">(passes through waxy cuticle)</text>
+  </g>
+
+  <!-- Equation pill top right -->
+  <rect x="440" y="66" width="394" height="36" rx="10" fill="#f0fdf4" stroke="#86efac" stroke-width="1.8"/>
+  <text x="637" y="89" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#14532d" text-anchor="middle">6CO₂ + 6H₂O  &#8594;  C₆H₁₂O₆ (glucose) + 6O₂</text>
+
+  <!-- Main leaf cross section box -->
+  <g transform="translate(52, 118)">
+    <!-- Waxy cuticle -->
+    <rect x="0" y="0" width="520" height="14" rx="7" fill="#fef08a" stroke="#1e293b" stroke-width="2.2"/>
+
+    <!-- Upper epidermis -->
+    <g fill="#dcfce7" stroke="#1e293b" stroke-width="2">
+      <rect x="0" y="14" width="65" height="30" rx="4"/>
+      <rect x="65" y="14" width="65" height="30" rx="4"/>
+      <rect x="130" y="14" width="65" height="30" rx="4"/>
+      <rect x="195" y="14" width="65" height="30" rx="4"/>
+      <rect x="260" y="14" width="65" height="30" rx="4"/>
+      <rect x="325" y="14" width="65" height="30" rx="4"/>
+      <rect x="390" y="14" width="65" height="30" rx="4"/>
+      <rect x="455" y="14" width="65" height="30" rx="4"/>
+    </g>
+
+    <!-- Palisade mesophyll layer (tall packed columns with chloroplasts) -->
+    <g>
+      <rect x="4" y="48" width="44" height="82" rx="12" fill="#4ade80" stroke="#1e293b" stroke-width="2.2"/>
+      <rect x="52" y="48" width="44" height="82" rx="12" fill="#4ade80" stroke="#1e293b" stroke-width="2.2"/>
+      <rect x="100" y="48" width="44" height="82" rx="12" fill="#4ade80" stroke="#1e293b" stroke-width="2.2"/>
+      <rect x="148" y="48" width="44" height="82" rx="12" fill="#4ade80" stroke="#1e293b" stroke-width="2.2"/>
+      <rect x="196" y="48" width="44" height="82" rx="12" fill="#4ade80" stroke="#1e293b" stroke-width="2.2"/>
+      <rect x="244" y="48" width="44" height="82" rx="12" fill="#4ade80" stroke="#1e293b" stroke-width="2.2"/>
+      <rect x="292" y="48" width="44" height="82" rx="12" fill="#4ade80" stroke="#1e293b" stroke-width="2.2"/>
+      <rect x="340" y="48" width="44" height="82" rx="12" fill="#4ade80" stroke="#1e293b" stroke-width="2.2"/>
+      <rect x="388" y="48" width="44" height="82" rx="12" fill="#4ade80" stroke="#1e293b" stroke-width="2.2"/>
+      <rect x="436" y="48" width="44" height="82" rx="12" fill="#4ade80" stroke="#1e293b" stroke-width="2.2"/>
+      <rect x="484" y="48" width="32" height="82" rx="12" fill="#4ade80" stroke="#1e293b" stroke-width="2.2"/>
+    </g>
+    <!-- Chloroplast dots inside palisade cells -->
+    <g fill="#15803d">
+      <circle cx="16" cy="64" r="4"/><circle cx="36" cy="76" r="4"/><circle cx="18" cy="100" r="4"/><circle cx="34" cy="114" r="4"/>
+      <circle cx="64" cy="66" r="4"/><circle cx="84" cy="84" r="4"/><circle cx="64" cy="106" r="4"/>
+      <circle cx="112" cy="64" r="4"/><circle cx="132" cy="78" r="4"/><circle cx="116" cy="102" r="4"/><circle cx="132" cy="116" r="4"/>
+      <circle cx="160" cy="66" r="4"/><circle cx="180" cy="88" r="4"/><circle cx="162" cy="110" r="4"/>
+      <circle cx="208" cy="64" r="4"/><circle cx="228" cy="80" r="4"/><circle cx="212" cy="104" r="4"/>
+      <circle cx="256" cy="66" r="4"/><circle cx="276" cy="86" r="4"/><circle cx="258" cy="112" r="4"/>
+      <circle cx="304" cy="64" r="4"/><circle cx="324" cy="80" r="4"/><circle cx="308" cy="108" r="4"/>
+      <circle cx="352" cy="66" r="4"/><circle cx="372" cy="88" r="4"/><circle cx="354" cy="110" r="4"/>
+      <circle cx="400" cy="64" r="4"/><circle cx="420" cy="82" r="4"/><circle cx="404" cy="106" r="4"/>
+      <circle cx="448" cy="66" r="4"/><circle cx="468" cy="88" r="4"/><circle cx="452" cy="112" r="4"/>
+    </g>
+
+    <!-- Spongy mesophyll background (air spaces) -->
+    <rect x="0" y="134" width="520" height="96" fill="#ecfdf5" stroke="none"/>
+    <!-- Irregular spongy cells -->
+    <g fill="#86efac" stroke="#1e293b" stroke-width="2">
+      <ellipse cx="44" cy="164" rx="28" ry="20"/>
+      <ellipse cx="118" cy="176" rx="26" ry="20"/>
+      <ellipse cx="186" cy="162" rx="24" ry="18"/>
+      <ellipse cx="268" cy="202" rx="28" ry="18"/>
+      <ellipse cx="348" cy="164" rx="28" ry="20"/>
+      <ellipse cx="320" cy="206" rx="22" ry="16"/>
+      <ellipse cx="476" cy="170" rx="28" ry="20"/>
+    </g>
+    <!-- Vascular Bundle (Vein: Xylem & Phloem) -->
+    <g transform="translate(416, 178)">
+      <circle cx="0" cy="0" r="34" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+      <circle cx="-11" cy="-9" r="11" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+      <circle cx="12" cy="-9" r="9" fill="#38bdf8" stroke="#0369a1" stroke-width="2"/>
+      <circle cx="-8" cy="14" r="9" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+      <circle cx="11" cy="13" r="9" fill="#fb923c" stroke="#9a3412" stroke-width="2"/>
+      <text x="0" y="-23" font-family="system-ui, sans-serif" font-size="7.5" font-weight="800" fill="#0369a1" text-anchor="middle">XYLEM</text>
+      <text x="0" y="30" font-family="system-ui, sans-serif" font-size="7.5" font-weight="800" fill="#9a3412" text-anchor="middle">PHLOEM</text>
+    </g>
+
+    <!-- Air space label -->
+    <text x="208" y="210" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#047857" text-anchor="middle">AIR SPACE</text>
+
+    <!-- Lower epidermis with STOMA gap -->
+    <g fill="#dcfce7" stroke="#1e293b" stroke-width="2">
+      <rect x="0" y="232" width="76" height="28" rx="4"/>
+      <rect x="76" y="232" width="76" height="28" rx="4"/>
+      <rect x="152" y="232" width="44" height="28" rx="4"/>
+      <rect x="268" y="232" width="78" height="28" rx="4"/>
+      <rect x="346" y="232" width="84" height="28" rx="4"/>
+      <rect x="430" y="232" width="90" height="28" rx="4"/>
+    </g>
+    <!-- Guard cells -->
+    <ellipse cx="208" cy="246" rx="14" ry="16" fill="#22c55e" stroke="#1e293b" stroke-width="2.2"/>
+    <ellipse cx="256" cy="246" rx="14" ry="16" fill="#22c55e" stroke="#1e293b" stroke-width="2.2"/>
+
+    <!-- CO2 IN & O2 OUT arrows through stoma -->
+    <path d="M222,290 L222,248" stroke="#0284c7" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="222,242 216,251 228,251" fill="#0284c7"/>
+    <text x="190" y="290" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0369a1" text-anchor="end">CO₂ IN</text>
+
+    <path d="M244,242 L244,284" stroke="#ea580c" stroke-width="3" stroke-linecap="round"/>
+    <polygon points="244,290 238,281 250,281" fill="#ea580c"/>
+    <text x="260" y="290" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#c2410c">O₂ &amp; H₂O OUT</text>
+  </g>
+
+  <!-- Right-side Callout Stack -->
+  <g font-family="system-ui, sans-serif" font-size="10" font-weight="800">
+    <!-- Waxy cuticle -->
+    <line x1="572" y1="125" x2="606" y2="125" stroke="#1e293b" stroke-width="1.8"/>
+    <rect x="606" y="110" width="228" height="30" rx="8" fill="#fef9c3" stroke="#ca8a04" stroke-width="1.8"/>
+    <text x="720" y="129" fill="#854d0e" text-anchor="middle">WAXY CUTICLE (reduces water loss)</text>
+
+    <!-- Upper epidermis -->
+    <line x1="572" y1="147" x2="606" y2="164" stroke="#1e293b" stroke-width="1.8"/>
+    <rect x="606" y="148" width="228" height="30" rx="8" fill="#dcfce7" stroke="#16a34a" stroke-width="1.8"/>
+    <text x="720" y="167" fill="#14532d" text-anchor="middle">UPPER EPIDERMIS (transparent)</text>
+
+    <!-- Palisade -->
+    <line x1="568" y1="204" x2="606" y2="204" stroke="#1e293b" stroke-width="1.8"/>
+    <rect x="606" y="186" width="228" height="38" rx="8" fill="#bbf7d0" stroke="#15803d" stroke-width="1.8"/>
+    <text x="720" y="203" fill="#14532d" text-anchor="middle">PALISADE MESOPHYLL</text>
+    <text x="720" y="216" font-size="8.8" font-weight="600" fill="#166534" text-anchor="middle">packed with chloroplasts for light</text>
+
+    <!-- Spongy -->
+    <line x1="560" y1="274" x2="606" y2="252" stroke="#1e293b" stroke-width="1.8"/>
+    <rect x="606" y="232" width="228" height="38" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.8"/>
+    <text x="720" y="249" fill="#065f46" text-anchor="middle">SPONGY MESOPHYLL</text>
+    <text x="720" y="262" font-size="8.8" font-weight="600" fill="#047857" text-anchor="middle">air spaces speed up gas diffusion</text>
+
+    <!-- Vascular bundle -->
+    <line x1="502" y1="298" x2="606" y2="298" stroke="#1e293b" stroke-width="1.8"/>
+    <rect x="606" y="278" width="228" height="40" rx="8" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.8"/>
+    <text x="720" y="295" fill="#075985" text-anchor="middle">VASCULAR BUNDLE (VEIN)</text>
+    <text x="720" y="309" font-size="8.8" font-weight="600" fill="#0369a1" text-anchor="middle">Xylem = H₂O · Phloem = sugars</text>
+
+    <!-- Guard cells & Stoma -->
+    <line x1="572" y1="364" x2="606" y2="348" stroke="#1e293b" stroke-width="1.8"/>
+    <rect x="606" y="326" width="228" height="40" rx="8" fill="#f3e8ff" stroke="#7e22ce" stroke-width="1.8"/>
+    <text x="720" y="343" fill="#581c87" text-anchor="middle">STOMA &amp; GUARD CELLS</text>
+    <text x="720" y="357" font-size="8.8" font-weight="600" fill="#6b21a8" text-anchor="middle">open/close pores for CO₂ &amp; O₂</text>
+  </g>
+
+  <!-- Bottom tip strip -->
+  <rect x="24" y="418" width="812" height="34" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="34" y="424" width="66" height="22" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <text x="67" y="439" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">KEY TIP</text>
+  <text x="112" y="439" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Most photosynthesis happens in the tall palisade cells near the top — closest to sunlight and packed with chloroplasts.</text>
+</svg>

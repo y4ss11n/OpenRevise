@@ -72,6 +72,15 @@ export const FRENCH_UNITS: SyllabusUnit[] = [
           {
             heading: 'Justifying Healthy Habits & Free Time',
             summary: 'Extend simple hobbies with frequency adverbs ("deux fois par semaine") and justification ("parce que cela me détend").',
+            comparison: {
+              headers: ['Structure', 'French Pattern', 'Example'],
+              rows: [
+                ['Comparative', 'plus / moins / aussi + adj + que', 'Le vélo est plus sain que la voiture.'],
+                ['Irregular "better"', 'meilleur(e)(s) (NOT plus bon!)', 'L’eau est meilleure que le soda.'],
+                ['Justification', 'car / parce que / ce qui est…', 'Je nage, ce qui est bon pour la santé.'],
+              ],
+            },
+            examinerTip: 'Match adjectives to gender & plural: "des légumes verts", "une vie saine", "des sports fatigants".',
           },
         ],
         flashcards: [
@@ -111,6 +120,10 @@ export const FRENCH_UNITS: SyllabusUnit[] = [
           {
             heading: 'Expressing Environmental Solutions',
             summary: 'Use "Pour protéger la planète, il faut utiliser les transports en commun et éviter le plastique."',
+            points: [
+              'Key eco-verbs (infinitives after il faut / on doit): recycler (recycle), économiser l’eau (save water), éteindre les lumières (turn off lights), éviter le gaspillage (avoid waste).',
+              'Town balance: "Ce que j’aime dans ma ville, c’est… cependant, il y a trop de pollution et de circulation."',
+            ],
           },
         ],
         flashcards: [
@@ -142,6 +155,10 @@ export const FRENCH_UNITS: SyllabusUnit[] = [
           {
             heading: 'Expressing Career Ambitions',
             summary: 'Pair present interest ("Je m’intéresse aux sciences") with future plans ("Plus tard, j’aimerais devenir médecin").',
+            points: [
+              'Rules & modals: on doit + inf (must), il est interdit de + inf (forbidden), on a le droit de + inf (allowed).',
+              'Add an opinion on uniform: "L’uniforme évite les différences sociales, mais je le trouve inconfortable."',
+            ],
           },
         ],
         flashcards: [
@@ -181,8 +198,21 @@ export const FRENCH_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Combining Both Past Tenses',
-            summary: 'Set the scene in the imparfait ("Il faisait beau, j’avais 12 ans") then introduce the event in the passé composé ("Tout à coup, mon ami est arrivé").',
+            heading: 'French Tenses Timeline: Combining Past, Present & Future',
+            summary: 'Set the background scene in the Imparfait ("Il faisait beau, j’avais 12 ans") then drop the sudden completed action in the Passé Composé ("Tout à coup, mon ami est arrivé").',
+            points: [
+              'Imparfait stem: take the present "nous" form, drop "-ons", add -ais / -ais / -ait / -ions / -iez / -aient. (Only "être" is irregular: ét-!)',
+              'Passé Composé: present avoir/être + past participle (-er→é, -ir→i, -re→u).',
+              'DR & MRS VANDERTRAMP + reflexive verbs use ÊTRE and MUST agree with subject gender/plural (+e, +s, +es).',
+              'Easy A* boost: always include ALL 3 timeframes in Paper 4 essays (past + present + futur proche/simple or conditional).',
+            ],
+            diagram: {
+              src: '/assets/diagrams/fre_tense_timeline.svg',
+              alt: 'Illustrated French tenses timeline showing Imparfait, Passé Composé, Présent, Futur Proche, and Simple/Conditional',
+              caption: 'Visual French tenses timeline + DR & MRS VANDERTRAMP agreement reminder.',
+            },
+            examinerTip:
+              'Double-check "je suis allé(e)" and "elles sont arrivées"—forgetting feminine/plural agreement with ÊTRE is the #1 mark lost in French essays.',
           },
         ],
         flashcards: [
@@ -228,6 +258,14 @@ export const FRENCH_UNITS: SyllabusUnit[] = [
           {
             heading: 'Country Prepositions Rule',
             summary: 'Countries ending in -e are mostly feminine ("en France", "en Espagne"); exceptions like "au Mexique" take "au"; plural like "aux États-Unis" take "aux".',
+            comparison: {
+              headers: ['Place Type', 'Preposition', 'Example'],
+              rows: [
+                ['Feminine country / continent', 'en', 'en France, en Italie, en Afrique'],
+                ['Masculine country', 'au', 'au Maroc, au Canada, au Japon'],
+                ['Plural country / City', 'aux / à', 'aux États-Unis · à Paris'],
+              ],
+            },
           },
         ],
         flashcards: [
@@ -268,6 +306,14 @@ export const FRENCH_UNITS: SyllabusUnit[] = [
           {
             heading: 'Three-Tense Rule for Top Writing Bands',
             summary: 'Include present, past, and future/conditional timeframes cleanly inside your 130–140 word Paper 4 essay.',
+            comparison: {
+              headers: ['Tense', 'How to Form', 'Key Irregular Stem'],
+              rows: [
+                ['Futur Proche', 'Present aller + infinitive', 'Je vais visiter / jouer'],
+                ['Futur Simple', 'Infinitive + -ai/-as/-a/-ons/-ez/-ont', 'être→ser-, avoir→aur-, aller→ir-, faire→fer-'],
+                ['Conditionnel', 'Future stem + -ais/-ais/-ait/-ions/-iez/-aient', 'Si j’avais…, je visiterais…'],
+              ],
+            },
           },
         ],
         flashcards: [
@@ -313,6 +359,11 @@ export const FRENCH_UNITS: SyllabusUnit[] = [
           {
             heading: 'Grade 8/9 Idiom Bank',
             summary: 'Drop one natural idiom per essay: "Ça vaut la peine" (It’s worth it) or "Pourvu qu’il fasse beau" (Hopefully the weather is nice).',
+            points: [
+              'Pronoun "y" replaces à + place ("Je vais à Lyon" → "J’y vais").',
+              'Pronoun "en" replaces de/du/de la/des + noun ("J’achète des pommes" → "J’en achète").',
+              'High-band set subjunctive: "Bien que ce soit cher…" (Although it may be expensive…).',
+            ],
           },
         ],
         flashcards: [
@@ -352,7 +403,13 @@ export const FRENCH_UNITS: SyllabusUnit[] = [
         notes: [
           {
             heading: 'Answer in the Target Language Simply & Clearly',
-            summary: 'For Reading open-ended questions, concise French lifted directly from the exact relevant clause wins marks cleanly without extra grammar errors.',
+            summary: 'For Reading open-ended questions, concise French lifted directly from the exact relevant clause wins marks cleanly without extra grammar errors. Watch for paraphrased synonyms and time-shift distractors in both Paper 1 and Paper 2.',
+            points: [
+              'Spot speaker self-corrections: "Je voulais aller à la piscine, mais finalement je suis allé au parc" → final answer is the park!',
+              'Negatives flip meaning completely: listen/scan for "ne... jamais" (never), "ne... plus" (no longer), "ne... rien" (nothing), and "sans" (without).',
+              'Classic synonym swaps: "gratuit" ↔ "sans payer", "cher" ↔ "coûteux", "ravi" ↔ "très content", "en avance" ↔ "avant l’heure".',
+            ],
+            examinerTip: 'Never copy a whole unrelated sentence in Reading comprehension—extra wrong information can invalidate an otherwise correct answer.',
           },
         ],
         flashcards: [
@@ -385,6 +442,10 @@ export const FRENCH_UNITS: SyllabusUnit[] = [
           {
             heading: 'Proofreading Checklist',
             summary: 'Verify: 1) Every bullet answered? 2) Present, past, and future used? 3) Plural -s/-ent endings? 4) é on regular -er past participles?',
+            points: [
+              'Check common swaps: "j’ai mangé" (I ate) vs "je mangeais" (I was eating) vs "je mangerai" (I will eat).',
+              'Check gender on "être" past participles ("elle est allée", "nous sommes parti(e)s") and adjectives.',
+            ],
           },
         ],
         flashcards: [
@@ -394,7 +455,12 @@ export const FRENCH_UNITS: SyllabusUnit[] = [
           {
             id: 'q_fre5_2', topicId: 'fre_5_2', unitId: 'fre_u5', difficulty: 'Core',
             question: 'Why must you tick off every bullet point on Paper 4 Question 3?',
-            options: ['Skipping a bullet point caps Communication marks even if your French is accurate', 'Only the first bullet is marked', 'Bullets are optional', 'It adds extra marks for doodles'], correctIndex: 0,
+            options: [
+              'Skipping a bullet point caps Communication marks even if your French is accurate',
+              'Only the first two bullet points are graded for language range and accuracy',
+              'Extra vocabulary outside the bullets earns bonus marks that replace missed points',
+              'Missing a bullet point automatically deducts all marks earned on Question 1',
+            ], correctIndex: 0,
             explanation: 'All bullet prompts are mandatory to reach the top Communication band.', marks: 1,
           },
         ],
@@ -427,8 +493,21 @@ export const SPANISH_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Location Rule & Gustar',
-            summary: 'Geographic location ALWAYS uses estar ("Madrid está en España"). For gustar, match singular "-a" and plural "-an" to the thing liked.',
+            heading: 'SER (DOCTOR) vs ESTAR (PLACE) & Gustar Agreement',
+            summary: 'Geographic location ALWAYS uses ESTAR—even if a city never moves ("Madrid está en España"). For gustar/encantar, conjugate to match the THING liked (singular -a vs plural -an).',
+            points: [
+              'SER (soy, eres, es, somos, son): Date, Occupation, Characteristic, Time, Origin, Relationship.',
+              'ESTAR (estoy, estás, está, estamos, están): Position, Location, Action (-ando/-iendo), Condition, Emotion.',
+              'Gustar examples: "Me gusta jugar al fútbol" (infinitive → singular) vs "Me gustan las ciencias" (plural noun → gustan!).',
+              'Boot verbs stem-change in yo/tú/él/ellos ONLY—never in nosotros/vosotros (e.g. puedo, puedes, podemos!).',
+            ],
+            diagram: {
+              src: '/assets/diagrams/spa_ser_vs_estar.svg',
+              alt: 'Illustrated twin cards comparing Spanish Ser (DOCTOR) vs Estar (PLACE) with examples',
+              caption: 'DOCTOR vs PLACE cheat card: never confuse Ser and Estar again!',
+            },
+            examinerTip:
+              'Watch the classic trap: "soy aburrido" = I am a boring person; "estoy aburrido" = I am bored right now! Accent marks on "estás / está / están" change meaning too.',
           },
         ],
         flashcards: [
@@ -474,6 +553,10 @@ export const SPANISH_UNITS: SyllabusUnit[] = [
           {
             heading: 'Avoiding Repetitive "Porque es divertido"',
             summary: 'Rotate reasons: "me ayuda a relajarme", "me mantiene en forma", "es emocionante pero agotador".',
+            points: [
+              'Reflexive daily routine: me despierto (wake up), me levanto (get up), me ducho (shower), me acuesto (go to bed).',
+              'Upgraded connectors: sin embargo (however), además (moreover), ya que / dado que (since), por lo tanto (therefore).',
+            ],
           },
         ],
         flashcards: [
@@ -513,6 +596,10 @@ export const SPANISH_UNITS: SyllabusUnit[] = [
           {
             heading: 'Speaking & Writing Town Problems',
             summary: 'Mention "el transporte público", "la contaminación acústica", "zonas verdes", and "reciclar el vidrio y el plástico".',
+            points: [
+              'Top eco-structures: "Hay que + inf" (one must), "Se debería + inf" (we should), "Es imprescindible + inf" (it is essential to).',
+              'City vs village contrast: "La ciudad ofrece muchas tiendas, pero prefiero el pueblo porque es más tranquilo."',
+            ],
           },
         ],
         flashcards: [
@@ -543,7 +630,12 @@ export const SPANISH_UNITS: SyllabusUnit[] = [
         notes: [
           {
             heading: 'Expressing Wishes Without Extra Conjugation',
-            summary: '"Quisiera ser ingeniero" (I would like to be an engineer) or "Me gustaría trabajar en el extranjero".',
+            summary: '"Quisiera ser ingeniero" (I would like to be an engineer) or "Me gustaría trabajar en el extranjero". Pairing modal/wish starters with an infinitive gives instant top-band accuracy.',
+            points: [
+              'High-band school rules: "Hay que respetar..." (you must), "Se prohíbe usar el móvil..." (phones are banned), "Está prohibido correr..." (running is forbidden).',
+              'Uniform debate: A favor — "fomenta la igualdad y ahorra tiempo"; En contra — "es caro y limita la personalidad".',
+              'Future ambition starters: "En el futuro quisiera...", "Espero encontrar un trabajo que sea...", "Me gustaría ganar dinero para viajar."',
+            ],
           },
         ],
         flashcards: [
@@ -585,6 +677,15 @@ export const SPANISH_UNITS: SyllabusUnit[] = [
           {
             heading: 'Accents Change Meaning',
             summary: '"Hablo" (I speak) vs "habló" (he/she spoke) differ only by the accent mark on -ó!',
+            comparison: {
+              headers: ['Verb Group', 'Preterite Endings', 'Key Irregulars (yo)'],
+              rows: [
+                ['-AR (hablar)', '-é, -aste, -ó, -amos, -asteis, -aron', 'ir/ser→fui, hacer→hice'],
+                ['-ER/-IR (comer/vivir)', '-í, -iste, -ió, -imos, -isteis, -ieron', 'tener→tuve, estar→estuve'],
+                ['Imperfect scene', '-aba (AR) · -ía (ER/IR)', 'era (was), iba (went), veía (saw)'],
+              ],
+            },
+            examinerTip: 'Never forget written accents on 1st & 3rd person singular preterites (comí, habló) — dropping them shifts the tense to present!',
           },
         ],
         flashcards: [
@@ -627,8 +728,16 @@ export const SPANISH_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Preterite Holiday Evaluatives',
-            summary: '"Fue inolvidable" (It was unforgettable), "Lo mejor fue..." (The best part was...), "Desafortunadamente perdimos las maletas" (Unfortunately we lost our suitcases).',
+            heading: 'Preterite Holiday Evaluatives & Narratives',
+            summary: '"Fue inolvidable" (It was unforgettable), "Lo mejor fue..." (The best part was...), "Desafortunadamente perdimos las maletas" (Unfortunately we lost our suitcases). Mix preterite events with imperfect weather/hotel scene-setting.',
+            comparison: {
+              headers: ['Story Element', 'Spanish Phrase', 'Tense Used'],
+              rows: [
+                ['Scene & weather', 'Hacía calor y el hotel estaba limpio.', 'Imperfect (background)'],
+                ['Completed trip', 'Fuimos en avión y visitamos museos.', 'Preterite (action)'],
+                ['Final verdict', 'Lo pasé bomba; ¡fue inolvidable!', 'Preterite evaluation'],
+              ],
+            },
           },
         ],
         flashcards: [
@@ -670,6 +779,14 @@ export const SPANISH_UNITS: SyllabusUnit[] = [
           {
             heading: 'Top-Band Connectors',
             summary: 'Contrast ideas with "por un lado ... por otro lado", "sin embargo", and "lo positivo es que...".',
+            comparison: {
+              headers: ['Timeframe', 'Structure', 'High-Band Example'],
+              rows: [
+                ['Near Future', 'voy/vas/va/vamos + a + inf', 'Voy a estudiar ingeniería.'],
+                ['Simple Future', 'infinitive + -é/-ás/-á/-emos/-án', 'Tendré un buen trabajo.'],
+                ['Conditional + Subj.', 'infinitive + -ía · cuando sea…', 'Cuando sea mayor, viviría en España.'],
+              ],
+            },
           },
         ],
         flashcards: [
@@ -714,6 +831,14 @@ export const SPANISH_UNITS: SyllabusUnit[] = [
           {
             heading: 'Quick Por vs Para Test',
             summary: 'If you can replace "for" with "in order to", use PARA ("Estudio mucho para sacar buenas notas").',
+            comparison: {
+              headers: ['Preposition', 'Use For…', 'Example'],
+              rows: [
+                ['PARA', 'Purpose, recipient, destination, deadline', 'Este regalo es para ti.'],
+                ['POR', 'Cause/reason, duration, price/exchange, route', 'Estudié por dos horas.'],
+                ['Direct Objects', 'lo / la / los / las BEFORE conjugated verb', 'Compro los libros → Los compro.'],
+              ],
+            },
           },
         ],
         flashcards: [
@@ -754,6 +879,10 @@ export const SPANISH_UNITS: SyllabusUnit[] = [
           {
             heading: 'Top 4 IGCSE Spanish False Friends',
             summary: 'éxito = success (exit = salida); asistir = attend (help = ayudar); carpeta = folder (carpet = alfombra); soportar = put up with (support = apoyar).',
+            points: [
+              'More common Reading traps: "embarazada" = pregnant (embarrassed = avergonzado), "sensible" = sensitive (sensible = sensato), "asignatura" = school subject.',
+              'Watch opinion flips: "Antes pensaba que… pero ahora creo que…" signals the FINAL current opinion.',
+            ],
           },
         ],
         flashcards: [
@@ -783,8 +912,14 @@ export const SPANISH_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Quick 3-Minute Check',
+            heading: 'Quick 3-Minute Check Before Handing In Paper 4',
             summary: 'Check: "-a/-as" feminine agreements, "-os/-as" plurals, accents on preterite "habló / comí" and future "iré", and all bullets answered.',
+            points: [
+              '1) Bullet audit: tick off every prompt on the question paper so Communication marks are never capped.',
+              '2) Three timeframes: confirm at least one clear Present, Past (preterite/imperfect), and Future/Conditional verb.',
+              '3) Agreement & accents: scan noun endings ("las playas bonitas"), gustar ("me gustan"), and accents ("fui" has NO accent; "habló/comí/será" DO).',
+            ],
+            examinerTip: 'Never write "ser" for location ("está en Madrid") and check common false friends like "éxito" (success) and "asignatura" (school subject).',
           },
         ],
         flashcards: [

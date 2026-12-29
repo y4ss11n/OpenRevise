@@ -69,6 +69,11 @@ export const CHEMISTRY_PART1_UNITS: SyllabusUnit[] = [
                 ],
               ],
             },
+            diagram: {
+              src: '/assets/diagrams/chem_states_of_matter.svg',
+              alt: 'Particle arrangement in solids, liquids, and gases with phase change arrows and a heating curve showing melting and boiling plateaus',
+              caption: 'States of matter, reversible phase changes, and heating curve plateaus',
+            },
           },
           {
             heading: '1.2 Changes of State, Plateaus & Gas Laws',
@@ -326,6 +331,11 @@ export const CHEMISTRY_PART1_UNITS: SyllabusUnit[] = [
               'NH₃ vs HBr glass tube (Paper 4 classic): NH₃ (Mᵣ = 17) moves much faster than HBr (Mᵣ = 81), so solid white NH₄Br forms closer to the HBr end.',
               'Increasing temperature speeds up diffusion in both gases and liquids because particles gain kinetic energy.',
             ],
+            diagram: {
+              src: '/assets/diagrams/chem_diffusion_mr.svg',
+              alt: 'NH3 and HCl glass tube diffusion experiment showing the white ammonium chloride ring forming closer to heavier HCl plus Mr calculation rules',
+              caption: 'Diffusion & Mᵣ: lighter ammonia (Mᵣ 17) travels faster than HCl (Mᵣ 36.5), forming the white ring closer to HCl.',
+            },
             formula: {
               label: 'Comparing Gas Speed via Mᵣ',
               expression: 'Lower Mᵣ  ⇒  Higher average speed at same T  ⇒  Faster diffusion',
@@ -537,6 +547,11 @@ export const CHEMISTRY_PART1_UNITS: SyllabusUnit[] = [
               label: 'Isotopic Aᵣ Formula [Extended]',
               expression: 'Aᵣ = [ (%₁ × mass₁) + (%₂ × mass₂) ] ÷ 100',
               example: '75% ³⁵Cl + 25% ³⁷Cl → [ (75×35) + (25×37) ] ÷ 100 = 3550 ÷ 100 = 35.5',
+            },
+            diagram: {
+              src: '/assets/diagrams/chem_atomic_structure.svg',
+              alt: 'Bohr diagram of sodium atom with 11 protons, 12 neutrons, and electron configuration 2,8,1 beside Carbon-12 and Carbon-14 isotope nuclei',
+              caption: 'Sodium electronic configuration (2,8,1), Carbon-12 vs Carbon-14 isotopes & subatomic table',
             },
           },
         ],
@@ -766,6 +781,11 @@ export const CHEMISTRY_PART1_UNITS: SyllabusUnit[] = [
                   'High in solid & liquid: sea of delocalised electrons flows freely. Ex: Cu, Fe, Al, Mg.',
                 ],
               ],
+            },
+            diagram: {
+              src: '/assets/diagrams/chem_bonding_comparison.svg',
+              alt: 'Comparison of ionic bonding in NaCl, double covalent bonding in O2, and metallic lattice with sea of delocalised electrons',
+              caption: 'Ionic electron transfer (NaCl), covalent sharing (O=O), and metallic lattice sea',
             },
           },
           {
@@ -1047,6 +1067,11 @@ export const CHEMISTRY_PART1_UNITS: SyllabusUnit[] = [
               'Ionic Equations: Split only soluble ionic compounds (aq) into separate ions; keep (s), (l), (g) intact; cancel identical spectator ions on both sides.',
               'Sample % Purity: From product mass formed, calculate moles → moles of pure reactant → mass of pure reactant → (pure mass ÷ impure mass) × 100%.',
             ],
+            diagram: {
+              src: '/assets/diagrams/chem_moles_triangles.svg',
+              alt: 'Three mole calculation formula triangles for solids, solutions, and gases at r.t.p. above percentage yield, purity, and Avogadro constant cards',
+              caption: 'The 3 Mole Triangles: n = m/Mᵣ, n = C×V (dm³), V = n×24 dm³, plus % yield and % purity.',
+            },
             examinerTip:
               'In limiting-reactant questions, explicitly state how many moles of reactant B are NEEDED to react with all of reactant A, then compare with the moles of B ACTUALLY AVAILABLE.',
           },
@@ -1291,6 +1316,11 @@ export const CHEMISTRY_PART1_UNITS: SyllabusUnit[] = [
                   'Cu anode dissolves (loses mass, blue constant): Cu → Cu²⁺ + 2e⁻',
                 ],
               ],
+            },
+            diagram: {
+              src: '/assets/diagrams/chem_electrolysis_cell.svg',
+              alt: 'Cartoon diagram of an electrolysis cell showing DC power supply, anode, cathode, cations, anions, and OIL RIG rules',
+              caption: 'PANIC & OIL RIG: anions lose electrons at the positive anode while cations gain electrons at the negative cathode.',
             },
           },
           {
@@ -1546,6 +1576,11 @@ export const CHEMISTRY_PART1_UNITS: SyllabusUnit[] = [
               'Endothermic examples: thermal decomposition of metal carbonates, photosynthesis, citric acid + sodium hydrogencarbonate.',
               'Exothermic means products have LESS chemical energy than reactants; Endothermic means products have MORE chemical energy.',
             ],
+            diagram: {
+              src: '/assets/diagrams/chem_energy_profile.svg',
+              alt: 'Side-by-side exothermic and endothermic reaction pathway diagrams labeling reactants, products, activation energy Ea, and enthalpy change delta H',
+              caption: 'Exothermic (ΔH < 0) vs Endothermic (ΔH > 0) reaction pathway diagrams',
+            },
           },
           {
             heading: '5.2 Bond Energy Calculations [Extended]',
@@ -1759,6 +1794,11 @@ export const CHEMISTRY_PART1_UNITS: SyllabusUnit[] = [
               'Increasing temperature: particles move faster (more frequent collisions) AND a much higher proportion of colliding particles have energy ≥ Eₐ (more successful collisions per second).',
               'Catalyst: lowers Eₐ via an alternative pathway without changing the total product yield or being used up.',
             ],
+            diagram: {
+              src: '/assets/diagrams/chem_rates_collision.svg',
+              alt: 'Gas volume vs time rate graph comparing fast and slow curves reaching the same plateau, successful vs unsuccessful collisions, and 5 rate factors',
+              caption: 'Rates & Collision Theory: steeper curve = faster rate, successful collisions need E ≥ Eₐ, and the 5 factors.',
+            },
           },
         ],
         flashcards: [
@@ -1967,6 +2007,11 @@ export const CHEMISTRY_PART1_UNITS: SyllabusUnit[] = [
               'Increasing temperature shifts equilibrium in the ENDOTHERMIC direction to absorb added heat.',
               'Increasing gas pressure shifts equilibrium toward the side with FEWER moles of gas.',
             ],
+            diagram: {
+              src: '/assets/diagrams/chem_equilibrium_haber.svg',
+              alt: 'Le Chatelier principle summary rules beside Haber Process and Contact Process equations with compromise industrial conditions',
+              caption: 'Equilibrium, Haber & Contact: Le Chatelier shifts, why 450 °C is a compromise, and catalyst effects.',
+            },
           },
         ],
         flashcards: [
@@ -2182,6 +2227,11 @@ export const CHEMISTRY_PART1_UNITS: SyllabusUnit[] = [
               'Roman numerals indicate oxidation state: iron(III) oxide contains Fe in the +3 oxidation state.',
               'Classic reaction: 5Fe²⁺ + MnO₄⁻ + 8H⁺ → 5Fe³⁺ + Mn²⁺ + 4H₂O — Fe²⁺ is oxidised (+2 → +3); MnO₄⁻ is the oxidising agent (+7 → +2).',
             ],
+            diagram: {
+              src: '/assets/diagrams/chem_redox_oilrig.svg',
+              alt: 'OIL RIG comparison cards for oxidation and reduction alongside acidified KMnO4 and aqueous KI colour change tests',
+              caption: 'Redox & OIL RIG: electron transfer, oxidation number changes, and classic KMnO₄ / KI colour tests.',
+            },
           },
         ],
         flashcards: [

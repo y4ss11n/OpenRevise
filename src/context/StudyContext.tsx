@@ -10,24 +10,48 @@ import React, {
 import { onAuthStateChanged, User } from 'firebase/auth';
 import {
   auth,
+  deleteAllUserDataAndAccount,
+  deletePaperAttemptRemote,
+  deletePlannerExamRemote,
+  deletePlannerTaskRemote,
+  fetchFlashcardReviews,
   fetchLeaderboard,
+  fetchPaperAttempts,
+  fetchPlannerExams,
+  fetchPlannerTasks,
   fetchUserMistakes,
+  fetchUserPreferences,
   fetchUserTopicProgress,
+  formatAuthError,
   loadOrCreateUserProfile,
+  saveFlashcardReview,
   saveMistakeRecord,
+  savePaperAttempt,
+  savePlannerExam,
+  savePlannerTask,
   saveTopicProgress,
+  saveUserPreferences,
+  sendPasswordReset,
+  sendVerificationEmailToCurrentUser,
+  signInWithEmailPassword,
   signInWithGoogle,
   signOutUser,
+  signUpWithEmailPassword,
   syncUserProfileAndLeaderboard,
 } from '../lib/firebase';
+import { addDailyXp, readDailyActivity, readDailyGoalXp } from '../lib/dailyGoal';
+import { scheduleFlashcardReview } from '../lib/spacedRepetition';
 import { ALL_TOPICS, getTodayDateString, getTopicById } from '../data/curriculum';
 import type {
   BackgroundPattern,
   ExamBoard,
   ExamCode,
+  FlashcardRating,
+  FlashcardReviewState,
   GradeLevel,
   LeaderboardRow,
   MistakeRecord,
+  PaperAttemptRecord,
   PlannerExam,
   PlannerTask,
   QuizQuestion,
@@ -48,6 +72,9 @@ const PLANNER_TASKS_KEY = 'openrevise_planner_tasks_v1';
 const PLANNER_EXAMS_KEY = 'openrevise_planner_exams_v1';
 const SUBJECT_BOARDS_KEY = 'openrevise_subject_boards_v1';
 const BG_PREF_KEY = 'openrevise_bg_v1';
+const FC_REVIEWS_KEY = 'openrevise_fc_reviews_v1';
+const PAPER_ATTEMPTS_KEY = 'openrevise_paper_attempts_v1';
+const DARK_MODE_KEY = 'openrevise_dark_mode_v1';
 
 const VALID_SUBJECTS: SubjectKey[] = [
   'maths',
@@ -234,6 +261,36 @@ function readBgPref(): BackgroundPattern {
   }
 }
 
+function readDarkModePref(): boolean {
+  try {
+    return localStorage.getItem(DARK_MODE_KEY) === 'true';
+  } catch {
+    return false;
+  }
+}
+
+function readFlashcardReviewsLocal(): Record<string, FlashcardReviewState> {
+  try {
+    const raw = localStorage.getItem(FC_REVIEWS_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? (parsed as Record<string, FlashcardReviewState>) : {};
+  } catch {
+    return {};
+  }
+}
+
+function readPaperAttemptsLocal(): Record<string, PaperAttemptRecord> {
+  try {
+    const raw = localStorage.getItem(PAPER_ATTEMPTS_KEY);
+    if (!raw) return {};
+    const parsed = JSON.parse(raw);
+    return parsed && typeof parsed === 'object' ? (parsed as Record<string, PaperAttemptRecord>) : {};
+  } catch {
+    return {};
+  }
+}
+
 interface OnboardingPayload {
   displayName: string;
   board: ExamBoard;
@@ -244,6 +301,9 @@ interface OnboardingPayload {
 
 export interface FlashcardGradeResult {
   known: boolean;
+  rating: FlashcardRating;
+  intervalDays: number;
+  dueDate: string;
   pointsEarned: number;
   wasAlreadyMastered: boolean;
   masteredCount: number;
@@ -253,6 +313,8 @@ export interface FlashcardGradeResult {
 interface StudyContextValue {
   authReady: boolean;
   user: User | null;
+  isAdmin: boolean;
+  cloudSynced: boolean;
   profile: StudentProfile;
   activeBoard: ExamBoard;
   subjectBoards: Record<SubjectKey, ExamBoard>;
@@ -267,9 +329,14 @@ interface StudyContextValue {
   plannerExams: PlannerExam[];
   themePreset: ThemePreset;
   bgPattern: BackgroundPattern;
+  darkMode: boolean;
+  setDarkMode: (next: boolean) => void;
+  toggleDarkMode: () => void;
   topicProgress: Record<string, TopicProgressRecord>;
   mistakes: MistakeRecord[];
   masteredCardIds: Record<string, boolean>;
+  flashcardReviews: Record<string, FlashcardReviewState>;
+  paperAttempts: Record<string, PaperAttemptRecord>;
   leaderboard: LeaderboardRow[];
   leaderboardLoading: boolean;
   leaderboardError: string | null;
@@ -289,6 +356,22 @@ interface StudyContextValue {
   setBgPattern: (bg: BackgroundPattern) => void;
   signIn: () => Promise<void>;
   signOut: () => Promise<void>;
+  authModalOpen: boolean;
+  authModalMode: 'signin' | 'signup';
+  openAuthModal: (mode?: 'signin' | 'signup') => void;
+  closeAuthModal: () => void;
+  signInWithEmail: (
+    email: string,
+    password: string
+  ) => Promise<{ ok: boolean; error?: string }>;
+  signUpWithEmail: (
+    email: string,
+    password: string,
+    displayName?: string
+  ) => Promise<{ ok: boolean; needsVerification?: boolean; error?: string }>;
+  resendVerificationEmail: () => Promise<{ ok: boolean; error?: string }>;
+  refreshAuthUser: () => Promise<boolean>;
+  requestPasswordReset: (email: string) => Promise<{ ok: boolean; error?: string }>;
   refreshLeaderboard: () => Promise<void>;
   syncNow: () => Promise<void>;
   setTargetExam: (exam: ExamCode) => Promise<void>;
@@ -299,6 +382,15 @@ interface StudyContextValue {
     cardId: string,
     known: boolean
   ) => Promise<FlashcardGradeResult | null>;
+  reviewFlashcard: (
+    topicId: string,
+    cardId: string,
+    rating: FlashcardRating
+  ) => Promise<FlashcardGradeResult | null>;
+  savePaperAttemptEntry: (
+    attempt: Omit<PaperAttemptRecord, 'userId'>
+  ) => Promise<void>;
+  deletePaperAttemptEntry: (attemptId: string) => Promise<void>;
   recordQuizResult: (
     topicId: string | 'daily',
     scorePercent: number,
@@ -306,6 +398,12 @@ interface StudyContextValue {
     missedQuestions: Array<{ question: QuizQuestion; selectedText: string }>
   ) => Promise<number>;
   resolveMistake: (mistakeId: string) => Promise<void>;
+  exportUserData: () => string;
+  deleteAccountAndData: () => Promise<{
+    ok: boolean;
+    requiresRecentLogin?: boolean;
+    error?: string;
+  }>;
 }
 
 const StudyContext = createContext<StudyContextValue | null>(null);
@@ -313,6 +411,8 @@ const StudyContext = createContext<StudyContextValue | null>(null);
 export function StudyProvider({ children }: { children: React.ReactNode }) {
   const [authReady, setAuthReady] = useState(false);
   const [user, setUser] = useState<User | null>(null);
+  const [isAdmin, setIsAdmin] = useState(false);
+  const [cloudSynced, setCloudSynced] = useState(false);
   const [localState, setLocalState] = useState<LocalStudyState>(() => readLocalState());
   const [activeBoard, setActiveBoardState] = useState<ExamBoard>(() => readBoardPref());
   const [subjectBoards, setSubjectBoardsState] = useState<Record<SubjectKey, ExamBoard>>(() =>
@@ -330,13 +430,37 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   );
   const [plannerTasks, setPlannerTasks] = useState<PlannerTask[]>(() => readPlannerTasks());
   const [plannerExams, setPlannerExams] = useState<PlannerExam[]>(() => readPlannerExams());
+  const [flashcardReviews, setFlashcardReviews] = useState<Record<string, FlashcardReviewState>>(
+    () => readFlashcardReviewsLocal()
+  );
+  const [paperAttempts, setPaperAttempts] = useState<Record<string, PaperAttemptRecord>>(() =>
+    readPaperAttemptsLocal()
+  );
   const themePreset: ThemePreset = 'sage';
   const [bgPattern, setBgPatternState] = useState<BackgroundPattern>(() => readBgPref());
+  const [darkMode, setDarkModeState] = useState<boolean>(() => readDarkModePref());
   const [leaderboard, setLeaderboard] = useState<LeaderboardRow[]>([]);
   const [leaderboardLoading, setLeaderboardLoading] = useState(true);
   const [leaderboardError, setLeaderboardError] = useState<string | null>(null);
   const [authError, setAuthError] = useState<string | null>(null);
+  const [authModalOpen, setAuthModalOpen] = useState(false);
+  const [authModalMode, setAuthModalMode] = useState<'signin' | 'signup'>('signin');
   const localStateRef = useRef<LocalStudyState>(localState);
+  const plannerTasksRef = useRef<PlannerTask[]>(plannerTasks);
+  const plannerExamsRef = useRef<PlannerExam[]>(plannerExams);
+  const flashcardReviewsRef = useRef<Record<string, FlashcardReviewState>>(flashcardReviews);
+  const paperAttemptsRef = useRef<Record<string, PaperAttemptRecord>>(paperAttempts);
+  const prefsHydratedRef = useRef(false);
+  const lastPrefsSignatureRef = useRef<string>('');
+  const lastSyncedUidRef = useRef<string | null>(null);
+  const prefsSnapshotRef = useRef({
+    gradeLevel,
+    bgPattern,
+    activeSubject,
+    enrolledSubjects,
+    subjectBoards,
+    onboardingComplete,
+  });
 
   const commitLocalState = useCallback(
     (updater: (prev: LocalStudyState) => LocalStudyState): LocalStudyState => {
@@ -353,10 +477,41 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
   }, [localState]);
 
   useEffect(() => {
+    plannerTasksRef.current = plannerTasks;
+  }, [plannerTasks]);
+
+  useEffect(() => {
+    plannerExamsRef.current = plannerExams;
+  }, [plannerExams]);
+
+  useEffect(() => {
+    flashcardReviewsRef.current = flashcardReviews;
+  }, [flashcardReviews]);
+
+  useEffect(() => {
+    paperAttemptsRef.current = paperAttempts;
+  }, [paperAttempts]);
+
+  useEffect(() => {
+    prefsSnapshotRef.current = {
+      gradeLevel,
+      bgPattern,
+      activeSubject,
+      enrolledSubjects,
+      subjectBoards,
+      onboardingComplete,
+    };
+  }, [gradeLevel, bgPattern, activeSubject, enrolledSubjects, subjectBoards, onboardingComplete]);
+
+  useEffect(() => {
     document.documentElement.dataset.theme = 'sage';
     document.documentElement.dataset.bg = bgPattern;
-    document.documentElement.classList.remove('dark');
-  }, [bgPattern]);
+    document.documentElement.classList.toggle('dark', darkMode);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', darkMode ? '#060908' : '#0e5a50');
+    }
+  }, [bgPattern, darkMode]);
 
   useEffect(() => {
     try {
@@ -381,6 +536,22 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
       // ignore storage quota
     }
   }, [plannerExams]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(FC_REVIEWS_KEY, JSON.stringify(flashcardReviews));
+    } catch {
+      // ignore storage quota
+    }
+  }, [flashcardReviews]);
+
+  useEffect(() => {
+    try {
+      localStorage.setItem(PAPER_ATTEMPTS_KEY, JSON.stringify(paperAttempts));
+    } catch {
+      // ignore storage quota
+    }
+  }, [paperAttempts]);
 
   const refreshLeaderboard = useCallback(async () => {
     setLeaderboardLoading(true);
@@ -408,22 +579,200 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     void refreshLeaderboard();
   }, [refreshLeaderboard]);
 
-  useEffect(() => {
-    const unsub = onAuthStateChanged(auth, async (firebaseUser) => {
-      setUser(firebaseUser);
-      if (firebaseUser) {
-        try {
-          const guestSnapshot = localStateRef.current;
-          const remoteProfile = await loadOrCreateUserProfile(
-            firebaseUser.uid,
-            firebaseUser.displayName || 'IGCSE Student',
-            guestSnapshot.profile
+  const syncVerifiedUser = useCallback(
+    async (firebaseUser: User) => {
+      if (!firebaseUser.emailVerified) {
+        setIsAdmin(false);
+        setCloudSynced(false);
+        prefsHydratedRef.current = false;
+        return;
+      }
+
+      try {
+        const idToken = await firebaseUser.getIdToken();
+        const res = await fetch('/api/admin/status', {
+          headers: { Authorization: `Bearer ${idToken}` },
+        });
+        if (res.ok) {
+          const data = (await res.json()) as { isAdmin?: boolean };
+          setIsAdmin(Boolean(data?.isAdmin));
+        } else {
+          setIsAdmin(false);
+        }
+      } catch {
+        setIsAdmin(false);
+      }
+
+      try {
+        const guestSnapshot = localStateRef.current;
+        const remoteProfile = await loadOrCreateUserProfile(
+          firebaseUser.uid,
+          firebaseUser.displayName || 'IGCSE Student',
+          guestSnapshot.profile
+        );
+        const [
+          remoteProgress,
+          remoteMistakes,
+          remotePrefs,
+          remoteTasks,
+          remoteExams,
+          remoteReviews,
+          remoteAttempts,
+        ] = await Promise.all([
+          fetchUserTopicProgress(firebaseUser.uid),
+          fetchUserMistakes(firebaseUser.uid),
+          fetchUserPreferences(firebaseUser.uid),
+          fetchPlannerTasks(firebaseUser.uid),
+          fetchPlannerExams(firebaseUser.uid),
+          fetchFlashcardReviews(firebaseUser.uid),
+          fetchPaperAttempts(firebaseUser.uid),
+        ]);
+
+        // Hydrate / push preferences without creating unnecessary state reference churn
+        if (remotePrefs) {
+          const curPrefs = prefsSnapshotRef.current;
+          if (curPrefs.gradeLevel !== remotePrefs.gradeLevel) {
+            setGradeLevelState(remotePrefs.gradeLevel);
+          }
+          if (curPrefs.bgPattern !== remotePrefs.bgPattern) {
+            setBgPatternState(remotePrefs.bgPattern);
+          }
+          if (
+            JSON.stringify(curPrefs.enrolledSubjects) !==
+            JSON.stringify(remotePrefs.enrolledSubjects)
+          ) {
+            setEnrolledSubjectsState(remotePrefs.enrolledSubjects);
+          }
+          if (
+            JSON.stringify(curPrefs.subjectBoards) !==
+            JSON.stringify(remotePrefs.subjectBoards)
+          ) {
+            setSubjectBoardsState(remotePrefs.subjectBoards);
+          }
+          if (curPrefs.activeSubject !== remotePrefs.activeSubject) {
+            setActiveSubjectState(remotePrefs.activeSubject);
+          }
+          setActiveBoardState(
+            remotePrefs.subjectBoards[remotePrefs.activeSubject] ??
+              getDefaultBoardForSubject(remotePrefs.activeSubject)
           );
-          const [remoteProgress, remoteMistakes] = await Promise.all([
-            fetchUserTopicProgress(firebaseUser.uid),
-            fetchUserMistakes(firebaseUser.uid),
-          ]);
-          commitLocalState((prev) => ({
+          if (remotePrefs.onboardingComplete) {
+            setOnboardingComplete(true);
+          }
+          try {
+            localStorage.setItem(GRADE_PREF_KEY, remotePrefs.gradeLevel);
+            localStorage.setItem(BG_PREF_KEY, remotePrefs.bgPattern);
+            localStorage.setItem(
+              ENROLLED_PREF_KEY,
+              JSON.stringify(remotePrefs.enrolledSubjects)
+            );
+            localStorage.setItem(
+              SUBJECT_BOARDS_KEY,
+              JSON.stringify(remotePrefs.subjectBoards)
+            );
+            localStorage.setItem(SUBJECT_PREF_KEY, remotePrefs.activeSubject);
+            if (remotePrefs.onboardingComplete) {
+              localStorage.setItem(ONBOARDING_PREF_KEY, 'true');
+            }
+          } catch {
+            // ignore storage quota
+          }
+          lastPrefsSignatureRef.current = JSON.stringify({
+            gradeLevel: remotePrefs.gradeLevel,
+            bgPattern: remotePrefs.bgPattern,
+            activeSubject: remotePrefs.activeSubject,
+            enrolledSubjects: remotePrefs.enrolledSubjects,
+            subjectBoards: remotePrefs.subjectBoards,
+            onboardingComplete: remotePrefs.onboardingComplete,
+          });
+        } else {
+          // Seed initial cloud preferences from current local state
+          const curPrefs = prefsSnapshotRef.current;
+          void saveUserPreferences({
+            userId: firebaseUser.uid,
+            gradeLevel: curPrefs.gradeLevel,
+            bgPattern: curPrefs.bgPattern,
+            activeSubject: curPrefs.activeSubject,
+            enrolledSubjects: curPrefs.enrolledSubjects,
+            subjectBoards: curPrefs.subjectBoards,
+            onboardingComplete: curPrefs.onboardingComplete,
+          }).catch(() => {
+            // non-fatal
+          });
+          lastPrefsSignatureRef.current = JSON.stringify(curPrefs);
+        }
+        prefsHydratedRef.current = true;
+
+        // Merge planner tasks (keep remote + upload any guest-only local items)
+        const remoteTaskIds = new Set(remoteTasks.map((t) => t.id));
+        const localOnlyTasks = plannerTasksRef.current.filter((t) => !remoteTaskIds.has(t.id));
+        const mergedTasks = [...remoteTasks, ...localOnlyTasks].sort(
+          (a, b) => b.createdAtMs - a.createdAtMs
+        );
+        plannerTasksRef.current = mergedTasks;
+        setPlannerTasks(mergedTasks);
+        if (localOnlyTasks.length > 0) {
+          void Promise.allSettled(
+            localOnlyTasks.slice(0, 20).map((t) => savePlannerTask(firebaseUser.uid, t))
+          );
+        }
+
+        // Merge planner exams
+        const remoteExamIds = new Set(remoteExams.map((e) => e.id));
+        const localOnlyExams = plannerExamsRef.current.filter((e) => !remoteExamIds.has(e.id));
+        const mergedExams = [...remoteExams, ...localOnlyExams].sort((a, b) =>
+          a.examDate.localeCompare(b.examDate)
+        );
+        plannerExamsRef.current = mergedExams;
+        setPlannerExams(mergedExams);
+        if (localOnlyExams.length > 0) {
+          void Promise.allSettled(
+            localOnlyExams.slice(0, 15).map((e) => savePlannerExam(firebaseUser.uid, e))
+          );
+        }
+
+        // Merge flashcard spaced repetition reviews & derive masteredCardIds
+        const localOnlyReviews = Object.values(flashcardReviewsRef.current).filter(
+          (r) => !remoteReviews[r.cardId]
+        );
+        const mergedReviews: Record<string, FlashcardReviewState> = {
+          ...flashcardReviewsRef.current,
+          ...remoteReviews,
+        };
+        flashcardReviewsRef.current = mergedReviews;
+        setFlashcardReviews(mergedReviews);
+        if (localOnlyReviews.length > 0) {
+          void Promise.allSettled(
+            localOnlyReviews
+              .slice(0, 25)
+              .map((r) => saveFlashcardReview({ ...r, userId: firebaseUser.uid }))
+          );
+        }
+
+        // Merge past paper attempts
+        const localOnlyAttempts = Object.values(paperAttemptsRef.current).filter(
+          (a) => !remoteAttempts[a.id]
+        );
+        const mergedAttempts: Record<string, PaperAttemptRecord> = {
+          ...paperAttemptsRef.current,
+          ...remoteAttempts,
+        };
+        paperAttemptsRef.current = mergedAttempts;
+        setPaperAttempts(mergedAttempts);
+        if (localOnlyAttempts.length > 0) {
+          void Promise.allSettled(
+            localOnlyAttempts
+              .slice(0, 20)
+              .map((a) => savePaperAttempt({ ...a, userId: firebaseUser.uid }))
+          );
+        }
+
+        commitLocalState((prev) => {
+          const derivedMastered: Record<string, boolean> = { ...prev.masteredCardIds };
+          for (const [cid, rev] of Object.entries(mergedReviews)) {
+            derivedMastered[cid] = rev.mastered;
+          }
+          return {
             ...prev,
             profile: remoteProfile,
             topicProgress:
@@ -431,33 +780,186 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
                 ? { ...prev.topicProgress, ...remoteProgress }
                 : prev.topicProgress,
             mistakes: remoteMistakes.length > 0 ? remoteMistakes : prev.mistakes,
-          }));
-          await refreshLeaderboard();
-        } catch (err) {
-          console.error(err);
-          setAuthError(
-            err instanceof Error ? 'Signed in, but cloud profile sync failed.' : 'Cloud sync failed.'
-          );
-        }
+            masteredCardIds: derivedMastered,
+          };
+        });
+        setCloudSynced(true);
+        await refreshLeaderboard();
+      } catch (err) {
+        console.error(err);
+        setCloudSynced(false);
+        setAuthError(
+          err instanceof Error ? 'Signed in, but cloud profile sync failed.' : 'Cloud sync failed.'
+        );
       }
+    },
+    [commitLocalState, refreshLeaderboard]
+  );
+
+  // Debounced cloud sync for preference changes when signed in & verified
+  useEffect(() => {
+    if (!user || !user.emailVerified || !prefsHydratedRef.current) return;
+    const signature = JSON.stringify({
+      gradeLevel,
+      bgPattern,
+      activeSubject,
+      enrolledSubjects,
+      subjectBoards,
+      onboardingComplete,
+    });
+    if (signature === lastPrefsSignatureRef.current) return;
+
+    const timer = window.setTimeout(() => {
+      lastPrefsSignatureRef.current = signature;
+      void saveUserPreferences({
+        userId: user.uid,
+        gradeLevel,
+        bgPattern,
+        activeSubject,
+        enrolledSubjects,
+        subjectBoards,
+        onboardingComplete,
+      }).catch((err) => {
+        console.error('Failed to sync preferences:', err);
+      });
+    }, 1200);
+
+    return () => window.clearTimeout(timer);
+  }, [
+    user,
+    gradeLevel,
+    bgPattern,
+    activeSubject,
+    enrolledSubjects,
+    subjectBoards,
+    onboardingComplete,
+  ]);
+
+  useEffect(() => {
+    const unsub = onAuthStateChanged(auth, async (firebaseUser) => {
+      setUser(firebaseUser);
+      if (!firebaseUser) {
+        lastSyncedUidRef.current = null;
+        setIsAdmin(false);
+        setCloudSynced(false);
+        prefsHydratedRef.current = false;
+        setAuthReady(true);
+        return;
+      }
+
+      if (lastSyncedUidRef.current === firebaseUser.uid && firebaseUser.emailVerified) {
+        setAuthReady(true);
+        return;
+      }
+      lastSyncedUidRef.current = firebaseUser.emailVerified ? firebaseUser.uid : null;
+      await syncVerifiedUser(firebaseUser);
       setAuthReady(true);
     });
     return unsub;
-  }, [commitLocalState, refreshLeaderboard]);
+  }, [syncVerifiedUser]);
+
+  const openAuthModal = useCallback((mode: 'signin' | 'signup' = 'signin') => {
+    setAuthError(null);
+    setAuthModalMode(mode);
+    setAuthModalOpen(true);
+  }, []);
+
+  const closeAuthModal = useCallback(() => {
+    setAuthModalOpen(false);
+  }, []);
 
   const signIn = useCallback(async () => {
     setAuthError(null);
     try {
       await signInWithGoogle();
     } catch (err) {
-      setAuthError(
-        err instanceof Error ? err.message : 'Unable to sign in with Google.'
-      );
+      setAuthError(formatAuthError(err));
     }
   }, []);
 
+  const signInWithEmail = useCallback(
+    async (email: string, password: string): Promise<{ ok: boolean; error?: string }> => {
+      setAuthError(null);
+      try {
+        const cred = await signInWithEmailPassword(email, password);
+        if (cred.user.emailVerified) {
+          setAuthModalOpen(false);
+        }
+        return { ok: true };
+      } catch (err) {
+        const msg = formatAuthError(err);
+        setAuthError(msg);
+        return { ok: false, error: msg };
+      }
+    },
+    []
+  );
+
+  const signUpWithEmail = useCallback(
+    async (
+      email: string,
+      password: string,
+      displayName?: string
+    ): Promise<{ ok: boolean; needsVerification?: boolean; error?: string }> => {
+      setAuthError(null);
+      try {
+        const cred = await signUpWithEmailPassword(email, password, displayName);
+        if (displayName?.trim()) {
+          commitLocalState((prev) => ({
+            ...prev,
+            profile: { ...prev.profile, displayName: displayName.trim().slice(0, 80) },
+          }));
+        }
+        return { ok: true, needsVerification: !cred.user.emailVerified };
+      } catch (err) {
+        const msg = formatAuthError(err);
+        setAuthError(msg);
+        return { ok: false, error: msg };
+      }
+    },
+    [commitLocalState]
+  );
+
+  const resendVerificationEmail = useCallback(async (): Promise<{ ok: boolean; error?: string }> => {
+    try {
+      await sendVerificationEmailToCurrentUser();
+      return { ok: true };
+    } catch (err) {
+      return { ok: false, error: formatAuthError(err) };
+    }
+  }, []);
+
+  const refreshAuthUser = useCallback(async (): Promise<boolean> => {
+    const current = auth.currentUser;
+    if (!current) return false;
+    await current.reload();
+    await current.getIdToken(true);
+    setUser(auth.currentUser);
+    if (auth.currentUser?.emailVerified) {
+      await syncVerifiedUser(auth.currentUser);
+      setAuthModalOpen(false);
+      return true;
+    }
+    return false;
+  }, [syncVerifiedUser]);
+
+  const requestPasswordReset = useCallback(
+    async (email: string): Promise<{ ok: boolean; error?: string }> => {
+      try {
+        await sendPasswordReset(email);
+        return { ok: true };
+      } catch (err) {
+        return { ok: false, error: formatAuthError(err) };
+      }
+    },
+    []
+  );
+
   const signOut = useCallback(async () => {
     await signOutUser();
+    setIsAdmin(false);
+    setCloudSynced(false);
+    prefsHydratedRef.current = false;
     commitLocalState((prev) => ({
       ...prev,
       profile: { ...prev.profile, uid: 'guest' },
@@ -683,32 +1185,97 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         completed: false,
         createdAtMs: Date.now(),
       };
-      setPlannerTasks((prev) => [item, ...prev]);
+      setPlannerTasks((prev) => {
+        const next = [item, ...prev];
+        plannerTasksRef.current = next;
+        return next;
+      });
+      const activeUser = user || auth.currentUser;
+      if (activeUser && activeUser.emailVerified) {
+        void savePlannerTask(activeUser.uid, item).catch((err) => {
+          console.error('Failed to sync new planner task:', err);
+        });
+      }
     },
-    []
+    [user]
   );
 
-  const togglePlannerTask = useCallback((taskId: string) => {
-    setPlannerTasks((prev) =>
-      prev.map((t) => (t.id === taskId ? { ...t, completed: !t.completed } : t))
-    );
-  }, []);
+  const togglePlannerTask = useCallback(
+    (taskId: string) => {
+      let toggled: PlannerTask | null = null;
+      setPlannerTasks((prev) => {
+        const next = prev.map((t) => {
+          if (t.id !== taskId) return t;
+          toggled = { ...t, completed: !t.completed };
+          return toggled;
+        });
+        plannerTasksRef.current = next;
+        return next;
+      });
+      const activeUser = user || auth.currentUser;
+      if (activeUser && activeUser.emailVerified && toggled) {
+        void savePlannerTask(activeUser.uid, toggled).catch((err) => {
+          console.error('Failed to sync planner task update:', err);
+        });
+      }
+    },
+    [user]
+  );
 
-  const deletePlannerTask = useCallback((taskId: string) => {
-    setPlannerTasks((prev) => prev.filter((t) => t.id !== taskId));
-  }, []);
+  const deletePlannerTask = useCallback(
+    (taskId: string) => {
+      setPlannerTasks((prev) => {
+        const next = prev.filter((t) => t.id !== taskId);
+        plannerTasksRef.current = next;
+        return next;
+      });
+      const activeUser = user || auth.currentUser;
+      if (activeUser && activeUser.emailVerified) {
+        void deletePlannerTaskRemote(activeUser.uid, taskId).catch((err) => {
+          console.error('Failed to delete planner task from cloud:', err);
+        });
+      }
+    },
+    [user]
+  );
 
-  const addPlannerExam = useCallback((exam: Omit<PlannerExam, 'id'>) => {
-    const item: PlannerExam = {
-      ...exam,
-      id: `exam_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-    };
-    setPlannerExams((prev) => [...prev, item]);
-  }, []);
+  const addPlannerExam = useCallback(
+    (exam: Omit<PlannerExam, 'id'>) => {
+      const item: PlannerExam = {
+        ...exam,
+        id: `exam_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+      };
+      setPlannerExams((prev) => {
+        const next = [...prev, item];
+        plannerExamsRef.current = next;
+        return next;
+      });
+      const activeUser = user || auth.currentUser;
+      if (activeUser && activeUser.emailVerified) {
+        void savePlannerExam(activeUser.uid, item).catch((err) => {
+          console.error('Failed to sync new exam date:', err);
+        });
+      }
+    },
+    [user]
+  );
 
-  const deletePlannerExam = useCallback((examId: string) => {
-    setPlannerExams((prev) => prev.filter((e) => e.id !== examId));
-  }, []);
+  const deletePlannerExam = useCallback(
+    (examId: string) => {
+      setPlannerExams((prev) => {
+        const next = prev.filter((e) => e.id !== examId);
+        plannerExamsRef.current = next;
+        return next;
+      });
+      const activeUser = user || auth.currentUser;
+      if (activeUser && activeUser.emailVerified) {
+        void deletePlannerExamRemote(activeUser.uid, examId).catch((err) => {
+          console.error('Failed to delete exam date from cloud:', err);
+        });
+      }
+    },
+    [user]
+  );
 
   const setBgPattern = useCallback((bg: BackgroundPattern) => {
     setBgPatternState(bg);
@@ -717,6 +1284,27 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     } catch {
       // ignore storage quota
     }
+  }, []);
+
+  const setDarkMode = useCallback((next: boolean) => {
+    setDarkModeState(next);
+    try {
+      localStorage.setItem(DARK_MODE_KEY, next ? 'true' : 'false');
+    } catch {
+      // ignore storage quota
+    }
+  }, []);
+
+  const toggleDarkMode = useCallback(() => {
+    setDarkModeState((prev) => {
+      const next = !prev;
+      try {
+        localStorage.setItem(DARK_MODE_KEY, next ? 'true' : 'false');
+      } catch {
+        // ignore storage quota
+      }
+      return next;
+    });
   }, []);
 
   const updateDisplayName = useCallback(
@@ -773,6 +1361,10 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         };
       });
 
+      if (capturedRecord && (capturedRecord as TopicProgressRecord).notesRead) {
+        addDailyXp(25);
+      }
+
       if (activeUser && capturedRecord) {
         void Promise.allSettled([
           saveTopicProgress({ ...(capturedRecord as TopicProgressRecord), userId: activeUser.uid }),
@@ -783,16 +1375,32 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     [user, commitLocalState, persistProfile]
   );
 
-  const markFlashcardKnown = useCallback(
+  const reviewFlashcard = useCallback(
     async (
       topicId: string,
       cardId: string,
-      known: boolean
+      rating: FlashcardRating
     ): Promise<FlashcardGradeResult | null> => {
       const topic = getTopicById(topicId);
       if (!topic) return null;
 
       const activeUser = user || auth.currentUser;
+      const uid = activeUser?.uid || 'guest';
+      const existingReview = flashcardReviewsRef.current[cardId];
+      const scheduled = scheduleFlashcardReview(existingReview, {
+        userId: uid,
+        cardId,
+        topicId,
+        rating,
+      });
+
+      const nextReviewsMap = {
+        ...flashcardReviewsRef.current,
+        [cardId]: scheduled,
+      };
+      flashcardReviewsRef.current = nextReviewsMap;
+      setFlashcardReviews(nextReviewsMap);
+
       let capturedResult: FlashcardGradeResult | null = null;
       let capturedRecord: TopicProgressRecord | null = null;
       let capturedPointsGain = 0;
@@ -801,7 +1409,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         const wasKnown = Boolean(prev.masteredCardIds[cardId]);
         const nextMasteredCards = {
           ...prev.masteredCardIds,
-          [cardId]: known,
+          [cardId]: scheduled.mastered,
         };
         const topicKnownCount = topic.flashcards.filter(
           (fc) => nextMasteredCards[fc.id]
@@ -809,7 +1417,7 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
 
         const existing = prev.topicProgress[topicId];
         const nextRecord: TopicProgressRecord = {
-          userId: activeUser?.uid || 'guest',
+          userId: uid,
           topicId,
           unitId: topic.unitId,
           notesRead: existing?.notesRead ?? false,
@@ -820,12 +1428,15 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         };
         capturedRecord = nextRecord;
 
-        const pointsGain = known && !wasKnown ? 10 : 0;
+        const pointsGain = scheduled.mastered && !wasKnown ? 10 : 0;
         capturedPointsGain = pointsGain;
         capturedResult = {
-          known,
+          known: scheduled.mastered,
+          rating,
+          intervalDays: scheduled.intervalDays,
+          dueDate: scheduled.dueDate,
           pointsEarned: pointsGain,
-          wasAlreadyMastered: wasKnown && known,
+          wasAlreadyMastered: wasKnown && scheduled.mastered,
           masteredCount: topicKnownCount,
           totalCount: topic.flashcards.length,
         };
@@ -844,8 +1455,13 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         };
       });
 
-      if (activeUser && capturedRecord) {
+      if (capturedPointsGain > 0) {
+        addDailyXp(capturedPointsGain);
+      }
+
+      if (activeUser && activeUser.emailVerified && capturedRecord) {
         void Promise.allSettled([
+          saveFlashcardReview({ ...scheduled, userId: activeUser.uid }),
           saveTopicProgress({ ...(capturedRecord as TopicProgressRecord), userId: activeUser.uid }),
           ...(capturedPointsGain > 0
             ? [persistProfile({ ...nextState.profile, uid: activeUser.uid })]
@@ -856,6 +1472,60 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
       return capturedResult;
     },
     [user, commitLocalState, persistProfile]
+  );
+
+  const markFlashcardKnown = useCallback(
+    async (
+      topicId: string,
+      cardId: string,
+      known: boolean
+    ): Promise<FlashcardGradeResult | null> => {
+      return reviewFlashcard(topicId, cardId, known ? 'good' : 'again');
+    },
+    [reviewFlashcard]
+  );
+
+  const savePaperAttemptEntry = useCallback(
+    async (attempt: Omit<PaperAttemptRecord, 'userId'>) => {
+      const activeUser = user || auth.currentUser;
+      const full: PaperAttemptRecord = {
+        ...attempt,
+        userId: activeUser?.uid || 'guest',
+      };
+      setPaperAttempts((prev) => {
+        const next = { ...prev, [full.id]: full };
+        paperAttemptsRef.current = next;
+        return next;
+      });
+      if (activeUser && activeUser.emailVerified) {
+        try {
+          await savePaperAttempt(full);
+        } catch (err) {
+          console.error('Failed to sync past paper attempt:', err);
+        }
+      }
+    },
+    [user]
+  );
+
+  const deletePaperAttemptEntry = useCallback(
+    async (attemptId: string) => {
+      setPaperAttempts((prev) => {
+        const next = { ...prev };
+        delete next[attemptId];
+        paperAttemptsRef.current = next;
+        return next;
+      });
+      const activeUser = user || auth.currentUser;
+      if (activeUser && activeUser.emailVerified) {
+        try {
+          await deletePaperAttemptRemote(activeUser.uid, attemptId);
+        } catch (err) {
+          console.error('Failed to delete past paper attempt:', err);
+        }
+      }
+    },
+    [user]
   );
 
   const recordQuizResult = useCallback(
@@ -953,6 +1623,10 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
         };
       });
 
+      if (capturedXp > 0) {
+        addDailyXp(capturedXp);
+      }
+
       if (activeUser) {
         void (async () => {
           await Promise.allSettled([
@@ -992,10 +1666,83 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
     [localState.mistakes, user]
   );
 
+  const exportUserData = useCallback(() => {
+    const payload = {
+      app: 'OpenRevise',
+      exportedAt: new Date().toISOString(),
+      account: user
+        ? {
+            displayName: localStateRef.current.profile.displayName,
+            emailVerified: user.emailVerified,
+          }
+        : { mode: 'guest' },
+      preferences: {
+        gradeLevel,
+        bgPattern,
+        activeSubject,
+        enrolledSubjects,
+        subjectBoards,
+        dailyGoalXp: readDailyGoalXp(),
+      },
+      profile: localStateRef.current.profile,
+      dailyActivity: readDailyActivity(),
+      topicProgress: localStateRef.current.topicProgress,
+      mistakes: localStateRef.current.mistakes,
+      flashcardReviews: flashcardReviewsRef.current,
+      plannerTasks: plannerTasksRef.current,
+      plannerExams: plannerExamsRef.current,
+      paperAttempts: paperAttemptsRef.current,
+    };
+    return JSON.stringify(payload, null, 2);
+  }, [user, gradeLevel, bgPattern, activeSubject, enrolledSubjects, subjectBoards]);
+
+  const deleteAccountAndData = useCallback(async () => {
+    const activeUser = user || auth.currentUser;
+    if (!activeUser) {
+      return { ok: false, error: 'Please sign in first.' };
+    }
+    const result = await deleteAllUserDataAndAccount();
+    if (!result.ok) {
+      return result;
+    }
+    try {
+      const keysToClear = [
+        LOCAL_STORAGE_KEY,
+        LEGACY_STORAGE_KEY,
+        BOARD_PREF_KEY,
+        SUBJECT_PREF_KEY,
+        ENROLLED_PREF_KEY,
+        ONBOARDING_PREF_KEY,
+        GRADE_PREF_KEY,
+        PLANNER_TASKS_KEY,
+        PLANNER_EXAMS_KEY,
+        SUBJECT_BOARDS_KEY,
+        BG_PREF_KEY,
+        FC_REVIEWS_KEY,
+        PAPER_ATTEMPTS_KEY,
+      ];
+      for (const k of keysToClear) localStorage.removeItem(k);
+    } catch {
+      // ignore storage errors
+    }
+    setIsAdmin(false);
+    setCloudSynced(false);
+    prefsHydratedRef.current = false;
+    setPlannerTasks([]);
+    setPlannerExams([]);
+    setFlashcardReviews({});
+    setPaperAttempts({});
+    commitLocalState(() => DEFAULT_LOCAL_STATE);
+    await refreshLeaderboard();
+    return { ok: true };
+  }, [user, commitLocalState, refreshLeaderboard]);
+
   const value = useMemo<StudyContextValue>(
     () => ({
       authReady,
       user,
+      isAdmin,
+      cloudSynced,
       profile: localState.profile,
       activeBoard: subjectBoards[activeSubject] ?? activeBoard,
       subjectBoards,
@@ -1010,9 +1757,14 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
       plannerExams,
       themePreset,
       bgPattern,
+      darkMode,
+      setDarkMode,
+      toggleDarkMode,
       topicProgress: localState.topicProgress,
       mistakes: localState.mistakes,
       masteredCardIds: localState.masteredCardIds,
+      flashcardReviews,
+      paperAttempts,
       leaderboard,
       leaderboardLoading,
       leaderboardError,
@@ -1032,18 +1784,34 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
       setBgPattern,
       signIn,
       signOut,
+      authModalOpen,
+      authModalMode,
+      openAuthModal,
+      closeAuthModal,
+      signInWithEmail,
+      signUpWithEmail,
+      resendVerificationEmail,
+      refreshAuthUser,
+      requestPasswordReset,
       refreshLeaderboard,
       syncNow,
       setTargetExam,
       updateDisplayName,
       toggleTopicStudied,
       markFlashcardKnown,
+      reviewFlashcard,
+      savePaperAttemptEntry,
+      deletePaperAttemptEntry,
       recordQuizResult,
       resolveMistake,
+      exportUserData,
+      deleteAccountAndData,
     }),
     [
       authReady,
       user,
+      isAdmin,
+      cloudSynced,
       localState,
       activeBoard,
       subjectBoards,
@@ -1057,6 +1825,11 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
       plannerTasks,
       plannerExams,
       bgPattern,
+      darkMode,
+      setDarkMode,
+      toggleDarkMode,
+      flashcardReviews,
+      paperAttempts,
       leaderboard,
       leaderboardLoading,
       leaderboardError,
@@ -1076,14 +1849,28 @@ export function StudyProvider({ children }: { children: React.ReactNode }) {
       setBgPattern,
       signIn,
       signOut,
+      authModalOpen,
+      authModalMode,
+      openAuthModal,
+      closeAuthModal,
+      signInWithEmail,
+      signUpWithEmail,
+      resendVerificationEmail,
+      refreshAuthUser,
+      requestPasswordReset,
       refreshLeaderboard,
       syncNow,
       setTargetExam,
       updateDisplayName,
       toggleTopicStudied,
       markFlashcardKnown,
+      reviewFlashcard,
+      savePaperAttemptEntry,
+      deletePaperAttemptEntry,
       recordQuizResult,
       resolveMistake,
+      exportUserData,
+      deleteAccountAndData,
     ]
   );
 

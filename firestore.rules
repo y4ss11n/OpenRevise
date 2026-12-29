@@ -196,10 +196,116 @@ service cloud.firestore {
         && data.updatedAt is timestamp;
     }
 
+    function isValidUserPreferences(data, userId) {
+      return data.keys().hasAll([
+          'userId', 'gradeLevel', 'bgPattern', 'activeSubject',
+          'enrolledSubjectsCsv', 'subjectBoardsJson', 'onboardingComplete', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'gradeLevel', 'bgPattern', 'activeSubject',
+          'enrolledSubjectsCsv', 'subjectBoardsJson', 'onboardingComplete', 'updatedAt'
+        ])
+        && data.userId is string && data.userId == userId && data.userId.size() <= 128 && data.userId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.gradeLevel is string && data.gradeLevel in ['9', '10', '11']
+        && data.bgPattern is string && data.bgPattern in ['dots', 'grid', 'aura', 'clean']
+        && isValidSubjectKey(data.activeSubject)
+        && data.enrolledSubjectsCsv is string && data.enrolledSubjectsCsv.size() >= 1 && data.enrolledSubjectsCsv.size() <= 400 && data.enrolledSubjectsCsv.matches('^[a-z_]+(,[a-z_]+)*$')
+        && data.subjectBoardsJson is string && data.subjectBoardsJson.size() >= 2 && data.subjectBoardsJson.size() <= 1000
+        && data.onboardingComplete is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPlannerTask(data, userId, taskId) {
+      return data.keys().hasAll([
+          'userId', 'id', 'subjectKey', 'title', 'dueDate',
+          'priority', 'completed', 'createdAtMs', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'id', 'subjectKey', 'title', 'dueDate',
+          'priority', 'completed', 'createdAtMs', 'updatedAt'
+        ])
+        && data.userId is string && data.userId == userId && data.userId.size() <= 128 && data.userId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.id is string && data.id == taskId && data.id.size() >= 1 && data.id.size() <= 64 && data.id.matches('^[a-zA-Z0-9_\\-]+$')
+        && isValidSubjectKey(data.subjectKey)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && data.dueDate is string && data.dueDate.size() <= 20 && data.dueDate.matches('^(\\d{4}-\\d{2}-\\d{2})?$')
+        && data.priority is string && data.priority in ['high', 'normal']
+        && data.completed is bool
+        && data.createdAtMs is int && data.createdAtMs >= 0 && data.createdAtMs <= 9999999999999
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPlannerExam(data, userId, examId) {
+      return data.keys().hasAll([
+          'userId', 'id', 'subjectKey', 'paperLabel', 'examDate', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'id', 'subjectKey', 'paperLabel', 'examDate', 'updatedAt'
+        ])
+        && data.userId is string && data.userId == userId && data.userId.size() <= 128 && data.userId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.id is string && data.id == examId && data.id.size() >= 1 && data.id.size() <= 64 && data.id.matches('^[a-zA-Z0-9_\\-]+$')
+        && isValidSubjectKey(data.subjectKey)
+        && data.paperLabel is string && data.paperLabel.size() >= 1 && data.paperLabel.size() <= 80
+        && data.examDate is string && data.examDate.size() == 10 && data.examDate.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidFlashcardReview(data, userId, cardId) {
+      return data.keys().hasAll([
+          'userId', 'cardId', 'topicId', 'ease', 'intervalDays',
+          'reps', 'lapses', 'dueDate', 'lastRating', 'mastered', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'cardId', 'topicId', 'ease', 'intervalDays',
+          'reps', 'lapses', 'dueDate', 'lastRating', 'mastered', 'updatedAt'
+        ])
+        && data.userId is string && data.userId == userId && data.userId.size() <= 128 && data.userId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.cardId is string && data.cardId == cardId && data.cardId.size() >= 1 && data.cardId.size() <= 64 && data.cardId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.topicId is string && data.topicId.size() >= 1 && data.topicId.size() <= 48 && data.topicId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.ease is int && data.ease >= 130 && data.ease <= 350
+        && data.intervalDays is int && data.intervalDays >= 0 && data.intervalDays <= 3650
+        && data.reps is int && data.reps >= 0 && data.reps <= 10000
+        && data.lapses is int && data.lapses >= 0 && data.lapses <= 10000
+        && data.dueDate is string && data.dueDate.size() == 10 && data.dueDate.matches('^\\d{4}-\\d{2}-\\d{2}$')
+        && data.lastRating is string && data.lastRating in ['again', 'hard', 'good', 'easy']
+        && data.mastered is bool
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidPaperAttempt(data, userId, attemptId) {
+      return data.keys().hasAll([
+          'userId', 'id', 'board', 'subjectKey', 'subjectCode', 'paper',
+          'year', 'series', 'variant', 'status', 'score', 'maxScore',
+          'grade', 'notes', 'completedAtMs', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'userId', 'id', 'board', 'subjectKey', 'subjectCode', 'paper',
+          'year', 'series', 'variant', 'status', 'score', 'maxScore',
+          'grade', 'notes', 'completedAtMs', 'updatedAt'
+        ])
+        && data.userId is string && data.userId == userId && data.userId.size() <= 128 && data.userId.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.id is string && data.id == attemptId && data.id.size() >= 1 && data.id.size() <= 96 && data.id.matches('^[a-zA-Z0-9_\\-]+$')
+        && data.board is string && data.board in ['CAIE', 'EDX']
+        && isValidSubjectKey(data.subjectKey)
+        && data.subjectCode is string && data.subjectCode.size() >= 1 && data.subjectCode.size() <= 12
+        && data.paper is string && data.paper.size() >= 1 && data.paper.size() <= 16
+        && data.year is int && data.year >= 2000 && data.year <= 2035
+        && data.series is string && data.series.size() >= 1 && data.series.size() <= 32
+        && data.variant is string && data.variant.size() >= 1 && data.variant.size() <= 16
+        && data.status is string && data.status in ['completed', 'in_progress']
+        && data.score is int && data.score >= 0 && data.score <= 300
+        && data.maxScore is int && data.maxScore >= 1 && data.maxScore <= 300
+        && data.score <= data.maxScore
+        && data.grade is string && data.grade.size() <= 4
+        && data.notes is string && data.notes.size() <= 400
+        && data.completedAtMs is int && data.completedAtMs >= 0 && data.completedAtMs <= 9999999999999
+        && data.updatedAt is timestamp;
+    }
+
     // --- Collection Rules ---
     match /users/{userId} {
-      allow get: if isValidId(userId) && isOwner(userId);
-      allow list: if false;
+      allow get: if isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow list: if isAdmin();
       allow create: if isValidId(userId)
         && isOwner(userId)
         && isValidUserProfile(incoming(), userId)
@@ -215,11 +321,11 @@ service cloud.firestore {
           'displayName', 'targetExam', 'points', 'streak',
           'lastPracticeDate', 'topicsMastered', 'quizzesCompleted', 'updatedAt'
         ]);
-      allow delete: if false;
+      allow delete: if isValidId(userId) && isOwner(userId);
 
       match /topicProgress/{topicId} {
-        allow get: if isValidId(userId) && isValidId(topicId) && isOwner(userId);
-        allow list: if isValidId(userId) && isOwner(userId) && resource.data.userId == request.auth.uid;
+        allow get: if isValidId(userId) && isValidId(topicId) && (isOwner(userId) || isAdmin());
+        allow list: if isValidId(userId) && ((isOwner(userId) && resource.data.userId == request.auth.uid) || isAdmin());
         allow create: if isValidId(userId)
           && isValidId(topicId)
           && isOwner(userId)
@@ -266,6 +372,124 @@ service cloud.firestore {
           ]);
         allow delete: if isValidId(userId) && isValidId(mistakeId) && isOwner(userId);
       }
+
+      match /preferences/{prefId} {
+        allow get: if isValidId(userId) && prefId == 'settings' && isOwner(userId);
+        allow list: if false;
+        allow create: if isValidId(userId)
+          && prefId == 'settings'
+          && isOwner(userId)
+          && isValidUserPreferences(incoming(), userId)
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId);
+        allow update: if isValidId(userId)
+          && prefId == 'settings'
+          && isOwner(userId)
+          && isValidUserPreferences(incoming(), userId)
+          && incoming().userId == existing().userId
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'gradeLevel', 'bgPattern', 'activeSubject', 'enrolledSubjectsCsv',
+            'subjectBoardsJson', 'onboardingComplete', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && prefId == 'settings' && isOwner(userId);
+      }
+
+      match /plannerTasks/{taskId} {
+        allow get: if isValidId(userId) && isValidId(taskId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.userId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(taskId)
+          && isOwner(userId)
+          && isValidPlannerTask(incoming(), userId, taskId)
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId);
+        allow update: if isValidId(userId)
+          && isValidId(taskId)
+          && isOwner(userId)
+          && isValidPlannerTask(incoming(), userId, taskId)
+          && incoming().userId == existing().userId
+          && incoming().id == existing().id
+          && incoming().createdAtMs == existing().createdAtMs
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'subjectKey', 'title', 'dueDate', 'priority', 'completed', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(taskId) && isOwner(userId);
+      }
+
+      match /plannerExams/{examId} {
+        allow get: if isValidId(userId) && isValidId(examId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.userId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(examId)
+          && isOwner(userId)
+          && isValidPlannerExam(incoming(), userId, examId)
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId);
+        allow update: if isValidId(userId)
+          && isValidId(examId)
+          && isOwner(userId)
+          && isValidPlannerExam(incoming(), userId, examId)
+          && incoming().userId == existing().userId
+          && incoming().id == existing().id
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'subjectKey', 'paperLabel', 'examDate', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(examId) && isOwner(userId);
+      }
+
+      match /flashcardReviews/{cardId} {
+        allow get: if isValidId(userId) && isValidId(cardId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.userId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(cardId)
+          && isOwner(userId)
+          && isValidFlashcardReview(incoming(), userId, cardId)
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId);
+        allow update: if isValidId(userId)
+          && isValidId(cardId)
+          && isOwner(userId)
+          && isValidFlashcardReview(incoming(), userId, cardId)
+          && incoming().userId == existing().userId
+          && incoming().cardId == existing().cardId
+          && incoming().topicId == existing().topicId
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'ease', 'intervalDays', 'reps', 'lapses', 'dueDate',
+            'lastRating', 'mastered', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(cardId) && isOwner(userId);
+      }
+
+      match /paperAttempts/{attemptId} {
+        allow get: if isValidId(userId) && isValidId(attemptId) && isOwner(userId);
+        allow list: if isValidId(userId) && isOwner(userId) && resource.data.userId == request.auth.uid;
+        allow create: if isValidId(userId)
+          && isValidId(attemptId)
+          && isOwner(userId)
+          && isValidPaperAttempt(incoming(), userId, attemptId)
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId);
+        allow update: if isValidId(userId)
+          && isValidId(attemptId)
+          && isOwner(userId)
+          && isValidPaperAttempt(incoming(), userId, attemptId)
+          && incoming().userId == existing().userId
+          && incoming().id == existing().id
+          && incoming().updatedAt == request.time
+          && userProfileExists(userId)
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'status', 'score', 'maxScore', 'grade', 'notes', 'completedAtMs', 'updatedAt'
+          ]);
+        allow delete: if isValidId(userId) && isValidId(attemptId) && isOwner(userId);
+      }
     }
 
     match /leaderboard/{userId} {
@@ -284,7 +508,7 @@ service cloud.firestore {
           'displayName', 'targetExam', 'points', 'streak',
           'topicsMastered', 'quizzesCompleted', 'updatedAt'
         ]);
-      allow delete: if false;
+      allow delete: if isValidId(userId) && isOwner(userId);
     }
 
     match /communityResources/{resourceId} {

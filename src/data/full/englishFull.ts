@@ -58,6 +58,10 @@ export const ENGLISH_UNITS: SyllabusUnit[] = [
           {
             heading: 'Own-Words Trap',
             summary: 'Never reuse the stem of the word you are defining—replace every key lexical word with an accurate contextual synonym.',
+            points: [
+              'Read the question stem carefully: if it asks for explicit facts, stay faithful to the text; if implicit, infer mood/attitude supported by a clue.',
+              'Test your paraphrase by plugging it back into the original sentence—does it keep the exact tone and intensity?',
+            ],
           },
         ],
         flashcards: [
@@ -67,7 +71,12 @@ export const ENGLISH_UNITS: SyllabusUnit[] = [
           {
             id: 'q_e1_2', topicId: 'eng_1_2', unitId: 'eng_u1', difficulty: 'Extended',
             question: 'If a travel writer describes an airport queue as "a glacial crawl of weary souls", the implicit attitude is:',
-            options: ['Delighted and energetic', 'Frustrated by slow movement and exhaustion', 'Scientifically curious', 'Proud'], correctIndex: 1,
+            options: [
+              'Calm admiration for the airport’s quiet efficiency',
+              'Frustrated by slow movement and deep exhaustion',
+              'Objective curiosity about passenger movement patterns',
+              'Nostalgic fondness for long overnight journeys',
+            ], correctIndex: 1,
             explanation: '"Glacial crawl" implies painfully slow progress; "weary" highlights exhaustion.', marks: 2,
           },
         ],
@@ -96,9 +105,19 @@ export const ENGLISH_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'High-Scoring Writer’s Effect Paragraph Formula',
-            summary: 'Quote short (1–4 words) → state literal sense → unpack imagery/verb connotation → link to overall atmosphere created.',
-            examinerTip: 'Never write generic praise like "makes the reader want to read on"—specify WHAT atmosphere (e.g. claustrophobic dread, frantic urgency).',
+            heading: 'High-Scoring Writer’s Effect 4-Step Zoom Method',
+            summary: 'Select 3 powerful words/images from EACH paragraph (6 total). Quote short (1–4 words) → state literal sense → unpack imagery/verb connotations → link directly to the atmosphere created.',
+            points: [
+              'Strong analysis names the exact word class or technique (e.g. verb, simile, sibilance, personification) AND unpacks its sensory/emotional associations.',
+              'Example: In "the shadows clawed at the hallway", the verb "clawed" evokes a trapped predator trying to grab the narrator, creating claustrophobic dread.',
+              'Structure each paragraph around an overall mood/effect ("Overall, Paragraph 1 creates an ominous, suffocating atmosphere..."), then zoom into your 3 chosen quotes.',
+            ],
+            diagram: {
+              src: '/assets/diagrams/eng_writer_effect_layers.svg',
+              alt: 'Four-step illustrated Writer’s Effect guide: Quote, Meaning, Zoom In, and Effect',
+              caption: '4-step Writer’s Effect zoom method for top-band language analysis.',
+            },
+            examinerTip: 'Never write generic praise like "makes the reader want to read on"—specify WHAT atmosphere (e.g. claustrophobic dread, frantic urgency, fragile hope).',
           },
         ],
         flashcards: [
@@ -108,7 +127,12 @@ export const ENGLISH_UNITS: SyllabusUnit[] = [
           {
             id: 'q_e2_1', topicId: 'eng_2_1', unitId: 'eng_u2', difficulty: 'Extended',
             question: 'Which response best analyses "The wildfire devoured the dry hillside"?',
-            options: ['"It uses a metaphor which makes it interesting."', '"The verb ‘devoured’ personifies the fire as a ravenous predator, conveying unstoppable, greedy destruction."', '"The fire burnt trees quickly."', '"Wildfire is a compound noun."'], correctIndex: 1,
+            options: [
+              '"The writer uses imagery here to make the hillside description more dramatic."',
+              '"The verb ‘devoured’ casts the fire as a ravenous predator, suggesting greedy spread."',
+              '"The sentence tells the reader plainly that the wildfire burned very rapidly."',
+              '"‘Dry hillside’ creates contrast by stating that there had been little rainfall."',
+            ], correctIndex: 1,
             explanation: 'Strong analysis unpacks specific connotations (ravenous predator) and effect (unstoppable destruction).', marks: 2,
           },
         ],
@@ -131,6 +155,14 @@ export const ENGLISH_UNITS: SyllabusUnit[] = [
           {
             heading: 'Structure Beyond Single Words',
             summary: 'Explain WHY a short abrupt sentence follows a long multi-clause sentence (usually sudden shock, realisation, or finality).',
+            comparison: {
+              headers: ['Device', 'How It Looks', 'Typical Effect'],
+              rows: [
+                ['Anaphora', 'Repeated opening words ("We will…")', 'Builds rhythmic urgency & determination'],
+                ['Tricolon', 'Rule of three parallel items', 'Makes argument complete & persuasive'],
+                ['Short minor sentence', 'Abrupt 1–3 words ("Silence.")', 'Sudden tension, shock, or finality'],
+              ],
+            },
           },
         ],
         flashcards: [
@@ -171,6 +203,14 @@ export const ENGLISH_UNITS: SyllabusUnit[] = [
           {
             heading: 'Directed Writing Reading + Writing Balance',
             summary: '15 marks reward developing/evaluating ideas from the source text; 10–25 marks reward convincing persona, register, and structure.',
+            comparison: {
+              headers: ['Element', 'Question to Ask', 'Example Shift'],
+              rows: [
+                ['Voice & Audience', 'Who am I & who reads this?', 'Concerned student → school governor'],
+                ['Register', 'Formal, semi-formal, or chatty?', 'No contractions in reports; warm in letters'],
+                ['3 Bullet Prompts', 'Are ALL 3 given equal space?', 'Devote ~1–2 solid paragraphs per bullet'],
+              ],
+            },
           },
         ],
         flashcards: [
@@ -180,7 +220,12 @@ export const ENGLISH_UNITS: SyllabusUnit[] = [
           {
             id: 'q_e3_1', topicId: 'eng_3_1', unitId: 'eng_u3', difficulty: 'Extended',
             question: 'In Directed Writing, what separates a top-band developed point from copying the passage?',
-            options: ['Using longer paragraphs', 'Interpreting the text’s clue to infer motives, consequences, and reactions in character voice', 'Quoting whole lines', 'Writing over 700 words'], correctIndex: 1,
+            options: [
+              'Expanding each sentence with longer descriptive adjectives and adverbs',
+              'Inferring motives, consequences, and reactions logically in character voice',
+              'Lifting complete source paragraphs and adding informal opening greetings',
+              'Adding unrelated fictional subplots to reach a much higher total word count',
+            ], correctIndex: 1,
             explanation: 'Development means expanding implicit clues logically in the persona’s voice.', marks: 2,
           },
         ],
@@ -202,6 +247,10 @@ export const ENGLISH_UNITS: SyllabusUnit[] = [
           {
             heading: 'Argument Essay Structure',
             summary: 'Hook + Thesis → 2–3 PEEL supporting arguments → Counter-argument + Rebuttal → Forward-looking Conclusion.',
+            points: [
+              'Strong concession-rebuttal pivots: "Admittedly, critics argue that… Nevertheless, real evidence demonstrates…"',
+              'Avoid informal slang or "In this essay I am going to tell you"—open with a crisp statistic, paradox, or vivid scenario.',
+            ],
           },
         ],
         flashcards: [
@@ -242,6 +291,10 @@ export const ENGLISH_UNITS: SyllabusUnit[] = [
           {
             heading: 'Descriptive vs Narrative Trap',
             summary: 'In descriptive prompts, keep action minimal—focus on light, sound, texture, smell, and mood transitions.',
+            points: [
+              'Plan 4–5 camera zooms: (1) wide sky/atmosphere, (2) crowd/landscape movement, (3) close-up sensory object, (4) contrasting quiet/chaos shift.',
+              'Cut filter verbs ("I saw", "I heard", "There was") and let the imagery act directly.',
+            ],
           },
         ],
         flashcards: [
@@ -251,7 +304,12 @@ export const ENGLISH_UNITS: SyllabusUnit[] = [
           {
             id: 'q_e4_1', topicId: 'eng_4_1', unitId: 'eng_u4', difficulty: 'Core',
             question: 'Which sentence best demonstrates "show, don’t tell" for fear?',
-            options: ['"She felt extremely terrified."', '"Her knuckles whitened on the stair rail as the floorboards creaked behind her."', '"Fear entered her mind."', '"It was a scary house."'], correctIndex: 1,
+            options: [
+              '"She felt extremely terrified as she stared up at the dark staircase."',
+              '"Her knuckles whitened on the rail as the floorboards creaked behind her."',
+              '"An overwhelming wave of pure fear entered her mind immediately."',
+              '"It was undeniably the scariest old house on the entire street."',
+            ], correctIndex: 1,
             explanation: 'Physical reaction + sensory detail conveys fear vividly without naming the emotion.', marks: 1,
           },
         ],
@@ -274,6 +332,10 @@ export const ENGLISH_UNITS: SyllabusUnit[] = [
           {
             heading: 'Realistic Scope Rule',
             summary: 'One setting, two characters, one turning point beats an overstuffed 5-year epic.',
+            points: [
+              'Start "in medias res" (inside action/tension) and punctuate speech cleanly: new speaker = new line, punctuation INSIDE speech marks.',
+              'End on a resonant image, circular echo of the opening, or earned shift in character awareness—never "it was all a dream".',
+            ],
           },
         ],
         flashcards: [
@@ -314,6 +376,14 @@ export const ENGLISH_UNITS: SyllabusUnit[] = [
           {
             heading: 'High-Value Punctuation Check',
             summary: 'Leave 3 minutes at the end of every exam to hunt for comma splices, its/it’s errors, and tense drift.',
+            comparison: {
+              headers: ['Mark', 'Correct Job', 'Example'],
+              rows: [
+                ['Semicolon (;)', 'Links two complete related sentences', 'The storm broke; we ran inside.'],
+                ['Colon (:)', 'Introduces a list, quote, or explanation', 'One truth remained: we were lost.'],
+                ['Em-dash (—)', 'Dramatic pause or sharp aside', 'The door swung open—empty.'],
+              ],
+            },
           },
         ],
         flashcards: [
@@ -344,8 +414,13 @@ export const ENGLISH_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Sentence Openers',
-            summary: 'Mix simple, compound, and complex sentences—never open five sentences in a row with "The..." or "I...".',
+            heading: 'Sentence Openers & Proofreading Routine',
+            summary: 'Mix simple, compound, and complex sentences—never open five sentences in a row with "The..." or "I...". Leave 3 minutes at the end to verify tense consistency and agreement.',
+            points: [
+              'Rotate openers: participle phrase ("Trembling against the wind, she..."), prepositional phrase ("Beneath the rusted bridge,..."), adverbial ("Reluctantly,...") and short punchy line ("It stopped.").',
+              'Parallel structure check: match grammatical forms inside lists ("swimming, cycling, and running" — never mix gerunds with infinitives).',
+              'Tense lock: decide past or present before writing Paragraph 1 and check verbs on every paragraph break.',
+            ],
           },
         ],
         flashcards: [
@@ -386,8 +461,13 @@ export const ESL_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Short-Answer Precision',
-            summary: 'Write short direct answers—if the question asks for TWO reasons, list only two clear reasons.',
+            heading: 'Short-Answer Precision & Multiple Matching',
+            summary: 'Write short direct answers—if the question asks for TWO reasons, list only two clear reasons. Highlight keywords in the prompt and scan the passage for synonyms instead of exact word matches.',
+            points: [
+              'Skim titles and first sentences first to map which paragraph covers which topic.',
+              'Include essential units or qualifiers (e.g. "$9 today", "on Tuesdays only") whenever figures appear in the text.',
+              'Never write a third guessed detail when asked for two—an incorrect extra point can cancel a mark.',
+            ],
           },
         ],
         flashcards: [
@@ -397,7 +477,12 @@ export const ESL_UNITS: SyllabusUnit[] = [
           {
             id: 'q_esl1_1', topicId: 'esl_1_1', unitId: 'esl_u1', difficulty: 'Core',
             question: 'Which strategy best handles multiple-matching tasks?',
-            options: ['Read every sentence aloud slowly', 'Highlight keywords in statements, scan sections for synonyms, and verify matches', 'Guess from titles', 'Copy full paragraphs'], correctIndex: 1,
+            options: [
+              'Read every passage word-for-word from start to finish before checking statements',
+              'Underline keywords in statements, scan sections for synonyms, and verify meaning',
+              'Match statements using only the exact identical words copied in section titles',
+              'Choose the longest paragraph whenever a statement mentions more than one detail',
+            ], correctIndex: 1,
             explanation: 'Matching relies on spotting paraphrased ideas across short texts.', marks: 1,
           },
         ],
@@ -417,8 +502,13 @@ export const ESL_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Note-Making Rule',
-            summary: 'Write one distinct point per bullet line; do not cram two points onto one bullet or repeat the same point under two headings.',
+            heading: 'Note-Making Rule & Heading Alignment',
+            summary: 'Write one distinct point per bullet line; do not cram two points onto one bullet or repeat the same point under two headings. Keep each note brief, factual, and strictly tied to its heading.',
+            points: [
+              'Underline each heading keyword (e.g. "Benefits" vs "Drawbacks") before reading so notes never land under the wrong box.',
+              'Count total bullets against the mark allocation (e.g. 7 or 9 marks = 7 or 9 distinct facts across the headings).',
+              'Brief phrases are fine—drop filler like "The article mentions that..." to save time and keep ideas crystal clear.',
+            ],
           },
         ],
         flashcards: [
@@ -428,7 +518,12 @@ export const ESL_UNITS: SyllabusUnit[] = [
           {
             id: 'q_esl1_2', topicId: 'esl_1_2', unitId: 'esl_u1', difficulty: 'Core',
             question: 'What is the safest way to ensure full marks in Note-Making?',
-            options: ['Write a 150-word introduction', 'Put one clear distinct fact on each line under the exact matching heading', 'Include personal ideas', 'Merge all headings'], correctIndex: 1,
+            options: [
+              'Write a brief continuous summary paragraph beneath each heading',
+              'Put one distinct relevant fact per line under the matching heading',
+              'Combine related details from every heading into one numbered list',
+              'Add personal opinions alongside quoted facts to show engagement',
+            ], correctIndex: 1,
             explanation: 'One distinct fact per bullet under the right heading makes marking clear.', marks: 1,
           },
         ],
@@ -459,6 +554,10 @@ export const ESL_UNITS: SyllabusUnit[] = [
           {
             heading: 'Email Checklist',
             summary: 'Open warmly ("Hi Maya, Hope you’re well!"), cover ALL three bullet prompts clearly, and sign off naturally.',
+            points: [
+              'Summaries (80–100 words): stay objective, cut examples/quotes/statistics, connect points smoothly with "Furthermore", "In addition", "However".',
+              'Informal email sign-offs: "Write back soon!", "Take care,", "Best wishes," — never "Yours faithfully".',
+            ],
           },
         ],
         flashcards: [
@@ -488,8 +587,23 @@ export const ESL_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Report vs Article',
-            summary: 'Reports use To/From/Subject or headings ("Findings", "Recommendations") and formal passive/objective phrasing.',
+            heading: 'Email vs Report vs Article: Register & Format Guide',
+            summary: 'Matching your tone and layout to the audience wins easy marks in ESL writing papers. Always cover ALL bullet points in the task prompt equally.',
+            comparison: {
+              headers: ['Format', 'Tone & Contractions', 'Key Structure Features'],
+              rows: [
+                ['Informal Email', 'Warm & chatty (contractions OK)', 'Friendly greeting, phrasal verbs, warm sign-off'],
+                ['Formal Report', 'Objective & formal (NO contractions)', 'Title, subheadings: Introduction, Findings, Recommendations'],
+                ['Article / Review', 'Lively & engaging (semi-formal)', 'Catchy headline, rhetorical hook, balanced views + verdict'],
+              ],
+            },
+            diagram: {
+              src: '/assets/diagrams/esl_writing_formats.svg',
+              alt: 'Three-column illustrated comparison of Informal Email, Formal Report, and Article formats',
+              caption: 'Quick-check visual blueprint for the 3 core ESL writing formats.',
+            },
+            examinerTip:
+              'Never copy whole sentences straight from the question prompt—paraphrase ideas using your own vocabulary and linking phrases ("Furthermore", "On the other hand", "In view of this").',
           },
         ],
         flashcards: [
@@ -499,7 +613,12 @@ export const ESL_UNITS: SyllabusUnit[] = [
           {
             id: 'q_esl3_1', topicId: 'esl_3_1', unitId: 'esl_u2', difficulty: 'Extended',
             question: 'Which register belongs in a formal report to a school principal?',
-            options: ['Slang and exclamation marks', 'Clear subheadings, objective tone, no contractions, and practical recommendations', 'Poetic rhyme', 'Text-message abbreviations'], correctIndex: 1,
+            options: [
+              'Chatty anecdotes, informal idioms, and rhetorical questions throughout',
+              'Clear subheadings, objective tone, no contractions, and practical actions',
+              'Descriptive sensory imagery and dramatic first-person dialogue scenes',
+              'Short conversational fragments with friendly greetings and sign-offs',
+            ], correctIndex: 1,
             explanation: 'Formal reports use objective tone, subheadings, and constructive recommendations.', marks: 2,
           },
         ],
@@ -527,8 +646,13 @@ export const ESL_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Gap-Fill Accuracy',
-            summary: 'Check singular/plural endings, units, and exact word-count limits (e.g. NO MORE THAN THREE WORDS).',
+            heading: 'Gap-Fill Accuracy & Self-Correction Traps',
+            summary: 'Check singular/plural endings, units, and exact word-count limits (e.g. NO MORE THAN THREE WORDS). Listen past the first option mentioned—speakers frequently reject or update their first choice.',
+            points: [
+              'Use the reading pause before audio plays to predict the word class needed (noun, number, time, adjective, or place).',
+              'Listen for pivot phrases: "Actually...", "We planned... however...", "Last year it was... now it’s...".',
+              'Check spelling and units during the second playback and transfer neatly without exceeding word limits.',
+            ],
           },
         ],
         flashcards: [
@@ -558,8 +682,13 @@ export const ESL_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Fluency Over Perfection',
-            summary: 'Natural phrasing ("From my perspective...", "On the other hand...") scores higher than memorised robotic scripts.',
+            heading: 'Fluency Over Perfection in Speaking',
+            summary: 'Natural phrasing ("From my perspective...", "On the other hand...") scores higher than memorised robotic scripts. Aim for 3–5 developed sentences per question.',
+            points: [
+              'PEEL speaking habit: state your Point → Explain why → add a quick real Example → Contrast another viewpoint or Link back.',
+              'If you slip on a word, calmly self-correct and keep flowing—brief thinking pauses sound completely natural.',
+            ],
+            examinerTip: 'Never give bare "Yes" or "No" answers or recite memorised essays off-topic; examiners reward genuine, interactive development.',
           },
         ],
         flashcards: [
@@ -569,7 +698,12 @@ export const ESL_UNITS: SyllabusUnit[] = [
           {
             id: 'q_esl3_3', topicId: 'esl_3_3', unitId: 'esl_u3', difficulty: 'Core',
             question: 'What weakens a Speaking score most?',
-            options: ['Pausing briefly to think', 'Giving single-word yes/no answers or reciting memorised speeches', 'Using varied connectors', 'Explaining reasons'], correctIndex: 1,
+            options: [
+              'Pausing briefly to organise a clear example before answering',
+              'Giving bare yes/no replies or reciting a memorised prepared speech',
+              'Using linking phrases to compare two opposing points of view',
+              'Correcting a minor slip naturally while continuing the conversation',
+            ], correctIndex: 1,
             explanation: 'Examiners assess natural interactive development, not one-word replies.', marks: 1,
           },
         ],
@@ -600,6 +734,14 @@ export const ESL_UNITS: SyllabusUnit[] = [
           {
             heading: 'Grammar High-Score Check',
             summary: 'Using accurate complex structures (relative clauses, conditionals, passive voice) boosts Writing Language marks to top band.',
+            comparison: {
+              headers: ['Conditional', 'Pattern', 'Example'],
+              rows: [
+                ['1st (Real future)', 'If + present, will + inf', 'If I revise, I will pass.'],
+                ['2nd (Hypothetical)', 'If + past simple, would + inf', 'If we used solar, bills would drop.'],
+                ['3rd (Past regret)', 'If + had + V3, would have + V3', 'If I had checked, I would have spotted it.'],
+              ],
+            },
           },
         ],
         flashcards: [
@@ -629,8 +771,16 @@ export const ESL_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Despite vs Although',
-            summary: '"Although" + full clause (Subject + Verb); "Despite / In spite of" + noun or -ing gerund (never "Despite of"!).',
+            heading: 'Despite vs Although & Academic Linkers',
+            summary: '"Although" + full clause (Subject + Verb); "Despite / In spite of" + noun or -ing gerund (never "Despite of"!). Upgrading repeated words ("good", "bad", "but") immediately lifts Writing language marks.',
+            comparison: {
+              headers: ['Purpose', 'Upgraded Linkers', 'Grammar Trap to Avoid'],
+              rows: [
+                ['Contrast', 'Although / Whereas / Nevertheless', 'Never write "Despite of" or "Although the rain"'],
+                ['Cause & Result', 'Consequently / Therefore / Owing to', 'Put a semicolon or full stop before "Therefore,"'],
+                ['Addition', 'Furthermore / Moreover / In addition', 'Avoid repeating "Also... also..." every sentence'],
+              ],
+            },
           },
         ],
         flashcards: [
@@ -675,6 +825,10 @@ export const LITERATURE_UNITS: SyllabusUnit[] = [
           {
             heading: 'Form Follows Meaning',
             summary: 'Never simply name "enjambment"—state HOW it mirrors the poem’s feeling (e.g. an unstoppable flood of memory).',
+            points: [
+              'Enjambment = momentum/overflow; Caesura = hesitation/shock/interruption; Volta = emotional or argumentative turning point.',
+              'Sound devices: sibilance ("s/sh") for whispers/sinister hush; plosives ("p/b/t/d/k") for harshness/anger/impact.',
+            ],
           },
         ],
         flashcards: [
@@ -684,7 +838,12 @@ export const LITERATURE_UNITS: SyllabusUnit[] = [
           {
             id: 'q_lit1_1', topicId: 'lit_1_1', unitId: 'lit_u1', difficulty: 'Extended',
             question: 'What effect does repeated harsh plosive consonants (p, b, t, d, k) often create?',
-            options: ['Soft whispered calm', 'Aggressive, forceful, or explosive tension', 'Sleepy rhythm', 'Musical rhyme only'], correctIndex: 1,
+            options: [
+              'Soft, hushed sibilance mimicking gentle wind or whispering',
+              'Aggressive, forceful tension through abrupt bursts of sound',
+              'Lulling, drawn-out smoothness slowing down the poem’s pace',
+              'Light, playful lyricism highlighting a joyful turning point',
+            ], correctIndex: 1,
             explanation: 'Plosive sounds physically burst air out, reinforcing anger, violence, or impact.', marks: 2,
           },
         ],
@@ -706,7 +865,12 @@ export const LITERATURE_UNITS: SyllabusUnit[] = [
         notes: [
           {
             heading: 'Integrated Comparison Structure',
-            summary: 'Compare poems inside EVERY body paragraph ("Whereas Poem A portrays nature as..., Poem B presents it as...") rather than writing two separate mini-essays.',
+            summary: 'Compare poems inside EVERY body paragraph ("Whereas Poem A portrays nature as..., Poem B presents it as...") rather than writing two separate mini-essays. Pair both similarities and subtle contrasts in tone and method.',
+            points: [
+              'Plan 3 thematic pairs (e.g. Attitude to Memory → Imagery of Light/Dark → Closing Resolution) before writing.',
+              'Use precision comparison pivots: "Similarly...", "Echoing this...", "Conversely...", "Whereas Poet A relies on harsh plosives, Poet B softens tension with..."',
+            ],
+            examinerTip: 'Never forget pathetic fallacy and extended metaphors—trace how an image changes from stanza 1 to the final stanza.',
           },
         ],
         flashcards: [
@@ -744,8 +908,16 @@ export const LITERATURE_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Foil Characters & Contrast',
-            summary: 'Authors pair contrasting characters (foils) to sharpen moral dilemmas and character flaws.',
+            heading: 'Narrative Viewpoint, Unreliable Narrators & Foil Characters',
+            summary: 'Authors pair contrasting characters (foils) to sharpen moral dilemmas and character flaws, and pick viewpoints deliberately to control reader sympathy, suspicion, or irony.',
+            comparison: {
+              headers: ['Viewpoint', 'What Readers See', 'Typical Effect'],
+              rows: [
+                ['1st Person ("I")', 'One character’s biased thoughts & memories', 'Intimacy, suspense, or unreliable narrator tension'],
+                ['3rd Person Limited', 'Outside view filtered through 1 protagonist', 'Close empathy with room for dramatic irony'],
+                ['3rd Person Omniscient', 'All characters’ motives & future hints', 'Godlike authority, scale, and tragic foresight'],
+              ],
+            },
           },
         ],
         flashcards: [
@@ -755,7 +927,12 @@ export const LITERATURE_UNITS: SyllabusUnit[] = [
           {
             id: 'q_lit2_1', topicId: 'lit_2_1', unitId: 'lit_u2', difficulty: 'Extended',
             question: 'Why might an author choose a limited first-person narrator in a mystery novel?',
-            options: ['To reveal the culprit on page 1', 'To withhold information and restrict the reader to the narrator’s suspenseful discoveries', 'To avoid dialogue', 'To describe every character’s thoughts'], correctIndex: 1,
+            options: [
+              'To present every suspect’s private thoughts and hidden motives equally',
+              'To withhold clues and confine readers to the narrator’s own discoveries',
+              'To maintain a detached, god-like overview across all past timelines',
+              'To prevent the reader from questioning the accuracy of witness statements',
+            ], correctIndex: 1,
             explanation: 'Restricted viewpoint builds suspense and shared discovery.', marks: 2,
           },
         ],
@@ -775,8 +952,20 @@ export const LITERATURE_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Extract + Whole Text Rule',
-            summary: 'In passage-based questions, anchor 60–70% in close analysis of the printed extract and 30–40% in wider text arcs.',
+            heading: 'Narrative Arc, Tension & the Extract + Whole Text Rule',
+            summary: 'In passage-based essay questions, anchor 60–70% in close analysis of the printed extract and 30–40% in wider character arcs, themes, and structural foreshadowing across the whole text.',
+            points: [
+              'Track shifts in pacing (long flowing sentences slow time for dread; short blunt sentences accelerate action/shock).',
+              'Use pathetic fallacy (weather mirroring mood), foil characters (contrasting traits), and cyclical endings to unlock higher-band structural analysis.',
+              'Embed tiny quotes inside your own sentences ("Shakespeare presents Macbeth as increasingly ‘cabined, cribbed, confined’...") rather than dumping whole lines.',
+            ],
+            diagram: {
+              src: '/assets/diagrams/lit_story_arc.svg',
+              alt: 'Illustrated Freytag Pyramid narrative arc showing Exposition, Rising Action, Climax, Falling Action, and Resolution',
+              caption: 'Freytag’s Narrative Arc: map where your extract sits along the story’s tension curve.',
+            },
+            examinerTip:
+              'Always link structure back to audience/reader reaction—explain WHY the writer chose to delay a reveal or end on a cliffhanger.',
           },
         ],
         flashcards: [
@@ -786,7 +975,12 @@ export const LITERATURE_UNITS: SyllabusUnit[] = [
           {
             id: 'q_lit2_2', topicId: 'lit_2_2', unitId: 'lit_u2', difficulty: 'Core',
             question: 'What is the purpose of a foil character?',
-            options: ['To provide comic relief only', 'To highlight key traits of another character through deliberate contrast', 'To narrate the epilogue', 'To confuse the timeline'], correctIndex: 1,
+            options: [
+              'To deliver the opening exposition and explain the setting’s history',
+              'To highlight a main character’s key traits through sharp contrast',
+              'To represent the author’s own direct moral judgement in the ending',
+              'To resolve the central plot conflict without altering other roles',
+            ], correctIndex: 1,
             explanation: 'Contrast illuminates character traits more sharply.', marks: 1,
           },
         ],
@@ -817,6 +1011,10 @@ export const LITERATURE_UNITS: SyllabusUnit[] = [
           {
             heading: 'Writing About Drama',
             summary: 'Always refer to "the audience" (not "the reader"!) and evaluate how stage directions shape performance.',
+            points: [
+              'Track stagecraft: lighting shifts, props (e.g. Inspector’s ring/photo), dramatic irony, exits/entrances, and silence.',
+              'Soliloquy = honest inner mind revealed directly to the audience; Aside = quick private comment unheard by others on stage.',
+            ],
           },
         ],
         flashcards: [
@@ -846,8 +1044,13 @@ export const LITERATURE_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'Dialogue Power Dynamics',
-            summary: 'Who asks questions, who interrupts, and who speaks in commands vs hesitant dashes reveals shifting authority on stage.',
+            heading: 'Dialogue Power Dynamics & Subtext',
+            summary: 'Who asks questions, who interrupts, and who speaks in commands vs hesitant dashes reveals shifting authority on stage. Look beneath polite words for unspoken subtext and tension.',
+            points: [
+              'Power markers: imperatives ("Sit down."), longer uninterrupted speeches, rhetorical questions, and mocking repetition.',
+              'Vulnerability markers: ellipses (...), broken dashes (—), short defensive replies, and stage-direction pauses.',
+              'Stichomythia (rapid alternating 1-line clashes) accelerates pace and mirrors sharp conflict just before a climax.',
+            ],
           },
         ],
         flashcards: [
@@ -888,6 +1091,9 @@ export const LITERATURE_UNITS: SyllabusUnit[] = [
           {
             heading: 'Never Retell the Story',
             summary: 'Every sentence should make an analytical claim about HOW the writer uses methods to shape theme or character.',
+            points: [
+              'PETAL checklist: Point (conceptual idea) → Evidence (1–5 word embedded quote) → Technique (precise term) → Analysis (zoom into 2+ connotations) → Link (writer’s message/context).',
+            ],
           },
         ],
         flashcards: [
@@ -897,7 +1103,12 @@ export const LITERATURE_UNITS: SyllabusUnit[] = [
           {
             id: 'q_lit4_1', topicId: 'lit_4_1', unitId: 'lit_u4', difficulty: 'Extended',
             question: 'Which approach scores highest on AO2/AO3 literary analysis?',
-            options: ['Retelling the plot chronologically', 'Zooming into connotations of 2–3 word embedded quotes and linking to the writer’s wider message', 'Listing all metaphors without explaining effect', 'Copying 6-line block quotes'], correctIndex: 1,
+            options: [
+              'Retelling the plot chronologically while naming key themes at the end',
+              'Zooming into short embedded quotes and linking choices to writer’s intent',
+              'Listing every literary device found without unpacking specific effects',
+              'Copying long full-sentence block quotations to cover multiple themes',
+            ], correctIndex: 1,
             explanation: 'Close lexical zooming paired with writer’s intent earns top analysis bands.', marks: 2,
           },
         ],
@@ -917,8 +1128,14 @@ export const LITERATURE_UNITS: SyllabusUnit[] = [
         ],
         notes: [
           {
-            heading: 'The 3-Pass Unseen Method',
-            summary: 'Pass 1: Read for literal gist & speaker. Pass 2: Mark opening/middle/ending tone shifts. Pass 3: Pick 5–6 rich phrases to analyse in depth.',
+            heading: 'The 3-Pass Unseen Method (10-Minute Plan)',
+            summary: 'Pass 1: Read for literal gist & speaker. Pass 2: Mark opening/middle/ending tone shifts. Pass 3: Pick 5–6 rich phrases to analyse in depth alongside structural choices.',
+            points: [
+              'Minute 1–3 (Gist): Circle the title, speaker/narrator, setting, and central emotional conflict.',
+              'Minute 4–7 (Shifts): Draw lines where tone, stanza length, or pacing changes (e.g. calm → dread, question → certainty).',
+              'Minute 8–10 (Select): Star 5–6 vivid micro-quotes covering language, imagery, and sound—then draft a sharp 1-sentence thesis.',
+            ],
+            examinerTip: 'Even if a single line confuses you, anchor your essay on the lines you DO understand clearly and track how mood changes across the whole passage.',
           },
         ],
         flashcards: [
@@ -928,7 +1145,12 @@ export const LITERATURE_UNITS: SyllabusUnit[] = [
           {
             id: 'q_lit4_2', topicId: 'lit_4_2', unitId: 'lit_u4', difficulty: 'Core',
             question: 'In an unseen response, what should you comment on alongside word choice?',
-            options: ['Author’s birthplace', 'How structure, pacing, or tone evolves from beginning to end', 'How many pages the exam has', 'Font size'], correctIndex: 1,
+            options: [
+              'Detailed biographical notes about the writer’s childhood and school',
+              'How structure, pacing, or tone shifts from the opening to the close',
+              'How closely the extract resembles other famous novels of that decade',
+              'Personal guesses about what happened to each character after page ten',
+            ], correctIndex: 1,
             explanation: 'Tracking structural shifts demonstrates whole-text appreciation.', marks: 1,
           },
         ],

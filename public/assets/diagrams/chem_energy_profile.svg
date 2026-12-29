@@ -1,0 +1,61 @@
+<svg width="960" height="400" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif">
+  <rect width="960" height="400" fill="#ffffff"/>
+  <text x="48" y="42" font-size="20" font-weight="800" fill="#0b221e">Reaction Pathway Energy Diagrams</text>
+  <text x="48" y="64" font-size="12" fill="#475569">IGCSE Chemistry · Exothermic vs Endothermic, Activation Energy (Eₐ) &amp; ΔH</text>
+
+  <defs>
+    <marker id="arrDark" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#1e293b"/>
+    </marker>
+    <marker id="arrGreen" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#059669"/>
+    </marker>
+    <marker id="arrRed" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M0,1 L9,5 L0,9 z" fill="#dc2626"/>
+    </marker>
+  </defs>
+
+  <!-- LEFT: EXOTHERMIC -->
+  <text x="255" y="102" text-anchor="middle" font-size="16" font-weight="800" fill="#059669">Exothermic Reaction (ΔH &lt; 0)</text>
+  <line x1="72" y1="336" x2="438" y2="336" stroke="#1e293b" stroke-width="2" marker-end="url(#arrDark)"/>
+  <line x1="72" y1="336" x2="72" y2="122" stroke="#1e293b" stroke-width="2" marker-end="url(#arrDark)"/>
+  <text x="255" y="362" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Progress of Reaction →</text>
+  <text x="52" y="229" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" transform="rotate(-90 52 229)">Energy</text>
+
+  <!-- Energy curve -->
+  <path d="M88,210 L146,210 C180,210 198,136 238,136 C282,136 300,288 338,288 L412,288" fill="none" stroke="#0e5a50" stroke-width="3.6" stroke-linecap="round"/>
+  <line x1="146" y1="210" x2="365" y2="210" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 4"/>
+  <text x="116" y="198" text-anchor="middle" font-size="11" font-weight="700" fill="#0b221e">Reactants</text>
+  <text x="376" y="308" text-anchor="middle" font-size="11" font-weight="700" fill="#0b221e">Products</text>
+
+  <!-- Ea arrow -->
+  <line x1="238" y1="210" x2="238" y2="140" stroke="#d97706" stroke-width="2"/>
+  <text x="245" y="176" font-size="12" font-weight="800" fill="#b45309">Eₐ</text>
+  <!-- ΔH arrow down -->
+  <line x1="348" y1="210" x2="348" y2="283" stroke="#059669" stroke-width="2.2" marker-end="url(#arrGreen)"/>
+  <text x="357" y="251" font-size="11.5" font-weight="800" fill="#059669">ΔH (−)</text>
+  <text x="255" y="384" text-anchor="middle" font-size="10.5" fill="#475569">Energy released to surroundings → temperature rises</text>
+
+  <!-- Divider -->
+  <line x1="480" y1="90" x2="480" y2="380" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- RIGHT: ENDOTHERMIC -->
+  <text x="710" y="102" text-anchor="middle" font-size="16" font-weight="800" fill="#dc2626">Endothermic Reaction (ΔH &gt; 0)</text>
+  <line x1="528" y1="336" x2="894" y2="336" stroke="#1e293b" stroke-width="2" marker-end="url(#arrDark)"/>
+  <line x1="528" y1="336" x2="528" y2="122" stroke="#1e293b" stroke-width="2" marker-end="url(#arrDark)"/>
+  <text x="710" y="362" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155">Progress of Reaction →</text>
+  <text x="508" y="229" text-anchor="middle" font-size="11.5" font-weight="700" fill="#334155" transform="rotate(-90 508 229)">Energy</text>
+
+  <path d="M544,284 L604,284 C644,284 662,136 704,136 C746,136 756,204 794,204 L868,204" fill="none" stroke="#0e5a50" stroke-width="3.6" stroke-linecap="round"/>
+  <line x1="604" y1="284" x2="824" y2="284" stroke="#94a3b8" stroke-width="1.3" stroke-dasharray="4 4"/>
+  <text x="574" y="303" text-anchor="middle" font-size="11" font-weight="700" fill="#0b221e">Reactants</text>
+  <text x="832" y="193" text-anchor="middle" font-size="11" font-weight="700" fill="#0b221e">Products</text>
+
+  <!-- Ea arrow -->
+  <line x1="704" y1="284" x2="704" y2="140" stroke="#d97706" stroke-width="2"/>
+  <text x="712" y="216" font-size="12" font-weight="800" fill="#b45309">Eₐ</text>
+  <!-- ΔH arrow up -->
+  <line x1="806" y1="284" x2="806" y2="209" stroke="#dc2626" stroke-width="2.2" marker-end="url(#arrRed)"/>
+  <text x="815" y="250" font-size="11.5" font-weight="800" fill="#dc2626">ΔH (+)</text>
+  <text x="710" y="384" text-anchor="middle" font-size="10.5" fill="#475569">Energy absorbed from surroundings → temperature falls</text>
+</svg>

@@ -1,22 +1,31 @@
 import { useEffect, useMemo, useState } from 'react';
 import {
-  Check,
+  CalendarClock,
   CheckCircle2,
   ChevronLeft,
   ChevronRight,
   RotateCcw,
   Shuffle,
+  Sparkles,
 } from 'lucide-react';
 import {
   getFlashcardsForSubject,
   getSubjectForTopicId,
+  getTodayDateString,
   getTopicById,
   getTopicsForSubject,
   getUnitsForSubject,
 } from '../data/curriculum';
 import { getSubjectMeta, SUBJECTS_CATALOG } from '../data/subjectsCatalog';
 import { useStudy } from '../context/StudyContext';
-import type { SubjectKey } from '../types/study';
+import { MathText } from './MathText';
+import { LightbulbSticker } from './StudyDoodleStickers';
+import {
+  formatIntervalLabel,
+  isCardDue,
+  previewIntervals,
+} from '../lib/spacedRepetition';
+import type { FlashcardRating, SubjectKey } from '../types/study';
 
 interface FlashcardsViewProps {
   selectedTopicId: string;
@@ -28,6 +37,41 @@ interface FeedbackState {
   text: string;
 }
 
+type FilterMode = 'all' | 'due' | 'unmastered';
+
+const RATING_OPTIONS: Array<{
+  id: FlashcardRating;
+  label: string;
+  shortcut: string;
+  className: string;
+}> = [
+  {
+    id: 'again',
+    label: 'Again',
+    shortcut: '1',
+    className:
+      'bg-[color:var(--danger-bg)] border-[color:var(--danger-border)] text-[color:var(--danger-text)] hover:opacity-90',
+  },
+  {
+    id: 'hard',
+    label: 'Hard',
+    shortcut: '2',
+    className: 'status-warn border hover:opacity-90',
+  },
+  {
+    id: 'good',
+    label: 'Good',
+    shortcut: '3',
+    className: 'bg-accent-soft border-[color:var(--accent-soft-border)] text-ink hover:opacity-90',
+  },
+  {
+    id: 'easy',
+    label: 'Easy',
+    shortcut: '4',
+    className: 'btn-accent border hover:opacity-95',
+  },
+];
+
 export function FlashcardsView({ selectedTopicId, onSelectTopic }: FlashcardsViewProps) {
   const {
     getSubjectBoard,
@@ -35,19 +79,27 @@ export function FlashcardsView({ selectedTopicId, onSelectTopic }: FlashcardsVie
     enrolledSubjects,
     profile,
     setActiveSubject,
+    setEnrolledSubjects,
     masteredCardIds,
-    markFlashcardKnown,
+    flashcardReviews,
+    reviewFlashcard,
   } = useStudy();
   const [scope, setScope] = useState<'topic' | 'unit' | 'subject' | 'all'>('topic');
-  const [unmasteredOnly, setUnmasteredOnly] = useState(false);
+  const [filterMode, setFilterMode] = useState<FilterMode>('all');
   const [index, setIndex] = useState(0);
   const [flipped, setFlipped] = useState(false);
   const [shuffledOrder, setShuffledOrder] = useState<string[] | null>(null);
   const [feedback, setFeedback] = useState<FeedbackState | null>(null);
   const [grading, setGrading] = useState(false);
 
+  const today = getTodayDateString();
+
   const mySubjects = useMemo(
     () => SUBJECTS_CATALOG.filter((s) => enrolledSubjects.includes(s.key)),
+    [enrolledSubjects]
+  );
+  const otherSubjects = useMemo(
+    () => SUBJECTS_CATALOG.filter((s) => !enrolledSubjects.includes(s.key)),
     [enrolledSubjects]
   );
 
@@ -75,10 +127,42 @@ export function FlashcardsView({ selectedTopicId, onSelectTopic }: FlashcardsVie
     return ordered.length === baseCards.length ? (ordered as typeof baseCards) : baseCards;
   }, [baseCards, shuffledOrder]);
 
+  const dueCount = useMemo(
+    () => baseCards.filter((c) => isCardDue(flashcardReviews[c.id], today)).length,
+    [baseCards, flashcardReviews, today]
+  );
+
+  const masteredCount = useMemo(
+    () => baseCards.filter((c) => masteredCardIds[c.id]).length,
+    [baseCards, masteredCardIds]
+  );
+
+  const learningCount = useMemo(
+    () =>
+      baseCards.filter((c) => {
+        const rev = flashcardReviews[c.id];
+        return rev && !rev.mastered;
+      }).length,
+    [baseCards, flashcardReviews]
+  );
+
+  const upcomingNextDue = useMemo(() => {
+    const futureDates = baseCards
+      .map((c) => flashcardReviews[c.id]?.dueDate)
+      .filter((d): d is string => Boolean(d) && d > today)
+      .sort();
+    return futureDates[0] ?? null;
+  }, [baseCards, flashcardReviews, today]);
+
   const deck = useMemo(() => {
-    if (!unmasteredOnly) return orderedCards;
-    return orderedCards.filter((c) => !masteredCardIds[c.id]);
-  }, [orderedCards, unmasteredOnly, masteredCardIds]);
+    if (filterMode === 'due') {
+      return orderedCards.filter((c) => isCardDue(flashcardReviews[c.id], today));
+    }
+    if (filterMode === 'unmastered') {
+      return orderedCards.filter((c) => !masteredCardIds[c.id]);
+    }
+    return orderedCards;
+  }, [orderedCards, filterMode, flashcardReviews, masteredCardIds, today]);
 
   useEffect(() => {
     setIndex(0);
@@ -89,20 +173,68 @@ export function FlashcardsView({ selectedTopicId, onSelectTopic }: FlashcardsVie
 
   useEffect(() => {
     if (!feedback) return;
-    const timer = window.setTimeout(() => setFeedback(null), 3500);
+    const timer = window.setTimeout(() => setFeedback(null), 3800);
     return () => window.clearTimeout(timer);
   }, [feedback]);
 
   const safeIndex = deck.length > 0 ? index % deck.length : 0;
   const card = deck[safeIndex] ?? deck[0];
-  const masteredCount = baseCards.filter((c) => masteredCardIds[c.id]).length;
+  const currentReview = card ? flashcardReviews[card.id] : undefined;
   const isCurrentMastered = card ? Boolean(masteredCardIds[card.id]) : false;
+  const nextIntervals = useMemo(
+    () => previewIntervals(currentReview, today),
+    [currentReview, today]
+  );
+
+  const handleRate = async (rating: FlashcardRating) => {
+    if (!card || deck.length === 0 || grading) return;
+    setGrading(true);
+    try {
+      const result = await reviewFlashcard(card.topicId, card.id, rating);
+      setFlipped(false);
+
+      if (result) {
+        const nextLabel = formatIntervalLabel(result.intervalDays, rating);
+        if (rating === 'again') {
+          setFeedback({
+            tone: 'warn',
+            text: 'Scheduled for Today — keep practicing to lock it in.',
+          });
+        } else if (result.pointsEarned > 0) {
+          setFeedback({
+            tone: 'success',
+            text: `+${result.pointsEarned} pts! Next review in ${nextLabel} (${result.dueDate}).`,
+          });
+        } else {
+          setFeedback({
+            tone: 'info',
+            text: `Saved · Next review in ${nextLabel} (${result.dueDate}).`,
+          });
+        }
+      }
+
+      if (deck.length > 1) {
+        if (filterMode === 'due' && rating !== 'again') {
+          setIndex((i) => i % Math.max(1, deck.length - 1));
+        } else if (filterMode === 'unmastered' && (rating === 'good' || rating === 'easy')) {
+          setIndex((i) => i % Math.max(1, deck.length - 1));
+        } else {
+          setIndex((i) => (i + 1) % deck.length);
+        }
+      } else {
+        setIndex(0);
+      }
+    } finally {
+      setGrading(false);
+    }
+  };
 
   useEffect(() => {
     function handleKey(e: KeyboardEvent) {
       if (
         e.target instanceof HTMLInputElement ||
         e.target instanceof HTMLSelectElement ||
+        e.target instanceof HTMLTextAreaElement ||
         deck.length === 0
       ) {
         return;
@@ -116,11 +248,16 @@ export function FlashcardsView({ selectedTopicId, onSelectTopic }: FlashcardsVie
       } else if (e.code === 'ArrowLeft') {
         setFlipped(false);
         setIndex((i) => (i - 1 + deck.length) % deck.length);
+      } else if (flipped && !grading) {
+        if (e.key === '1') void handleRate('again');
+        else if (e.key === '2') void handleRate('hard');
+        else if (e.key === '3') void handleRate('good');
+        else if (e.key === '4') void handleRate('easy');
       }
     }
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [deck.length]);
+  });
 
   const handleShuffle = () => {
     const ids = [...baseCards.map((c) => c.id)];
@@ -133,53 +270,10 @@ export function FlashcardsView({ selectedTopicId, onSelectTopic }: FlashcardsVie
     setFlipped(false);
   };
 
-  const handleGrade = async (known: boolean) => {
-    if (!card || deck.length === 0 || grading) return;
-    setGrading(true);
-    try {
-      const result = await markFlashcardKnown(card.topicId, card.id, known);
-      setFlipped(false);
-
-      if (known) {
-        if (result && result.pointsEarned > 0) {
-          const allDoneNow =
-            baseCards.filter((c) => c.id === card.id || masteredCardIds[c.id]).length ===
-            baseCards.length;
-          setFeedback({
-            tone: 'success',
-            text: allDoneNow
-              ? `+${result.pointsEarned} pts! Deck complete (${baseCards.length}/${baseCards.length} mastered).`
-              : `+${result.pointsEarned} pts earned! Card marked Mastered.`,
-          });
-        } else {
-          setFeedback({
-            tone: 'info',
-            text:
-              deck.length > 1
-                ? 'Already mastered ✓ — moved to next card.'
-                : 'Already mastered ✓ — flip or switch topic for more cards.',
-          });
-        }
-        if (!unmasteredOnly && deck.length > 1) {
-          setIndex((i) => (i + 1) % deck.length);
-        } else if (unmasteredOnly) {
-          setIndex((i) => (deck.length > 1 ? i % (deck.length - 1) : 0));
-        }
-      } else {
-        setFeedback({
-          tone: 'warn',
-          text: 'Marked Still Learning — kept in your review queue.',
-        });
-        if (deck.length > 1) {
-          setIndex((i) => (i + 1) % deck.length);
-        }
-      }
-    } finally {
-      setGrading(false);
-    }
-  };
-
   const handleSubjectChange = (nextSubject: SubjectKey) => {
+    if (!enrolledSubjects.includes(nextSubject)) {
+      setEnrolledSubjects([...enrolledSubjects, nextSubject]);
+    }
     setActiveSubject(nextSubject);
     const first = getTopicsForSubject(nextSubject)[0];
     if (first) onSelectTopic(first.id);
@@ -190,99 +284,146 @@ export function FlashcardsView({ selectedTopicId, onSelectTopic }: FlashcardsVie
 
   return (
     <div className="space-y-6">
-      <div className="bg-surface border border-hairline rounded-xl p-5 flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
-        <div>
-          <h1 className="text-xl font-bold text-ink">Active Recall Flashcards</h1>
-          <p className="text-xs text-ink-muted mt-0.5 tabular-nums">
-            {masteredCount} of {baseCards.length} mastered in this deck · {profile.points} pts total · Press Space to flip, Arrow keys to step
-          </p>
+      <div className="or-glass or-glass-sheen border border-hairline rounded-2xl p-5 space-y-4">
+        <div className="flex flex-col xl:flex-row xl:items-center xl:justify-between gap-4">
+          <div className="flex items-center gap-3 min-w-0">
+            <LightbulbSticker className="w-10 h-10 shrink-0 rotate-6" />
+            <div className="min-w-0">
+              <h1 className="text-xl font-bold text-ink">Active Recall &amp; Spaced Repetition</h1>
+              <p className="text-xs text-ink-muted mt-0.5 tabular-nums">
+                {dueCount} due today · {masteredCount} of {baseCards.length} mastered · {profile.points} pts total · Space to flip, 1–4 to rate
+              </p>
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-2.5">
+            {scope !== 'all' && (
+              <select
+                value={activeSubject}
+                onChange={(e) => handleSubjectChange(e.target.value as SubjectKey)}
+                aria-label="Select subject"
+                className="px-3 py-2 text-xs font-medium bg-surface border border-hairline rounded-lg text-ink cursor-pointer"
+              >
+                <optgroup label="Your courses">
+                  {mySubjects.map((s) => {
+                    const sb = getSubjectBoard(s.key);
+                    return (
+                      <option key={s.key} value={s.key}>
+                        {s.name} ({sb === 'EDX' ? `EDX ${s.edxCode}` : `CIE ${s.caieCode}`})
+                      </option>
+                    );
+                  })}
+                </optgroup>
+                {otherSubjects.length > 0 && (
+                  <optgroup label="All other subjects">
+                    {otherSubjects.map((s) => {
+                      const sb = getSubjectBoard(s.key);
+                      return (
+                        <option key={s.key} value={s.key}>
+                          {s.name} ({sb === 'EDX' ? `EDX ${s.edxCode}` : `CIE ${s.caieCode}`})
+                        </option>
+                      );
+                    })}
+                  </optgroup>
+                )}
+              </select>
+            )}
+
+            <div className="flex items-center gap-1 p-1 bg-subtle border border-hairline rounded-lg">
+              {(['topic', 'unit', 'subject', 'all'] as const).map((mode) => (
+                <button
+                  key={mode}
+                  type="button"
+                  onClick={() => setScope(mode)}
+                  className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
+                    scope === mode
+                      ? 'bg-surface text-ink shadow-sm'
+                      : 'text-ink-2 hover:text-ink'
+                  }`}
+                >
+                  {mode === 'topic'
+                    ? 'Topic'
+                    : mode === 'unit'
+                    ? 'Unit'
+                    : mode === 'subject'
+                    ? 'Subject'
+                    : 'My Subjects'}
+                </button>
+              ))}
+            </div>
+
+            {(scope === 'topic' || scope === 'unit') && (
+              <select
+                value={currentTopic.id}
+                onChange={(e) => onSelectTopic(e.target.value)}
+                aria-label="Select topic"
+                className="px-3 py-2 text-xs font-medium bg-surface border border-hairline rounded-lg text-ink max-w-xs cursor-pointer"
+              >
+                {subjectUnits.map((u) => (
+                  <optgroup key={u.id} label={`Unit ${u.number}: ${u.title}`}>
+                    {u.topics.map((t) => (
+                      <option key={t.id} value={t.id}>
+                        {t.code} {t.title}
+                      </option>
+                    ))}
+                  </optgroup>
+                ))}
+              </select>
+            )}
+
+            <button
+              type="button"
+              onClick={handleShuffle}
+              className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-hairline bg-surface hover-bg-subtle text-xs font-medium text-ink-2 whitespace-nowrap shrink-0 cursor-pointer"
+            >
+              <Shuffle className="w-3.5 h-3.5" />
+              Shuffle
+            </button>
+          </div>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5">
-          {scope !== 'all' && (
-            <select
-              value={activeSubject}
-              onChange={(e) => handleSubjectChange(e.target.value as SubjectKey)}
-              aria-label="Select subject"
-              className="px-3 py-2 text-xs font-medium bg-surface border border-hairline rounded-lg text-ink cursor-pointer"
-            >
-              {mySubjects.map((s) => {
-                const sb = getSubjectBoard(s.key);
-                return (
-                  <option key={s.key} value={s.key}>
-                    {s.name} ({sb === 'EDX' ? `EDX ${s.edxCode}` : `CIE ${s.caieCode}`})
-                  </option>
-                );
-              })}
-            </select>
-          )}
-
-          <div className="flex items-center gap-1 p-1 bg-subtle border border-hairline rounded-lg">
-            {(['topic', 'unit', 'subject', 'all'] as const).map((mode) => (
+        {/* Spaced Repetition Queue Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-3 border-t border-hairline">
+          <div className="flex flex-wrap items-center gap-1.5">
+            {(
+              [
+                { id: 'all', label: `All cards (${baseCards.length})` },
+                { id: 'due', label: `Due today (${dueCount})` },
+                {
+                  id: 'unmastered',
+                  label: `Needs review (${baseCards.length - masteredCount})`,
+                },
+              ] as Array<{ id: FilterMode; label: string }>
+            ).map((opt) => (
               <button
-                key={mode}
+                key={opt.id}
                 type="button"
-                onClick={() => setScope(mode)}
-                className={`px-2.5 py-1.5 text-xs font-medium rounded-md transition-colors whitespace-nowrap shrink-0 cursor-pointer ${
-                  scope === mode
-                    ? 'bg-surface text-ink shadow-sm'
-                    : 'text-ink-2 hover:text-ink'
+                onClick={() => {
+                  setFilterMode(opt.id);
+                  setIndex(0);
+                  setFlipped(false);
+                }}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors cursor-pointer tabular-nums ${
+                  filterMode === opt.id
+                    ? 'btn-accent'
+                    : 'bg-surface border-hairline text-ink-2 hover:text-ink hover-bg-subtle'
                 }`}
               >
-                {mode === 'topic'
-                  ? 'Topic'
-                  : mode === 'unit'
-                  ? 'Unit'
-                  : mode === 'subject'
-                  ? 'Subject'
-                  : 'My Subjects'}
+                {opt.id === 'due' && <CalendarClock className="w-3.5 h-3.5" />}
+                {opt.label}
               </button>
             ))}
           </div>
 
-          {(scope === 'topic' || scope === 'unit') && (
-            <select
-              value={currentTopic.id}
-              onChange={(e) => onSelectTopic(e.target.value)}
-              aria-label="Select topic"
-              className="px-3 py-2 text-xs font-medium bg-surface border border-hairline rounded-lg text-ink max-w-xs cursor-pointer"
-            >
-              {subjectUnits.map((u) => (
-                <optgroup key={u.id} label={`Unit ${u.number}: ${u.title}`}>
-                  {u.topics.map((t) => (
-                    <option key={t.id} value={t.id}>
-                      {t.code} {t.title}
-                    </option>
-                  ))}
-                </optgroup>
-              ))}
-            </select>
-          )}
-
-          <button
-            type="button"
-            onClick={() => {
-              setUnmasteredOnly((v) => !v);
-              setIndex(0);
-              setFlipped(false);
-            }}
-            className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border text-xs font-medium whitespace-nowrap shrink-0 cursor-pointer transition-colors ${
-              unmasteredOnly
-                ? 'bg-accent-soft border-[color:var(--accent-soft-border)] text-ink font-semibold'
-                : 'border-hairline bg-surface hover-bg-subtle text-ink-2'
-            }`}
-          >
-            {unmasteredOnly ? 'Showing Unmastered' : 'Needs Review Only'}
-          </button>
-
-          <button
-            type="button"
-            onClick={handleShuffle}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-lg border border-hairline bg-surface hover-bg-subtle text-xs font-medium text-ink-2 whitespace-nowrap shrink-0 cursor-pointer"
-          >
-            <Shuffle className="w-3.5 h-3.5" />
-            Shuffle
-          </button>
+          <div className="flex flex-wrap items-center gap-3 text-[11px] text-ink-muted tabular-nums">
+            <span>{learningCount} relearning</span>
+            {upcomingNextDue && (
+              <span className="inline-flex items-center gap-1">
+                <Sparkles className="w-3 h-3 text-accent" />
+                Next scheduled: {upcomingNextDue}
+              </span>
+            )}
+          </div>
         </div>
       </div>
 
@@ -290,15 +431,19 @@ export function FlashcardsView({ selectedTopicId, onSelectTopic }: FlashcardsVie
         <div className="max-w-3xl mx-auto bg-surface border border-hairline rounded-xl p-10 text-center space-y-3">
           <CheckCircle2 className="w-10 h-10 text-emerald-500 mx-auto" />
           <h2 className="text-lg font-bold text-ink">
-            All {baseCards.length} cards in this deck are mastered!
+            {filterMode === 'due'
+              ? 'All caught up for today!'
+              : `All ${baseCards.length} cards in this deck are mastered!`}
           </h2>
-          <p className="text-sm text-ink-2">
-            Switch off &ldquo;Showing Unmastered&rdquo; to review all cards again, or pick another topic or unit.
+          <p className="text-sm text-ink-2 max-w-md mx-auto">
+            {filterMode === 'due' && upcomingNextDue
+              ? `You’ve reviewed every card due today. Your next card comes back on ${upcomingNextDue}, or browse all cards anytime.`
+              : 'Switch back to All cards to practice again, or pick another topic or unit.'}
           </p>
           <button
             type="button"
             onClick={() => {
-              setUnmasteredOnly(false);
+              setFilterMode('all');
               setIndex(0);
               setFlipped(false);
             }}
@@ -310,20 +455,33 @@ export function FlashcardsView({ selectedTopicId, onSelectTopic }: FlashcardsVie
       ) : (
         card && (
           <div className="max-w-3xl mx-auto space-y-5">
-            <div className="flex items-center justify-between text-xs text-ink-muted tabular-nums">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-ink-muted tabular-nums">
               <span>
                 Card {safeIndex + 1} of {deck.length} · {cardSubjectMeta?.name} · {card.category}
               </span>
-              <span
-                className={
-                  isCurrentMastered
-                    ? 'font-semibold text-emerald-600 dark:text-emerald-400'
-                    : ''
-                }
-              >
-                {isCurrentMastered ? 'Mastered ✓' : 'Learning'}
+              <span className="flex items-center gap-2">
+                {currentReview && (
+                  <span>
+                    {currentReview.dueDate <= today
+                      ? 'Due today'
+                      : `Next: ${currentReview.dueDate}`}
+                    {currentReview.intervalDays > 0
+                      ? ` · ${formatIntervalLabel(currentReview.intervalDays)} interval`
+                      : ''}
+                  </span>
+                )}
+                <span
+                  className={
+                    isCurrentMastered
+                      ? 'font-semibold text-emerald-600'
+                      : ''
+                  }
+                >
+                  {isCurrentMastered ? 'Mastered ✓' : currentReview ? 'Learning' : 'New'}
+                </span>
               </span>
             </div>
+
             <div className="h-1.5 w-full bg-subtle rounded-full overflow-hidden">
               <div
                 className="h-full transition-all duration-200"
@@ -374,7 +532,7 @@ export function FlashcardsView({ selectedTopicId, onSelectTopic }: FlashcardsVie
                   </div>
                   <div className="my-auto py-6 text-center">
                     <p className="text-xl md:text-2xl font-bold text-ink text-balance leading-snug">
-                      {card.front}
+                      <MathText text={card.front} />
                     </p>
                   </div>
                   <div className="text-center text-xs text-ink-muted">
@@ -385,11 +543,11 @@ export function FlashcardsView({ selectedTopicId, onSelectTopic }: FlashcardsVie
                 <div className="[grid-area:1/1] min-h-[290px] backface-hidden rotate-y-180 btn-accent border rounded-xl p-8 flex flex-col justify-between shadow-sm">
                   <div className="flex items-center justify-between text-xs text-white/75">
                     <span>Mark Scheme Answer</span>
-                    <span>Click to flip back</span>
+                    <span>Rate recall below (keys 1–4)</span>
                   </div>
                   <div className="my-auto py-6 text-center">
                     <p className="text-base md:text-lg font-medium text-white leading-relaxed max-w-xl mx-auto">
-                      {card.back}
+                      <MathText text={card.back} />
                     </p>
                   </div>
                   <div className="text-center text-xs text-white/75">
@@ -399,7 +557,42 @@ export function FlashcardsView({ selectedTopicId, onSelectTopic }: FlashcardsVie
               </div>
             </div>
 
-            <div className="relative z-10 flex flex-wrap items-center justify-between gap-3">
+            {/* Spaced Repetition Rating Bar */}
+            <div className="bg-surface border border-hairline rounded-xl p-4 space-y-3">
+              <div className="flex items-center justify-between gap-2 text-[11px] text-ink-muted">
+                <span className="font-semibold text-ink">
+                  {flipped
+                    ? 'How well did you recall this card?'
+                    : 'Reveal the answer first, or rate directly:'}
+                </span>
+                <span className="tabular-nums">
+                  {currentReview
+                    ? `Reps: ${currentReview.reps} · Ease: ${(currentReview.ease / 100).toFixed(2)}x`
+                    : 'First review'}
+                </span>
+              </div>
+              <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                {RATING_OPTIONS.map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    disabled={grading}
+                    onClick={() => void handleRate(opt.id)}
+                    className={`px-3 py-2.5 rounded-lg border text-center transition-all cursor-pointer disabled:opacity-60 ${opt.className}`}
+                  >
+                    <span className="block text-xs font-bold">
+                      {opt.label}{' '}
+                      <span className="opacity-65 font-mono text-[10px]">({opt.shortcut})</span>
+                    </span>
+                    <span className="block text-[11px] opacity-85 tabular-nums mt-0.5">
+                      {nextIntervals[opt.id]}
+                    </span>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2">
                 <button
                   type="button"
@@ -425,30 +618,14 @@ export function FlashcardsView({ selectedTopicId, onSelectTopic }: FlashcardsVie
                 </button>
               </div>
 
-              <div className="flex items-center gap-2.5">
-                <button
-                  type="button"
-                  disabled={grading}
-                  onClick={() => void handleGrade(false)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg border status-warn text-xs font-semibold cursor-pointer disabled:opacity-60"
-                >
-                  <RotateCcw className="w-3.5 h-3.5" />
-                  Still Learning
-                </button>
-                <button
-                  type="button"
-                  disabled={grading}
-                  onClick={() => void handleGrade(true)}
-                  className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg btn-accent text-xs font-semibold cursor-pointer disabled:opacity-60"
-                >
-                  <Check className="w-3.5 h-3.5" />
-                  {isCurrentMastered
-                    ? deck.length > 1
-                      ? 'Mastered ✓ · Next'
-                      : 'Mastered ✓'
-                    : 'Got It (+10 pts)'}
-                </button>
-              </div>
+              <button
+                type="button"
+                onClick={() => setFlipped((f) => !f)}
+                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg border border-hairline bg-surface hover-bg-subtle text-xs font-semibold text-ink cursor-pointer"
+              >
+                <RotateCcw className="w-3.5 h-3.5" />
+                {flipped ? 'Show Prompt' : 'Flip Card'}
+              </button>
             </div>
           </div>
         )

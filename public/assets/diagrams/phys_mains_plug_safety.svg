@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470">
+  <rect width="860" height="470" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="458" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="24" y="18" width="386" height="32" rx="10" fill="#0284c7" stroke="#075985" stroke-width="2"/>
+  <text x="217" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.4">MAINS PLUG &amp; ELECTRICAL SAFETY</text>
+  <text x="832" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">IGCSE PHYSICS</text>
+
+  <!-- Left: 3-Pin Plug Wiring Cartoon -->
+  <g transform="translate(26, 68)">
+    <rect x="0" y="0" width="446" height="338" rx="16" fill="#f8fafc" stroke="#cbd5e1" stroke-width="2"/>
+    <text x="223" y="24" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a" text-anchor="middle">INSIDE A UK 3-PIN MAINS PLUG (230 V a.c.)</text>
+
+    <!-- Plug outline -->
+    <rect x="74" y="54" width="298" height="222" rx="46" fill="#e2e8f0" stroke="#1e293b" stroke-width="3"/>
+    <!-- Top Earth Pin -->
+    <rect x="207" y="70" width="32" height="42" rx="6" fill="#facc15" stroke="#15803d" stroke-width="3"/>
+    <text x="223" y="64" font-family="system-ui, sans-serif" font-size="8.6" font-weight="800" fill="#166534" text-anchor="middle">EARTH (0 V)</text>
+    <path d="M223,112 L223,262" stroke="#22c55e" stroke-width="9" stroke-linecap="round"/>
+    <path d="M223,112 L223,262" stroke="#facc15" stroke-width="4" stroke-dasharray="10 10"/>
+
+    <!-- Left Neutral Pin -->
+    <rect x="108" y="156" width="34" height="34" rx="6" fill="#93c5fd" stroke="#1e3a8a" stroke-width="3"/>
+    <path d="M125,190 L125,222 L206,256" fill="none" stroke="#2563eb" stroke-width="8" stroke-linecap="round"/>
+    <text x="125" y="148" font-family="system-ui, sans-serif" font-size="8.6" font-weight="800" fill="#1e40af" text-anchor="middle">NEUTRAL (0 V)</text>
+
+    <!-- Right Live Pin + Fuse -->
+    <rect x="304" y="156" width="34" height="34" rx="6" fill="#fca5a5" stroke="#7c2d12" stroke-width="3"/>
+    <rect x="272" y="160" width="32" height="24" rx="4" fill="#fef3c7" stroke="#b45309" stroke-width="2"/>
+    <text x="288" y="175" font-family="system-ui, sans-serif" font-size="7.2" font-weight="800" fill="#92400e" text-anchor="middle">FUSE</text>
+    <path d="M272,172 L240,256" fill="none" stroke="#9a3412" stroke-width="8" stroke-linecap="round"/>
+    <text x="321" y="148" font-family="system-ui, sans-serif" font-size="8.6" font-weight="800" fill="#9a3412" text-anchor="middle">LIVE (230 V)</text>
+
+    <!-- Cable grip -->
+    <rect x="182" y="252" width="82" height="24" rx="6" fill="#64748b" stroke="#1e293b" stroke-width="2"/>
+    <text x="223" y="268" font-family="system-ui, sans-serif" font-size="8" font-weight="800" fill="#ffffff" text-anchor="middle">CABLE GRIP</text>
+
+    <rect x="22" y="290" width="402" height="34" rx="9" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+    <text x="223" y="311" font-family="system-ui, sans-serif" font-size="9.2" font-weight="800" text-anchor="middle">
+      <tspan fill="#2563eb">bLue = Left (Neutral)</tspan>
+      <tspan fill="#64748b">   ·   </tspan>
+      <tspan fill="#9a3412">bRown = Right (Live)</tspan>
+      <tspan fill="#64748b">   ·   </tspan>
+      <tspan fill="#16a34a">Green/Yellow = Top (Earth)</tspan>
+    </text>
+  </g>
+
+  <!-- Right: Safety Devices + Power Equations -->
+  <g transform="translate(488, 68)">
+    <rect x="0" y="0" width="346" height="196" rx="16" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+    <text x="173" y="24" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#991b1b" text-anchor="middle">4 ELECTRICAL SAFETY FEATURES</text>
+
+    <g transform="translate(16, 38)">
+      <rect x="0" y="0" width="150" height="66" rx="10" fill="#ffffff" stroke="#dc2626" stroke-width="1.6"/>
+      <text x="75" y="19" font-family="system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#991b1b" text-anchor="middle">FUSE (on LIVE wire)</text>
+      <text x="75" y="35" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#334155" text-anchor="middle">Thin wire melts &amp; breaks</text>
+      <text x="75" y="48" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#334155" text-anchor="middle">circuit if current &gt; rating</text>
+
+      <rect x="162" y="0" width="150" height="66" rx="10" fill="#ffffff" stroke="#16a34a" stroke-width="1.6"/>
+      <text x="237" y="19" font-family="system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#166534" text-anchor="middle">EARTH WIRE</text>
+      <text x="237" y="35" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#334155" text-anchor="middle">Metal case fault → safe</text>
+      <text x="237" y="48" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#334155" text-anchor="middle">low-R path blows fuse!</text>
+
+      <rect x="0" y="76" width="150" height="66" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="75" y="95" font-family="system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#1e40af" text-anchor="middle">CIRCUIT BREAKER</text>
+      <text x="75" y="111" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#334155" text-anchor="middle">Electromagnet trips fast;</text>
+      <text x="75" y="124" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#2563eb" text-anchor="middle">resettable (unlike fuse)</text>
+
+      <rect x="162" y="76" width="150" height="66" rx="10" fill="#ffffff" stroke="#7c3aed" stroke-width="1.6"/>
+      <text x="237" y="95" font-family="system-ui, sans-serif" font-size="9.2" font-weight="800" fill="#5b21b6" text-anchor="middle">DOUBLE INSULATION</text>
+      <text x="237" y="111" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#334155" text-anchor="middle">Plastic outer casing →</text>
+      <text x="237" y="124" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#6d28d9" text-anchor="middle">NO Earth wire needed!</text>
+    </g>
+  </g>
+
+  <g transform="translate(488, 278)">
+    <rect x="0" y="0" width="346" height="128" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <text x="173" y="23" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#1e3a8a" text-anchor="middle">POWER, ENERGY &amp; kWh COST</text>
+    <text x="173" y="52" font-family="system-ui, sans-serif" font-size="15" font-weight="800" fill="#0f172a" text-anchor="middle">P = I × V   ·   P = I²R</text>
+    <text x="173" y="78" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#1e40af" text-anchor="middle">E = P × t = I × V × t</text>
+    <rect x="20" y="90" width="306" height="26" rx="7" fill="#ffffff" stroke="#60a5fa" stroke-width="1.4"/>
+    <text x="173" y="107" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="#1e3a8a" text-anchor="middle">Cost = kW × hours × price per kWh</text>
+  </g>
+
+  <rect x="24" y="418" width="812" height="34" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="34" y="424" width="66" height="22" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <text x="67" y="439" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">KEY TIP</text>
+  <text x="112" y="439" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Pick a fuse rating JUST ABOVE the normal operating current (e.g. for 7.2 A normal current, choose a 10 A or 13 A fuse).</text>
+</svg>

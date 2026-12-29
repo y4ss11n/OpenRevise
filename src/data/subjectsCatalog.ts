@@ -203,9 +203,9 @@ export const SUBJECTS_CATALOG: SubjectCatalogItem[] = [
     caieCode: '0450',
     caieOLevelCode: '7115',
     edxCode: '4BS1',
-    description: 'Enterprise, people, marketing, operations, finance, and external economic influences.',
+    description: 'Enterprise, people, marketing, operations (tech & sustainability), finance & external influences (CAIE 0450 → 0264 from 2027).',
     caiePapers: [
-      { id: '1', label: 'Paper 1', description: 'Short Answer & Data Response' },
+      { id: '1', label: 'Paper 1', description: 'Short Answer & Data Response (0450 / 0264)' },
       { id: '2', label: 'Paper 2', description: 'Case Study (with Insert)', hasInsert: true },
     ],
     edxPapers: [

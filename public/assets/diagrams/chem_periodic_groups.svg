@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470">
+  <rect width="860" height="470" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="458" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+  <rect x="24" y="18" width="386" height="32" rx="10" fill="#7c3aed" stroke="#4c1d95" stroke-width="2"/>
+  <text x="217" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="13.5" font-weight="800" fill="#ffffff" text-anchor="middle" letter-spacing="0.4">PERIODIC TABLE: KEY GROUP TRENDS</text>
+  <text x="832" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="12" font-weight="700" fill="#64748b" text-anchor="end">IGCSE CHEMISTRY</text>
+
+  <!-- 4 Group Cards -->
+  <g transform="translate(26, 68)">
+    <!-- Group I -->
+    <rect x="0" y="0" width="194" height="338" rx="16" fill="#fef2f2" stroke="#fca5a5" stroke-width="2"/>
+    <rect x="12" y="12" width="170" height="26" rx="8" fill="#dc2626"/>
+    <text x="97" y="29" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">GROUP I: ALKALI METALS</text>
+    <text x="97" y="56" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#991b1b" text-anchor="middle">Li  →  Na  →  K</text>
+    <text x="97" y="76" font-family="system-ui, sans-serif" font-size="8.6" font-weight="700" fill="#dc2626" text-anchor="middle">↓ DOWN THE GROUP:</text>
+    <rect x="12" y="88" width="170" height="106" rx="10" fill="#ffffff" stroke="#fca5a5" stroke-width="1.5"/>
+    <text x="22" y="110" font-family="system-ui, sans-serif" font-size="8.6" font-weight="700" fill="#0f172a">↑ Reactivity INCREASES</text>
+    <text x="22" y="128" font-family="system-ui, sans-serif" font-size="8.6" font-weight="700" fill="#0f172a">↓ Melting point DECREASES</text>
+    <text x="22" y="146" font-family="system-ui, sans-serif" font-size="8.6" font-weight="700" fill="#0f172a">↑ Density increases</text>
+    <text x="22" y="164" font-family="system-ui, sans-serif" font-size="8.6" font-weight="700" fill="#0f172a">• Soft (cut with knife!)</text>
+    <text x="22" y="182" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#475569">• React with H₂O → H₂ + OH⁻</text>
+
+    <rect x="12" y="206" width="170" height="118" rx="10" fill="#fee2e2" stroke="#dc2626" stroke-width="1.5"/>
+    <text x="97" y="226" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#991b1b" text-anchor="middle">WHY MORE REACTIVE?</text>
+    <text x="97" y="246" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#7f1d1d" text-anchor="middle">Outer 1e⁻ is FURTHER</text>
+    <text x="97" y="260" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#7f1d1d" text-anchor="middle">from nucleus + more</text>
+    <text x="97" y="274" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#7f1d1d" text-anchor="middle">shielding → weaker pull</text>
+    <text x="97" y="294" font-family="system-ui, sans-serif" font-size="8.4" font-weight="800" fill="#dc2626" text-anchor="middle">→ EASIER TO LOSE e⁻!</text>
+
+    <!-- Group VII -->
+    <rect x="206" y="0" width="194" height="338" rx="16" fill="#f0fdf4" stroke="#86efac" stroke-width="2"/>
+    <rect x="218" y="12" width="170" height="26" rx="8" fill="#16a34a"/>
+    <text x="303" y="29" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#ffffff" text-anchor="middle">GROUP VII: HALOGENS</text>
+    <text x="303" y="56" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#166534" text-anchor="middle">F₂ → Cl₂ → Br₂ → I₂</text>
+    <text x="303" y="76" font-family="system-ui, sans-serif" font-size="8.6" font-weight="700" fill="#15803d" text-anchor="middle">↓ DOWN THE GROUP:</text>
+    <rect x="218" y="88" width="170" height="106" rx="10" fill="#ffffff" stroke="#86efac" stroke-width="1.5"/>
+    <text x="228" y="110" font-family="system-ui, sans-serif" font-size="8.6" font-weight="700" fill="#dc2626">↓ Reactivity DECREASES</text>
+    <text x="228" y="128" font-family="system-ui, sans-serif" font-size="8.6" font-weight="700" fill="#0f172a">↑ Boiling pt &amp; darker colour</text>
+    <text x="228" y="146" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#166534">• Cl₂: pale green gas</text>
+    <text x="228" y="164" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#9a3412">• Br₂: red-brown liquid</text>
+    <text x="228" y="182" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#475569">• I₂: grey-black solid</text>
+
+    <rect x="218" y="206" width="170" height="118" rx="10" fill="#dcfce7" stroke="#16a34a" stroke-width="1.5"/>
+    <text x="303" y="226" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#166534" text-anchor="middle">DISPLACEMENT RULE</text>
+    <text x="303" y="246" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#14532d" text-anchor="middle">More reactive halogen</text>
+    <text x="303" y="260" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#14532d" text-anchor="middle">displaces less reactive:</text>
+    <text x="303" y="280" font-family="system-ui, sans-serif" font-size="8.2" font-weight="800" fill="#15803d" text-anchor="middle">Cl₂ + 2KBr → 2KCl + Br₂</text>
+    <text x="303" y="300" font-family="system-ui, sans-serif" font-size="7.8" font-weight="600" fill="#14532d" text-anchor="middle">(Harder to GAIN e⁻ lower down!)</text>
+
+    <!-- Transition Metals -->
+    <rect x="412" y="0" width="194" height="338" rx="16" fill="#eff6ff" stroke="#93c5fd" stroke-width="2"/>
+    <rect x="424" y="12" width="170" height="26" rx="8" fill="#2563eb"/>
+    <text x="509" y="29" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">TRANSITION ELEMENTS</text>
+    <text x="509" y="56" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#1e40af" text-anchor="middle">Fe · Cu · Ni · Pt · Cr</text>
+    <rect x="424" y="76" width="170" height="176" rx="10" fill="#ffffff" stroke="#93c5fd" stroke-width="1.5"/>
+    <text x="434" y="102" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="#0f172a">• HIGH density &amp; strength</text>
+    <text x="434" y="126" font-family="system-ui, sans-serif" font-size="8.8" font-weight="700" fill="#0f172a">• HIGH melting points</text>
+    <text x="434" y="150" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#2563eb">• COLOURED compounds</text>
+    <text x="434" y="166" font-family="system-ui, sans-serif" font-size="7.8" font-weight="600" fill="#475569">  (e.g. Cu²⁺ blue, Fe²⁺ green)</text>
+    <text x="434" y="192" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#7c3aed">• Variable oxidation states</text>
+    <text x="434" y="208" font-family="system-ui, sans-serif" font-size="7.8" font-weight="600" fill="#475569">  (Fe²⁺ vs Fe³⁺)</text>
+    <text x="434" y="232" font-family="system-ui, sans-serif" font-size="8.8" font-weight="800" fill="#166534">• Act as CATALYSTS!</text>
+
+    <rect x="424" y="264" width="170" height="60" rx="10" fill="#dbeafe" stroke="#2563eb" stroke-width="1.5"/>
+    <text x="509" y="286" font-family="system-ui, sans-serif" font-size="8.4" font-weight="800" fill="#1e3a8a" text-anchor="middle">Group I compounds = WHITE</text>
+    <text x="509" y="302" font-family="system-ui, sans-serif" font-size="8.4" font-weight="700" fill="#1e40af" text-anchor="middle">Transition = COLOURED!</text>
+
+    <!-- Group VIII Noble Gases -->
+    <rect x="618" y="0" width="190" height="338" rx="16" fill="#f5f3ff" stroke="#c4b5fd" stroke-width="2"/>
+    <rect x="630" y="12" width="166" height="26" rx="8" fill="#7c3aed"/>
+    <text x="713" y="29" font-family="system-ui, sans-serif" font-size="10" font-weight="800" fill="#ffffff" text-anchor="middle">GROUP VIII: NOBLE GASES</text>
+    <text x="713" y="56" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#5b21b6" text-anchor="middle">He · Ne · Ar · Kr · Xe</text>
+    <rect x="630" y="76" width="166" height="248" rx="10" fill="#ffffff" stroke="#c4b5fd" stroke-width="1.5"/>
+    <text x="713" y="104" font-family="system-ui, sans-serif" font-size="9.5" font-weight="800" fill="#5b21b6" text-anchor="middle">UNREACTIVE (INERT)</text>
+    <text x="713" y="126" font-family="system-ui, sans-serif" font-size="8.4" font-weight="600" fill="#334155" text-anchor="middle">FULL outer electron shell!</text>
+    <text x="713" y="142" font-family="system-ui, sans-serif" font-size="8.2" font-weight="600" fill="#475569" text-anchor="middle">(He = 2, others = 8)</text>
+    <text x="713" y="168" font-family="system-ui, sans-serif" font-size="8.4" font-weight="700" fill="#0f172a" text-anchor="middle">• Monatomic gases</text>
+    <text x="713" y="186" font-family="system-ui, sans-serif" font-size="8.4" font-weight="700" fill="#0f172a" text-anchor="middle">• Colourless &amp; odourless</text>
+    <text x="713" y="216" font-family="system-ui, sans-serif" font-size="8.4" font-weight="800" fill="#6d28d9" text-anchor="middle">USES:</text>
+    <text x="713" y="236" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#475569" text-anchor="middle">He: balloons (low density)</text>
+    <text x="713" y="254" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#475569" text-anchor="middle">Ne: glowing signs</text>
+    <text x="713" y="272" font-family="system-ui, sans-serif" font-size="8" font-weight="600" fill="#475569" text-anchor="middle">Ar: light bulbs &amp; welding</text>
+    <text x="713" y="294" font-family="system-ui, sans-serif" font-size="8" font-weight="700" fill="#5b21b6" text-anchor="middle">↑ Boiling point down group</text>
+  </g>
+
+  <rect x="24" y="418" width="812" height="34" rx="10" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1.5"/>
+  <rect x="34" y="424" width="66" height="22" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <text x="67" y="439" font-family="system-ui, sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">KEY TIP</text>
+  <text x="112" y="439" font-family="system-ui, sans-serif" font-size="11.5" font-weight="600" fill="#334155">Period number = number of electron shells. Group number = number of outer-shell electrons (predicts chemical properties!).</text>
+</svg>

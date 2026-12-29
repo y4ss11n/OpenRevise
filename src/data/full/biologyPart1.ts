@@ -74,6 +74,11 @@ export const BIOLOGY_PART1_UNITS: SyllabusUnit[] = [
                 ],
               ],
             },
+            diagram: {
+              src: '/assets/diagrams/bio_cell_structure.svg',
+              alt: 'Illustrated comparison of animal cell and plant cell organelles with boxed labels',
+              caption: 'Animal vs Plant Cell: shared organelles in the centre, plant-only extras on the right.',
+            },
             examinerTip:
               'CIE Mark Scheme rule (Topic 1.1): Never write that bacteria have a "cellulose cell wall". State peptidoglycan/murein cell wall, loop of DNA / no nuclear membrane, and no membrane-bound organelles.',
           },
@@ -401,6 +406,11 @@ export const BIOLOGY_PART1_UNITS: SyllabusUnit[] = [
               'Insect & arthropod Reject rules (MS 2.2 Q4): Spell arthropod with "arthr" (REJECT "anthropod"). For insects, state body divided into three parts (head, thorax, abdomen)—REJECT "segmented body" unqualified!',
               'Diploid vs development (MS 2.1 Q4): Diploid means two sets / pairs of chromosomes (one set from each haploid gamete—ignore unqualified "2n"). Development means increase in complexity and cell differentiation (REJECT "increase in cell number/size").',
             ],
+            diagram: {
+              src: '/assets/diagrams/bio_classification_arthropods.svg',
+              alt: 'Illustrated guide comparing the four arthropod classes, a dichotomous key flow, and the five kingdoms plus viruses',
+              caption: 'Arthropods & 5 Kingdoms: legs/antennae rules, how dichotomous keys split choices, and binomial naming.',
+            },
             examinerTip:
               'If a question asks for VISIBLE features of a flowering shoot showing it is a monocot or dicot, write parallel vs network veins, narrow vs broad leaves, or petal multiples (3 vs 4/5). REJECT "one/two cotyledons" because cotyledons are inside seeds and not visible on a shoot!',
           },
@@ -667,6 +677,11 @@ export const BIOLOGY_PART1_UNITS: SyllabusUnit[] = [
                 ],
               ],
             },
+            diagram: {
+              src: '/assets/diagrams/bio_osmosis_transport.svg',
+              alt: 'Illustrated two-step beaker diagram showing osmosis across a partially permeable membrane',
+              caption: 'Water molecules pass freely from dilute to concentrated side; large solute molecules are blocked.',
+            },
           },
           {
             heading: 'Water Potential & Cholera Mechanism (Topic 1.1 Link)',
@@ -895,10 +910,10 @@ export const BIOLOGY_PART1_UNITS: SyllabusUnit[] = [
             question:
               'Why does a cooked/boiled potato stick fail to gain mass when placed in pure water? (CIE MS 3 Q1)',
             options: [
-              'Cooking kills the starch molecules',
-              'Boiling denatures membrane proteins and destroys the partially permeable cell membrane so no osmosis occurs',
-              'Cell walls melt completely during boiling',
-              'Pure water turns into sucrose when hot',
+              'Boiling turns all starch reserves inside the potato into insoluble cellulose',
+              'Boiling denatures membrane proteins, destroying the partially permeable membrane',
+              'High temperature collapses cellulose cell walls so no water can enter cells',
+              'Pure water reaches osmotic equilibrium with boiled cytoplasm immediately',
             ],
             correctIndex: 1,
             explanation: 'CIE MS 3 Q1 requires "protein denatured" (reject "killed proteins") and damaged cell membrane.',
@@ -976,6 +991,11 @@ export const BIOLOGY_PART1_UNITS: SyllabusUnit[] = [
               'Summer vs winter root starch (CIE MS 1.5 Q1): In summer, leaves send sucrose via phloem to roots (sink), where enzymes build insoluble starch; in winter (no leaves/photosynthesis), enzymes break down starch to glucose for respiration to keep root cells alive.',
               'Enzyme graph & lock-and-key wording (CIE MS 2.2 Q2): On catalase O₂-volume curves, state volume rises rapidly then levels off/reaches a plateau and quote exact values WITH UNITS (e.g. 6.2 cm³ O₂ at 90 s; ignore "reaction stops"). Describe active site and substrate as having COMPLEMENTARY shapes (REJECT "same shape"!)—enzyme is unchanged and reusable.',
             ],
+            diagram: {
+              src: '/assets/diagrams/bio_enzyme_lock_key.svg',
+              alt: 'Cartoon diagram of enzyme lock-and-key model, enzyme-substrate complex, and temperature denaturation curve',
+              caption: 'Enzymes catalyse reactions via complementary active sites and denature at extreme temperature or pH.',
+            },
             examinerTip:
               'CIE Mark Scheme rule (MS 1.5 Q1 & 2.2 Q2): Enzymes are proteins, NOT living organisms! Never write "killed/destroyed" (say DENATURED), and never write substrate and active site are the "same shape" (say COMPLEMENTARY shapes).',
           },
@@ -1044,10 +1064,10 @@ export const BIOLOGY_PART1_UNITS: SyllabusUnit[] = [
             question:
               'When testing the enzyme that converts sucrose into starch in Ranunculus roots, rate drops to zero at 65°C. What is the precise explanation?',
             options: [
-              'The enzyme cells are killed by heat',
-              'The substrate freezes at 65°C',
-              'The enzyme is denatured so its active site changes shape and is no longer complementary to the substrate',
-              'All sucrose turns into cellulose',
+              'Heat permanently destroys all substrate molecules before collisions happen',
+              'High temperature makes the substrate stop diffusing toward the active site',
+              'The enzyme denatures so its active site is no longer complementary to substrate',
+              'Product concentration falls sharply because starch absorbs excess heat energy',
             ],
             correctIndex: 2,
             explanation:
@@ -1180,6 +1200,11 @@ export const BIOLOGY_PART1_UNITS: SyllabusUnit[] = [
               'Nitrate ions (NO₃⁻): needed to make amino acids → proteins; deficiency causes stunted growth.',
               'Magnesium ions (Mg²⁺) & sucrose export (MS 2.2 Q3): Mg²⁺ makes chlorophyll; deficiency causes yellow leaves (chlorosis/necrosis), stunted growth, ~3–4× lower sucrose transport out of leaves in phloem, and ~10× higher sucrose build-up inside leaves.',
             ],
+            diagram: {
+              src: '/assets/diagrams/bio_photosynthesis_leaf.svg',
+              alt: 'Cartoon cross-section of a leaf showing waxy cuticle, palisade mesophyll, spongy mesophyll, xylem, phloem, and stomata',
+              caption: 'Leaf tissue adaptations maximise sunlight capture in palisade cells and rapid CO₂/O₂ diffusion via stomata.',
+            },
             examinerTip:
               'On a photosynthesis rate graph, where the curve slopes upward, the x-axis variable is the limiting factor. Where the curve flattens out (plateau), another factor (CO₂ or temperature) has become limiting.',
           },
@@ -1368,6 +1393,11 @@ export const BIOLOGY_PART1_UNITS: SyllabusUnit[] = [
               'Villi adaptations: 1) Villi + microvilli create huge surface area; 2) Epithelium is one cell thick for short diffusion distance; 3) Dense capillary network + lacteals maintain steep concentration gradients.',
               'Deficiency diseases: Vitamin C lack → scurvy (bleeding gums); Vitamin D / Calcium lack → rickets (soft bent bones); Iron lack → anaemia.',
             ],
+            diagram: {
+              src: '/assets/diagrams/bio_digestive_system.svg',
+              alt: 'Step-by-step diagram of the human alimentary canal digestive enzymes paired with a cutaway diagram of one ileum villus',
+              caption: 'Alimentary Canal & Villus: journey of food through enzymes, bile emulsification, and absorption via capillaries and lacteals.',
+            },
             examinerTip:
               'Never write that bile "digests fats chemically" or "breaks down fats into fatty acids". Bile EMULSIFIES fats physically to increase surface area for LIPASE.',
           },
@@ -1566,6 +1596,11 @@ export const BIOLOGY_PART1_UNITS: SyllabusUnit[] = [
               'Seasonal phloem reversal (CIE MS 1.5 Q1 & 2.3 Q2): In summer, leaves export sucrose in phloem sieve tubes (NOT companion cells; REJECT "glucose/nutrients") to roots (sink) for starch storage; in winter, roots become the source releasing sugars.',
               'Transpiration pull & leaf hairs (CIE MS 2.1 Q3): Evaporation from mesophyll cell surfaces into air spaces (REJECT "evaporation through stomata") lowers leaf water potential → water enters leaf from xylem by osmosis → cohesion/adhesion (polar water molecules sticking together) pulls water column upward under tension. Lower-surface leaf hairs trap a humid boundary layer reducing the water vapour concentration gradient, cutting transpiration and wilting.',
             ],
+            diagram: {
+              src: '/assets/diagrams/bio_plant_transport.svg',
+              alt: 'Comparison of xylem transpiration vessel and phloem sieve tube translocation, four transpiration factors, and stem vs root vascular bundle layout',
+              caption: 'Plant Transport: hollow lignified xylem (one-way) vs living phloem sieve tubes (two-way) and environmental factors.',
+            },
             examinerTip:
               'Remember water evaporates from MESOPHYLL CELL SURFACES into leaf air spaces first, then DIFFUSES as water vapour out through stomata (REJECT "through stomata" for evaporation).',
           },
@@ -1751,6 +1786,11 @@ export const BIOLOGY_PART1_UNITS: SyllabusUnit[] = [
                 ['Vein', 'Thinner wall, wide lumen, pocket valves along length', 'Returns low-pressure blood to heart; valves prevent backflow'],
                 ['Capillary', 'Wall one endothelial cell thick, tiny lumen', 'Slow flow & short diffusion path for O₂, glucose, CO₂, and urea exchange'],
               ],
+            },
+            diagram: {
+              src: '/assets/diagrams/bio_heart_circulation.svg',
+              alt: 'Cartoon diagram of the human heart showing four chambers, valves, vena cava, pulmonary artery, pulmonary vein, aorta, and septum',
+              caption: 'Double circulation keeps oxygenated (left side, thicker muscle wall) and deoxygenated blood (right side) separated.',
             },
           },
           {
@@ -1971,6 +2011,11 @@ export const BIOLOGY_PART1_UNITS: SyllabusUnit[] = [
               'Limewater test: bubbling expired air turns limewater milky faster than inspired air because expired air has ~100× higher CO₂.',
               'Exercise response & trace calculation (CIE MS 3 Q4): Higher muscle aerobic respiration produces more toxic metabolic CO₂ → carried in blood plasma → lowers blood pH (more acidic) → brain stimulates diaphragm and intercostals to contract faster and deeper (breaths become irregular and deeper with higher lung pressure). Trace example: 1 breath = 6 s − 1 s = 5 s → 60 ÷ 5 = 12 breaths/min.',
             ],
+            diagram: {
+              src: '/assets/diagrams/bio_gas_exchange_alveoli.svg',
+              alt: 'Diagram of oxygen and carbon dioxide diffusion in an alveolus beside inhalation and exhalation chest pressure mechanics',
+              caption: 'Gas Exchange & Breathing: alveolus adaptations for fast diffusion plus volume/pressure changes during breathing.',
+            },
             examinerTip:
               'Never write that "the lungs suck air in" or "lungs contract". In CIE MS 3 Q4 inhalation marks, state BOTH external intercostals contract AND internal intercostals relax → ribs lift upward/outward, diaphragm contracts & flattens, thorax volume rises, pressure falls below atmospheric.',
           },

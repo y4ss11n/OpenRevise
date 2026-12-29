@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 410" width="860" height="410">
+  <rect width="860" height="410" rx="18" fill="#ffffff"/>
+  <rect x="6" y="6" width="848" height="398" rx="14" fill="none" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Header -->
+  <rect x="24" y="18" width="356" height="32" rx="10" fill="#7c3aed" stroke="#4c1d95" stroke-width="2"/>
+  <text x="202" y="39" font-family="system-ui, sans-serif" font-size="14" font-weight="800" fill="#ffffff" text-anchor="middle">PERSPECTIVES: SCALES &amp; STAKEHOLDERS</text>
+
+  <!-- Concentric rings on left -->
+  <g transform="translate(260, 226)">
+    <circle r="150" fill="#ede9fe" stroke="#7c3aed" stroke-width="2.5"/>
+    <text x="0" y="-122" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#5b21b6" text-anchor="middle">GLOBAL PERSPECTIVE</text>
+    <text x="0" y="-106" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#6d28d9" text-anchor="middle">(UN treaties, climate, trade)</text>
+
+    <circle r="98" fill="#bae6fd" stroke="#0284c7" stroke-width="2.5"/>
+    <text x="0" y="-72" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#0c4a6e" text-anchor="middle">NATIONAL</text>
+    <text x="0" y="-57" font-family="system-ui, sans-serif" font-size="9.5" font-weight="600" fill="#0369a1" text-anchor="middle">(Laws, taxes, policy)</text>
+
+    <circle r="48" fill="#fde68a" stroke="#d97706" stroke-width="2.5"/>
+    <text x="0" y="-4" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#92400e" text-anchor="middle">LOCAL &amp;</text>
+    <text x="0" y="12" font-family="system-ui, sans-serif" font-size="11" font-weight="800" fill="#92400e" text-anchor="middle">PERSONAL</text>
+  </g>
+
+  <!-- Stakeholder boxes on right -->
+  <g transform="translate(454, 76)">
+    <text x="190" y="18" font-family="system-ui, sans-serif" font-size="13.5" font-weight="800" fill="#0f172a" text-anchor="middle">Compare Stakeholder Viewpoints</text>
+
+    <rect x="0" y="34" width="180" height="82" rx="12" fill="#dcfce7" stroke="#1e293b" stroke-width="2"/>
+    <text x="90" y="56" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#166534" text-anchor="middle">GOVERNMENTS</text>
+    <text x="90" y="75" font-family="system-ui, sans-serif" font-size="10.2" font-weight="600" fill="#14532d" text-anchor="middle">Balance budgets, laws,</text>
+    <text x="90" y="90" font-family="system-ui, sans-serif" font-size="10.2" font-weight="600" fill="#14532d" text-anchor="middle">security &amp; public votes</text>
+
+    <rect x="196" y="34" width="180" height="82" rx="12" fill="#dbeafe" stroke="#1e293b" stroke-width="2"/>
+    <text x="286" y="56" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#1e3a8a" text-anchor="middle">BUSINESSES</text>
+    <text x="286" y="75" font-family="system-ui, sans-serif" font-size="10.2" font-weight="600" fill="#1e40af" text-anchor="middle">Profit, jobs, innovation</text>
+    <text x="286" y="90" font-family="system-ui, sans-serif" font-size="10.2" font-weight="600" fill="#1e40af" text-anchor="middle">&amp; cost of regulations</text>
+
+    <rect x="0" y="130" width="180" height="82" rx="12" fill="#ffe4e6" stroke="#1e293b" stroke-width="2"/>
+    <text x="90" y="152" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#881337" text-anchor="middle">CITIZENS / FAMILIES</text>
+    <text x="90" y="171" font-family="system-ui, sans-serif" font-size="10.2" font-weight="600" fill="#9f1239" text-anchor="middle">Daily costs, health,</text>
+    <text x="90" y="186" font-family="system-ui, sans-serif" font-size="10.2" font-weight="600" fill="#9f1239" text-anchor="middle">fairness &amp; community</text>
+
+    <rect x="196" y="130" width="180" height="82" rx="12" fill="#fef3c7" stroke="#1e293b" stroke-width="2"/>
+    <text x="286" y="152" font-family="system-ui, sans-serif" font-size="12" font-weight="800" fill="#92400e" text-anchor="middle">EXPERTS &amp; NGOs</text>
+    <text x="286" y="171" font-family="system-ui, sans-serif" font-size="10.2" font-weight="600" fill="#78350f" text-anchor="middle">Peer-reviewed data,</text>
+    <text x="286" y="186" font-family="system-ui, sans-serif" font-size="10.2" font-weight="600" fill="#78350f" text-anchor="middle">ethics &amp; long-term impact</text>
+
+    <!-- Evaluation bar -->
+    <rect x="0" y="230" width="376" height="68" rx="12" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
+    <text x="188" y="253" font-family="system-ui, sans-serif" font-size="11.5" font-weight="800" fill="#0f172a" text-anchor="middle">STRONGEST ARGUMENT CHECKLIST (RAVEC)</text>
+    <text x="188" y="274" font-family="system-ui, sans-serif" font-size="10.5" font-weight="700" fill="#475569" text-anchor="middle">Reliability · Authority · Vested Interest · Evidence · Consistency</text>
+  </g>
+</svg>

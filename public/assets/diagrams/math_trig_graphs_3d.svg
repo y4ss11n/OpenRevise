@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif">
+  <defs>
+    <filter id="cardShadow" x="-2%" y="-2%" width="104%" height="106%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0f172a" flood-opacity="0.06"/>
+    </filter>
+  </defs>
+
+  <rect x="6" y="6" width="848" height="458" rx="18" fill="#ffffff" stroke="#cbd5e1" stroke-width="2"/>
+  <rect x="16" y="16" width="828" height="438" rx="14" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+
+  <!-- Header ribbon -->
+  <rect x="28" y="26" width="440" height="40" rx="10" fill="#4f46e5" stroke="#312e81" stroke-width="2"/>
+  <text x="48" y="52" font-size="16" font-weight="800" fill="#ffffff" letter-spacing="0.6">3D TRIGONOMETRY &amp; TRIG GRAPHS</text>
+  <text x="826" y="51" font-size="12" font-weight="700" fill="#64748b" text-anchor="end" letter-spacing="1.2">IGCSE MATHEMATICS</text>
+
+  <!-- Left Card: Trig Graphs (0° to 360°) -->
+  <g filter="url(#cardShadow)">
+    <rect x="28" y="80" width="468" height="314" rx="14" fill="#eef2ff" stroke="#818cf8" stroke-width="2"/>
+  </g>
+  <rect x="44" y="94" width="236" height="24" rx="6" fill="#4f46e5"/>
+  <text x="162" y="110" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">1. SIN, COS &amp; TAN (0° TO 360°)</text>
+
+  <!-- Graph 1: y = sin x & y = cos x -->
+  <rect x="44" y="128" width="436" height="122" rx="10" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+  <!-- Axes -->
+  <line x1="78" y1="189" x2="454" y2="189" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="78" y1="142" x2="78" y2="236" stroke="#64748b" stroke-width="1.5"/>
+  <text x="72" y="151" font-size="10" font-weight="700" fill="#475569" text-anchor="end">+1</text>
+  <text x="72" y="192" font-size="10" font-weight="700" fill="#475569" text-anchor="end">0</text>
+  <text x="72" y="233" font-size="10" font-weight="700" fill="#475569" text-anchor="end">-1</text>
+  <!-- Grid ticks -->
+  <line x1="170" y1="144" x2="170" y2="234" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="262" y1="144" x2="262" y2="234" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="354" y1="144" x2="354" y2="234" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <line x1="446" y1="144" x2="446" y2="234" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="3,3"/>
+  <text x="170" y="244" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle">90°</text>
+  <text x="262" y="244" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle">180°</text>
+  <text x="354" y="244" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle">270°</text>
+  <text x="446" y="244" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle">360°</text>
+
+  <!-- sin x wave (blue) -->
+  <path d="M 78,189 C 109,147 139,147 170,147 C 201,147 231,189 262,189 C 293,189 323,231 354,231 C 385,231 415,189 446,189" fill="none" stroke="#2563eb" stroke-width="3"/>
+  <!-- cos x wave (orange) -->
+  <path d="M 78,147 C 109,147 139,189 170,189 C 201,189 231,231 262,231 C 293,231 323,189 354,189 C 385,189 415,147 446,147" fill="none" stroke="#ea580c" stroke-width="2.6" stroke-dasharray="6,3"/>
+
+  <!-- Legend -->
+  <rect x="330" y="133" width="142" height="22" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"/>
+  <line x1="338" y1="144" x2="356" y2="144" stroke="#2563eb" stroke-width="3"/>
+  <text x="360" y="148" font-size="10" font-weight="800" fill="#1d4ed8">sin x</text>
+  <line x1="398" y1="144" x2="416" y2="144" stroke="#ea580c" stroke-width="2.5" stroke-dasharray="4,2"/>
+  <text x="420" y="148" font-size="10" font-weight="800" fill="#c2410c">cos x</text>
+
+  <!-- Graph 2: y = tan x -->
+  <rect x="44" y="260" width="436" height="122" rx="10" fill="#ffffff" stroke="#c7d2fe" stroke-width="1.5"/>
+  <text x="90" y="278" font-size="10.5" font-weight="800" fill="#15803d">y = tan x  (repeats every 180°)</text>
+  <line x1="78" y1="322" x2="454" y2="322" stroke="#64748b" stroke-width="1.5"/>
+  <line x1="78" y1="274" x2="78" y2="370" stroke="#64748b" stroke-width="1.5"/>
+  <!-- Asymptotes at 90° and 270° -->
+  <line x1="170" y1="274" x2="170" y2="370" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <line x1="354" y1="274" x2="354" y2="370" stroke="#dc2626" stroke-width="1.8" stroke-dasharray="4,3"/>
+  <text x="170" y="378" font-size="9" font-weight="800" fill="#b91c1c" text-anchor="middle">90° asymp</text>
+  <text x="262" y="378" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle">180°</text>
+  <text x="354" y="378" font-size="9" font-weight="800" fill="#b91c1c" text-anchor="middle">270° asymp</text>
+  <text x="446" y="378" font-size="9.5" font-weight="700" fill="#64748b" text-anchor="middle">360°</text>
+  <!-- tan curves -->
+  <path d="M 78,322 C 125,318 148,308 160,275" fill="none" stroke="#16a34a" stroke-width="2.8"/>
+  <path d="M 180,369 C 194,335 224,324 262,322 C 300,320 330,309 344,275" fill="none" stroke="#16a34a" stroke-width="2.8"/>
+  <path d="M 364,369 C 378,335 408,324 446,322" fill="none" stroke="#16a34a" stroke-width="2.8"/>
+
+  <!-- Right Card: 3D Cuboid & Space Diagonal -->
+  <g filter="url(#cardShadow)">
+    <rect x="512" y="80" width="320" height="314" rx="14" fill="#f0fdf4" stroke="#4ade80" stroke-width="2"/>
+  </g>
+  <rect x="528" y="94" width="210" height="24" rx="6" fill="#15803d"/>
+  <text x="633" y="110" font-size="11.5" font-weight="800" fill="#ffffff" text-anchor="middle">2. 3D CUBOID STRATEGY</text>
+
+  <!-- Cuboid wireframe -->
+  <g transform="translate(546, 134)">
+    <!-- Back face -->
+    <rect x="56" y="16" width="144" height="82" fill="none" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4,3"/>
+    <!-- Front face -->
+    <rect x="16" y="54" width="144" height="82" fill="#dcfce7" fill-opacity="0.35" stroke="#14532d" stroke-width="2.2"/>
+    <!-- Connecting edges -->
+    <line x1="16" y1="54" x2="56" y2="16" stroke="#14532d" stroke-width="2"/>
+    <line x1="160" y1="54" x2="200" y2="16" stroke="#14532d" stroke-width="2"/>
+    <line x1="160" y1="136" x2="200" y2="98" stroke="#14532d" stroke-width="2"/>
+    <line x1="16" y1="136" x2="56" y2="98" stroke="#94a3b8" stroke-width="1.8" stroke-dasharray="4,3"/>
+
+    <!-- Base diagonal d (blue) -->
+    <line x1="16" y1="136" x2="200" y2="98" stroke="#2563eb" stroke-width="2.6" stroke-dasharray="5,3"/>
+    <!-- Vertical edge h (green) -->
+    <line x1="200" y1="98" x2="200" y2="16" stroke="#16a34a" stroke-width="3"/>
+    <!-- Space diagonal D (red) -->
+    <line x1="16" y1="136" x2="200" y2="16" stroke="#dc2626" stroke-width="3.2"/>
+    <!-- Angle arc θ -->
+    <path d="M 60,127 A 42,42 0 0,0 52,113" fill="none" stroke="#dc2626" stroke-width="2"/>
+    <text x="64" y="121" font-size="11.5" font-weight="800" fill="#b91c1c">θ</text>
+    <!-- Vertices -->
+    <text x="4" y="142" font-size="11" font-weight="800" fill="#1e293b">A</text>
+    <text x="206" y="102" font-size="11" font-weight="800" fill="#1e293b">C</text>
+    <text x="206" y="18" font-size="11" font-weight="800" fill="#1e293b">G</text>
+    <text x="86" y="152" font-size="10.5" font-weight="800" fill="#14532d">length a</text>
+    <text x="190" y="124" font-size="10" font-weight="800" fill="#14532d">b</text>
+    <text x="209" y="60" font-size="10.5" font-weight="800" fill="#15803d">c</text>
+    <text x="108" y="64" font-size="11" font-weight="800" fill="#b91c1c">AG</text>
+    <text x="116" y="112" font-size="10.5" font-weight="800" fill="#1d4ed8">AC</text>
+  </g>
+
+  <!-- Step boxes -->
+  <rect x="528" y="294" width="288" height="40" rx="8" fill="#ffffff" stroke="#3b82f6" stroke-width="1.5"/>
+  <text x="672" y="311" font-size="10.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">Step 1: Base diagonal (2D Pythagoras)</text>
+  <text x="672" y="327" font-size="12" font-weight="800" fill="#1e3a8a" text-anchor="middle">AC = √(a² + b²)</text>
+
+  <rect x="528" y="340" width="288" height="42" rx="8" fill="#ffffff" stroke="#dc2626" stroke-width="1.5"/>
+  <text x="672" y="357" font-size="10.5" font-weight="800" fill="#b91c1c" text-anchor="middle">Step 2: 3D Space Diagonal &amp; Angle</text>
+  <text x="672" y="374" font-size="11.5" font-weight="800" fill="#7f1d1d" text-anchor="middle">AG = √(a² + b² + c²)  |  tan θ = c ÷ AC</text>
+
+  <!-- Key Tip bar -->
+  <rect x="28" y="406" width="804" height="36" rx="10" fill="#fefce8" stroke="#b45309" stroke-width="1.8"/>
+  <rect x="38" y="413" width="68" height="22" rx="6" fill="#fbbf24" stroke="#b45309" stroke-width="1.5"/>
+  <text x="72" y="428" font-size="10.5" font-weight="900" fill="#78350f" text-anchor="middle">KEY TIP</text>
+  <text x="120" y="429" font-size="12" font-weight="700" fill="#78350f">Always draw the flat 2D right-angled triangle out of the 3D shape first! Use exact trig symmetry: sin(180-x)=sin x, cos(360-x)=cos x.</text>
+</svg>
