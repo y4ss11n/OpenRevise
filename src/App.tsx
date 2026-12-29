@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'motion/react';
 import {
   ArrowLeft,
@@ -30,6 +30,7 @@ import { StudyProvider, useStudy } from './context/StudyContext';
 import {
   computeLevelFromPoints,
   getSubjectForTopicId,
+  getTopicById,
   getTopicsForSubject,
   SYLLABUS_UNITS,
 } from './data/curriculum';
@@ -71,6 +72,7 @@ import { FloatingTimerBulb, FocusTimerPopover } from './components/FocusTimerPop
 import { NotificationBell } from './components/NotificationBell';
 import { OfflineIndicator, PWAInstallButton } from './components/PWAInstallButton';
 import { updateDocumentSeo } from './lib/seo';
+import { buildPath, parseRoute, type RouteState } from './lib/routes';
 import type { SubjectKey, WorkspaceTab } from './types/study';
 
 class AppErrorBoundary extends React.Component<
@@ -118,6 +120,7 @@ function WorkspaceShell() {
     activeSubject,
     enrolledSubjects,
     setActiveSubject,
+    setSubjectBoard,
     setEnrolledSubjects,
     openAuthModal,
     signOut,
@@ -125,11 +128,25 @@ function WorkspaceShell() {
     toggleDarkMode,
   } = useStudy();
 
-  const [activeTab, setActiveTab] = useState<WorkspaceTab>('overview');
-  const [showRevisionPicker, setShowRevisionPicker] = useState<boolean>(true);
-  const [selectedTopicId, setSelectedTopicId] = useState<string>(
-    SYLLABUS_UNITS[0].topics[0].id
+  // Deep-link routing: the initial tab/topic come from the URL so shared
+  // links like /notes/edexcel-maths/hcf-lcm--m1_3 open the right page.
+  const initialRouteRef = useRef<RouteState | null>(
+    typeof window !== 'undefined'
+      ? parseRoute(window.location.pathname, window.location.search)
+      : null
   );
+  const [activeTab, setActiveTab] = useState<WorkspaceTab>(
+    initialRouteRef.current?.tab ?? 'overview'
+  );
+  const [showRevisionPicker, setShowRevisionPicker] = useState<boolean>(
+    !(initialRouteRef.current?.tab === 'revision' && initialRouteRef.current?.subjectKey)
+  );
+  const [selectedTopicId, setSelectedTopicId] = useState<string>(
+    initialRouteRef.current?.topicId ?? SYLLABUS_UNITS[0].topics[0].id
+  );
+  // When applying a route from the URL (load / back button), the URL-sync
+  // effect should replace rather than push a duplicate history entry.
+  const applyingRouteRef = useRef<boolean>(true);
   const [quizLaunchMode, setQuizLaunchMode] = useState<QuizLaunchRequest>({
     mode: 'standard',
     nonce: 0,
@@ -186,13 +203,76 @@ function WorkspaceShell() {
     }
   }, [authReady, activeTab, isAdmin]);
 
+  const applyRoute = (route: RouteState) => {
+    applyingRouteRef.current = true;
+    if (route.subjectKey) {
+      if (!enrolledSubjects.includes(route.subjectKey)) {
+        setEnrolledSubjects([...enrolledSubjects, route.subjectKey]);
+      }
+      setActiveSubject(route.subjectKey);
+    }
+    if (route.board) setSubjectBoard(route.subjectKey ?? activeSubject, route.board);
+    if (route.topicId && getTopicById(route.topicId)) {
+      setSelectedTopicId(route.topicId);
+    }
+    if (route.tab === 'revision') {
+      setShowRevisionPicker(!route.subjectKey);
+    }
+    setActiveTab(route.tab);
+  };
+
+  // Apply the URL we landed on (also rewrites legacy ?view= links to clean
+  // paths via the sync effect below), then keep state in sync with
+  // back/forward navigation.
+  useEffect(() => {
+    const route = initialRouteRef.current;
+    if (route && (route.subjectKey || route.board || route.topicId)) {
+      applyRoute(route);
+    }
+    const onPopState = () => {
+      const next = parseRoute(window.location.pathname, window.location.search);
+      if (next) applyRoute(next);
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+    // Run once on mount; applyRoute reads current context values.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  // Reflect the current screen in the URL so every page is shareable and
+  // indexable under its own clean path.
+  useEffect(() => {
+    const topic =
+      activeTab === 'revision' && !showRevisionPicker
+        ? getTopicById(selectedTopicId) ?? null
+        : null;
+    const path = buildPath({
+      tab: activeTab,
+      subjectKey: activeSubject,
+      board: activeBoard,
+      topic,
+    });
+    if (window.location.pathname !== path) {
+      if (applyingRouteRef.current) {
+        window.history.replaceState(null, '', path);
+      } else {
+        window.history.pushState(null, '', path);
+      }
+    }
+    applyingRouteRef.current = false;
+  }, [activeTab, activeSubject, activeBoard, selectedTopicId, showRevisionPicker]);
+
   useEffect(() => {
     updateDocumentSeo({
       tab: activeTab,
       subjectKey: activeSubject,
       board: activeBoard,
+      topic:
+        activeTab === 'revision' && !showRevisionPicker
+          ? getTopicById(selectedTopicId) ?? null
+          : null,
     });
-  }, [activeTab, activeSubject, activeBoard]);
+  }, [activeTab, activeSubject, activeBoard, selectedTopicId, showRevisionPicker]);
 
   const handleSelectTopic = (topicId: string, tab?: WorkspaceTab) => {
     const topicSubject = getSubjectForTopicId(topicId);
