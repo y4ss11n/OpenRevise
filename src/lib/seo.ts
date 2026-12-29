@@ -2,6 +2,15 @@ import { getSubjectCode, getSubjectMeta } from '../data/subjectsCatalog';
 import type { ExamBoard, SubjectKey, WorkspaceTab } from '../types/study';
 import { buildPath } from './routes';
 
+// Canonical public origin for SEO. The app is also served from Cloud Run
+// (run.app), Vercel previews and Cloudflare, but Google should only ever
+// index/share the clean ai.studio address, so canonical/OG URLs always use
+// this origin regardless of which host served the page. Override with
+// VITE_SITE_URL if OpenRevise ever moves to its own domain.
+export const SITE_ORIGIN = (
+  import.meta.env.VITE_SITE_URL || 'https://openrevise.ai.studio'
+).replace(/\/+$/, '');
+
 interface SeoMeta {
   title: string;
   description: string;
@@ -163,7 +172,7 @@ export function updateDocumentSeo(params: {
   upsertMeta('name', 'twitter:title', meta.title);
   upsertMeta('name', 'twitter:description', meta.description);
 
-  const canonicalUrl = `${window.location.origin}${buildPath(params)}`;
+  const canonicalUrl = `${SITE_ORIGIN}${buildPath(params)}`;
   let canonical = document.head.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
   if (!canonical) {
     canonical = document.createElement('link');
@@ -172,4 +181,6 @@ export function updateDocumentSeo(params: {
   }
   canonical.href = canonicalUrl;
   upsertMeta('property', 'og:url', canonicalUrl);
+  upsertMeta('property', 'og:image', `${SITE_ORIGIN}/og-image.jpg`);
+  upsertMeta('name', 'twitter:image', `${SITE_ORIGIN}/og-image.jpg`);
 }

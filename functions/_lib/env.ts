@@ -25,6 +25,7 @@ export interface Env {
   OWNER_EMAIL?: string;
   FEEDBACK_FROM_EMAIL?: string;
   APP_URL?: string;
+  SITE_URL?: string;
   FIREBASE_PROJECT_ID?: string;
   COMMUNITY_FILES?: R2BucketLike;
 }
@@ -45,11 +46,14 @@ export function jsonResponse(data: unknown, status = 200): Response {
   });
 }
 
-export function resolveBaseUrl(request: Request, env: Env): string {
-  const configured = (env.APP_URL || '').trim().replace(/\/+$/, '');
+// Canonical public origin for SEO (sitemap/robots). Deliberately NOT
+// derived from APP_URL or the request host, so Google only ever indexes
+// the clean ai.studio address. Override with SITE_URL if OpenRevise ever
+// moves to its own domain. Keep in sync with server.ts and src/lib/seo.ts.
+export function resolveBaseUrl(_request: Request, env: Env): string {
+  const configured = (env.SITE_URL || '').trim().replace(/\/+$/, '');
   if (configured.startsWith('https://') || configured.startsWith('http://')) {
     return configured;
   }
-  const url = new URL(request.url);
-  return `${url.protocol}//${url.host}`;
+  return 'https://openrevise.ai.studio';
 }

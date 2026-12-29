@@ -24,7 +24,9 @@
       property="og:description"
       content="Free revision notes, flashcards, quizzes, inline past papers, and community study sheets for Cambridge IGCSE/O Level and Pearson Edexcel students."
     />
-    <meta property="og:image" content="/og-image.jpg" />
+    <meta property="og:url" content="https://openrevise.ai.studio/" />
+    <link rel="canonical" href="https://openrevise.ai.studio/" />
+    <meta property="og:image" content="https://openrevise.ai.studio/og-image.jpg" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -35,7 +37,7 @@
       name="twitter:description"
       content="Free revision notes, flashcards, quizzes, inline past papers, and community study sheets for Cambridge IGCSE/O Level and Pearson Edexcel students."
     />
-    <meta name="twitter:image" content="/og-image.jpg" />
+    <meta name="twitter:image" content="https://openrevise.ai.studio/og-image.jpg" />
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
@@ -43,6 +45,7 @@
           {
             "@type": "WebApplication",
             "name": "OpenRevise",
+            "url": "https://openrevise.ai.studio/",
             "applicationCategory": "EducationalApplication",
             "operatingSystem": "All",
             "description": "Free revision notes, spaced-repetition flashcards, quizzes, inline past papers, and community study sheets for Cambridge IGCSE/O Level and Pearson Edexcel students.",
@@ -55,6 +58,7 @@
           {
             "@type": "EducationalOrganization",
             "name": "OpenRevise",
+            "url": "https://openrevise.ai.studio/",
             "description": "Independent free revision platform for Cambridge CAIE and Pearson Edexcel IGCSE/O Level students."
           }
         ]
@@ -63,18 +67,27 @@
     <script>
       (function () {
         try {
-          var url = window.location.origin + window.location.pathname;
-          var canonical = document.createElement('link');
-          canonical.rel = 'canonical';
+          // Canonical origin is always the clean ai.studio address, even
+          // when this page is served from run.app / vercel.app / Cloudflare.
+          var origin = 'https://openrevise.ai.studio';
+          var url = origin + window.location.pathname;
+          var canonical = document.querySelector('link[rel="canonical"]');
+          if (!canonical) {
+            canonical = document.createElement('link');
+            canonical.rel = 'canonical';
+            document.head.appendChild(canonical);
+          }
           canonical.href = url;
-          document.head.appendChild(canonical);
 
-          var ogUrl = document.createElement('meta');
-          ogUrl.setAttribute('property', 'og:url');
+          var ogUrl = document.querySelector('meta[property="og:url"]');
+          if (!ogUrl) {
+            ogUrl = document.createElement('meta');
+            ogUrl.setAttribute('property', 'og:url');
+            document.head.appendChild(ogUrl);
+          }
           ogUrl.content = url;
-          document.head.appendChild(ogUrl);
 
-          var absImg = window.location.origin + '/og-image.jpg';
+          var absImg = origin + '/og-image.jpg';
           var ogImg = document.querySelector('meta[property="og:image"]');
           if (ogImg) ogImg.setAttribute('content', absImg);
           var twImg = document.querySelector('meta[name="twitter:image"]');
